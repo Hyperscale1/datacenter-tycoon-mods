@@ -1,6 +1,6 @@
 # Cable Management
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 0.11.0 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.0 · [English](README.md)*
 
 Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discord des Spiels.
 Ändert Spielwerte, wirkt deshalb nur als Host bzw. solo (`multiplayer: host_only`).
@@ -57,9 +57,9 @@ Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discor
 - **Kabel neu planen** (Kabelwerkzeug, Ecken verschieben, automatische Route) kann ein oberes Kabel
   wieder nach unten holen. Dann einfach erneut <kbd>Bild auf</kbd>.
 - Nebenwirkung der Wandregal-Höhe 48 cm: Wandregale lassen sich vermutlich auch auf 48 cm bauen (nicht geprüft).
-  Bis 0.10.1 wurde 48 **vorne** einsortiert (48, 94, 204). Weil das Spiel Wandregal-Slots nach dem Listen-Index
+  In der Entwicklung (bis 0.10.1) wurde 48 **vorne** einsortiert (48, 94, 204). Weil das Spiel Wandregal-Slots nach dem Listen-Index
   vergibt und Wandregale sich beim Laden vor „game ready“ registrieren, zeigten die Slots der 94-cm-Wandregale
-  danach auf 48 cm (Auswirkung nicht gemessen). Seit 0.11.0 wird 48 **hinten angehängt** (94, 204, 48) und schon
+  danach auf 48 cm (Auswirkung nicht gemessen). Seit 0.11.0 (und in 1.0.0) wird 48 **hinten angehängt** (94, 204, 48) und schon
   beim Mod-Start gesetzt.
 - Der Mehr-Kabel-Wert ist **gerechnet**, nicht bis zum Limit gemessen.
 - Beim Spielstart hat das DCT ModKit zweimal **gar keine Mods** gefunden (seine Ordnerauflistung über

@@ -1,5 +1,5 @@
 -- Cable Management logic (reloadable). Globals from main.lua: DCT, CFG, STATE, MOD_DIR.
-local M = { VERSION = "0.11.0" }
+local M = { VERSION = "1.0.0" }
 
 -- Floor shelves (cable and pipe). Wall shelves are not stacked (design decision, 12.12.2026).
 local STACK_DEFS = {

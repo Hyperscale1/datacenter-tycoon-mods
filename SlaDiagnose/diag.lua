@@ -11,7 +11,7 @@
 --
 -- Read-only: nothing here writes a game value. Output: toasts (the game's own
 -- local notification system), the UE4SS console and files in this mod folder.
-local M = { VERSION = "0.4.0" }
+local M = { VERSION = "1.0.0" }
 local json = DCT.json
 
 -- Config (re-read on every reload, so config.json changes apply with "reload").

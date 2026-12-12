@@ -1,6 +1,6 @@
 # SLA Diagnose
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 0.4.0 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.0 · [English](README.md)*
 
 Zeigt, **warum** das SLA eines Cloud-Kunden bricht, statt dass man raten muss.
 **Nur lesend:** ändert keine Spielwerte und nichts am Spielstand.

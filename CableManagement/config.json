@@ -15,7 +15,7 @@
   // Cable levels of stacked shelves: attempt on 12 Dec 2026 failed (cables no longer
   // went onto any shelf). Stays off.
   "stack_levels": false,
-  // Append the heights of upper shelves as wall shelf heights (since 0.11.0), so the game
+  // Append the heights of upper shelves as wall shelf heights, so the game
   // draws lifted cables there (otherwise they snap to ~100 cm).
   "stack_wall_heights": true,
 

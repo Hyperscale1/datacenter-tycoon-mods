@@ -12,7 +12,7 @@ See *why* your cloud SLAs break, and fit more cables into your server room.
 
 *Unofficial mods for Data Center Tycoon. Not verified by the developer.*
 
-[Mods](#mods) · [Install](#installation) · [Co-op](#co-op) · [Compatibility](#compatibility) · [Known limits](#known-limits) · [Problems?](#reporting-problems) · [Uninstall](#uninstall) · [Deutsch](#deutsch)
+[Mods](#mods) · [Install](#installation) · [Co-op](#co-op) · [Compatibility](#compatibility) · [Known limits](#known-limits) · [Problems?](#reporting-problems) · [Uninstall](#uninstall) · [Changelog](CHANGELOG.md) · [Deutsch](#deutsch)
 
 </div>
 
@@ -25,8 +25,8 @@ See *why* your cloud SLAs break, and fit more cables into your server room.
 
 | Mod | What it does | Changes game values? | Co-op |
 |---|---|---|---|
-| [**SLA Diagnose**](SlaDiagnose/) `0.4.0` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
-| [**Cable Management**](CableManagement/) `0.11.0` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
+| [**SLA Diagnose**](SlaDiagnose/) `1.0.0` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
+| [**Cable Management**](CableManagement/) `1.0.0` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
 
 ### SLA Diagnose
 
@@ -78,7 +78,7 @@ Both mods declare `min_modkit 0.1.0`; they were developed and tested with ModKit
        CableManagement/
    ```
    Your game folder: Steam → right-click the game → **Manage** → **Browse local files**.
-4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 0.4.0`.
+4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.0`.
 
 Each mod has a `config.json` with its settings, explained in the mod's README.
 

@@ -1,7 +1,7 @@
 {
   "id": "CableManagement",
   "name": "Cable Management",
-  "version": "0.11.0",
+  "version": "1.0.0",
   "author": "shinobiofgloom",
   "description": "More cables per shelf, floor shelves stackable 2 high, Page Up/Down moves a cable to the upper/lower shelf. Host only.",
   "min_modkit": "0.1.0",
