@@ -1,6 +1,6 @@
 # Cable Management
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.0 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.1 · [Deutsch](README.de.md)*
 
 More cables per shelf and stackable floor shelves. Idea from Ben2610 from the game's Discord.
 Changes game values, so it only acts as host or in single player (`multiplayer: host_only`).
@@ -58,7 +58,7 @@ Changes game values, so it only acts as host or in single player (`multiplayer: 
 - Side effect of the 48 cm wall shelf height: wall shelves can probably also be built at 48 cm (not checked).
   During development (up to 0.10.1), 48 was sorted in **first** (48, 94, 204). Because the game assigns wall shelf slots by list index and
   wall shelves register while loading, before "game ready", the slots of the 94 cm wall shelves then pointed to
-  48 cm (effect not measured). Since 0.11.0 (and in 1.0.0), 48 is **appended** (94, 204, 48) and set right at mod start.
+  48 cm (effect not measured). Since 0.11.0 (and in all 1.x versions), 48 is **appended** (94, 204, 48) and set right at mod start.
 - The "more cables" value is **computed**, not measured up to the limit.
 - Twice at game start the DCT ModKit found **no mods at all** (its folder listing via `cmd` came back empty).
   Cause unknown, another restart helped. The UE4SS log then only shows "DCT ModKit ready" without "loaded …" lines.
@@ -82,6 +82,8 @@ stacks, but lifted cables at ~1 m (as "without the mod"). Not tested with other 
 
 ## Settings (`config.json`)
 
+Optional: without `config.json` the mod uses the same values as listed in the shipped file.
+
 | Key | Meaning |
 |---|---|
 | `more_cables` | part 1 on/off |
@@ -89,7 +91,7 @@ stacks, but lifted cables at ~1 m (as "without the mod"). Not tested with other 
 | `cable_levers` / `cable_factor` | optional: multiply these values by the factor (empty by default) |
 | `stacking`, `max_stack` | part 2 on/off, at most this many on top of each other (2 recommended) |
 | `stack_wall_heights` | append the heights of upper shelves as wall shelf heights (correct cable height) |
-| `stack_levels` | failed attempt (more levels per shelf), stays `false` |
+| `stack_levels` | failed attempt (more levels per shelf), only active with `true`; leave `false` |
 | `cable_lift`, `lift_up_key`, `lift_down_key` | part 3 on/off, keys (UE4SS names, default `PAGE_UP`/`PAGE_DOWN`) |
 | `lang` | hints: `auto` (game language), `de`, `en` |
 | `dev` | developer channel `_dev\cmd.txt`, only for development; leave `false` (the `_dev` folder and its measurement scripts are not part of this repo) |

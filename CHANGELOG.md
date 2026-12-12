@@ -4,6 +4,11 @@ Versions follow `MAJOR.MINOR.PATCH`. Each mod has its own version (see its `mod.
 
 ## SLA Diagnose
 
+### 1.0.1 – 2026-12-12
+
+- The <kbd>F6</kbd> report file now also works when the `reports` folder is missing (e.g. a ZIP packed without empty folders): the mod creates it.
+- Default language without `config.json` is now `auto` everywhere (game language), like the shipped config.
+
 ### 1.0.0 – 2026-12-12
 
 First public release (development versions up to 0.4.0).
@@ -14,6 +19,11 @@ First public release (development versions up to 0.4.0).
 - Read-only, works as host and as guest. English and German.
 
 ## Cable Management
+
+### 1.0.1 – 2026-12-12
+
+- `config.json` is now optional: the built-in defaults are the same as the shipped file. Before, without it the mod did almost nothing.
+- The failed `stack_levels` experiment only runs when set to `true` explicitly. Before, a config without this key turned it on.
 
 ### 1.0.0 – 2026-12-12
 

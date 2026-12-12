@@ -4,11 +4,21 @@
 -- main.lua stays small: the feature logic lives in logic.lua and can be
 -- reloaded while the game runs (developer channel, only with "dev": true).
 
+-- Defaults = the shipped config.json, so the mod works the same without it
+-- (config.json is optional for the DCT ModKit; packed ZIPs may leave it out).
 local cfg = DCT.config({
-  more_cables = false,
+  more_cables = true,
+  cable_values = { ShelfLaneWidth = 25, BundleGap = 0 },
+  cable_levers = {},
   cable_factor = 2,
-  stacking = false,
+  stacking = true,
   max_stack = 2,
+  stack_levels = false,     -- failed experiment, stays off
+  stack_wall_heights = true,
+  cable_lift = true,
+  lift_up_key = "PAGE_UP",
+  lift_down_key = "PAGE_DOWN",
+  lang = "auto",
   dev = false,
 })
 

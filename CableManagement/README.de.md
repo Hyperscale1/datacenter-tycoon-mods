@@ -1,6 +1,6 @@
 # Cable Management
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.0 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.1 · [English](README.md)*
 
 Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discord des Spiels.
 Ändert Spielwerte, wirkt deshalb nur als Host bzw. solo (`multiplayer: host_only`).
@@ -59,7 +59,7 @@ Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discor
 - Nebenwirkung der Wandregal-Höhe 48 cm: Wandregale lassen sich vermutlich auch auf 48 cm bauen (nicht geprüft).
   In der Entwicklung (bis 0.10.1) wurde 48 **vorne** einsortiert (48, 94, 204). Weil das Spiel Wandregal-Slots nach dem Listen-Index
   vergibt und Wandregale sich beim Laden vor „game ready“ registrieren, zeigten die Slots der 94-cm-Wandregale
-  danach auf 48 cm (Auswirkung nicht gemessen). Seit 0.11.0 (und in 1.0.0) wird 48 **hinten angehängt** (94, 204, 48) und schon
+  danach auf 48 cm (Auswirkung nicht gemessen). Seit 0.11.0 (und in allen 1.x-Versionen) wird 48 **hinten angehängt** (94, 204, 48) und schon
   beim Mod-Start gesetzt.
 - Der Mehr-Kabel-Wert ist **gerechnet**, nicht bis zum Limit gemessen.
 - Beim Spielstart hat das DCT ModKit zweimal **gar keine Mods** gefunden (seine Ordnerauflistung über
@@ -85,6 +85,8 @@ Türme, aber angehobene Kabel auf ~1 m (wie „ohne Mod“). Mit Mitspielern noc
 
 ## Einstellungen (`config.json`)
 
+Optional: Ohne `config.json` nutzt die Mod dieselben Werte wie in der mitgelieferten Datei.
+
 | Schlüssel | Bedeutung |
 |---|---|
 | `more_cables` | Teil 1 an/aus |
@@ -92,7 +94,7 @@ Türme, aber angehobene Kabel auf ~1 m (wie „ohne Mod“). Mit Mitspielern noc
 | `cable_levers` / `cable_factor` | optional: diese Werte mit dem Faktor multiplizieren (Standard leer) |
 | `stacking`, `max_stack` | Teil 2 an/aus, höchstens so viele übereinander (2 empfohlen) |
 | `stack_wall_heights` | Höhen der oberen Regale als Wandregal-Höhen anhängen (richtige Kabelhöhe) |
-| `stack_levels` | gescheiterter Versuch (mehr Ebenen pro Regal), bleibt `false` |
+| `stack_levels` | gescheiterter Versuch (mehr Ebenen pro Regal), nur mit `true` aktiv; auf `false` lassen |
 | `cable_lift`, `lift_up_key`, `lift_down_key` | Teil 3 an/aus, Tasten (UE4SS-Namen, Standard `PAGE_UP`/`PAGE_DOWN`) |
 | `lang` | Hinweise: `auto` (Spielsprache), `de`, `en` |
 | `dev` | Entwickler-Kanal `_dev\cmd.txt`, nur zum Entwickeln; auf `false` lassen (Ordner `_dev` mit den Messskripten ist nicht im Repo) |

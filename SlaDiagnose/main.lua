@@ -7,7 +7,7 @@
 -- game restart.
 
 local cfg = DCT.config({
-  lang = "en",        -- "en" or "de"
+  lang = "auto",      -- "auto" = game language, or "en" / "de"
   toasts = true,      -- show in-game toasts
   report_key = "F6",  -- key for the full report
   sample_ms = 1000,   -- how often contracts and racks are checked

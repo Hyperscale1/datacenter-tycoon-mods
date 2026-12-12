@@ -11,7 +11,7 @@
 --
 -- Read-only: nothing here writes a game value. Output: toasts (the game's own
 -- local notification system), the UE4SS console and files in this mod folder.
-local M = { VERSION = "1.0.0" }
+local M = { VERSION = "1.0.1" }
 local json = DCT.json
 
 -- Config (re-read on every reload, so config.json changes apply with "reload").
@@ -719,7 +719,14 @@ function M.report(src)
   local saved = nil
   if C.report_file then
     local name = "sla_report_" .. os.date("%Y-%m-%d_%H-%M-%S") .. ".txt"
-    if write(MOD_DIR .. "/reports/" .. name, report .. "\n") then saved = name end
+    local path = MOD_DIR .. "/reports/" .. name
+    local ok = write(path, report .. "\n")
+    if not ok then
+      -- reports/ can be missing (a ZIP packed without empty folders): create it once, try again.
+      pcall(function() require("dctmk.util").mkdir(MOD_DIR .. "/reports") end)
+      ok = write(path, report .. "\n")
+    end
+    if ok then saved = name end
   end
 
   -- Toasts: one per running contract (worst first), then a pointer to the report.

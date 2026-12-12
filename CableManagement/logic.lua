@@ -1,5 +1,5 @@
 -- Cable Management logic (reloadable). Globals from main.lua: DCT, CFG, STATE, MOD_DIR.
-local M = { VERSION = "1.0.0" }
+local M = { VERSION = "1.0.1" }
 
 -- Floor shelves (cable and pipe). Wall shelves are not stacked (design decision, 12.12.2026).
 local STACK_DEFS = {
@@ -256,7 +256,7 @@ end
 local function apply_stacking(log)
   local n = apply_defs()
   -- Cable levels of stacked shelves: the shelf's own levels repeated every 48 cm.
-  if CFG.stack_levels ~= false then
+  if CFG.stack_levels == true then
     local cs = resolve(CABLE)
     local base = original_list(CABLE, "ShelfLevelHeights")
     local levels = {}

@@ -1,6 +1,6 @@
 # SLA Diagnose
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.0 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.1 · [Deutsch](README.de.md)*
 
 Shows **why** a cloud customer's SLA breaks, instead of leaving you to guess.
 **Read-only:** it never changes game values or your save.
@@ -27,6 +27,8 @@ Shows **why** a cloud customer's SLA breaks, instead of leaving you to guess.
 - In training runs a failure also costs a checkpoint (measured: 2:00 min of progress).
 
 ## Settings (`config.json`)
+
+Optional: without `config.json` the mod uses the same values as listed in the shipped file.
 
 | Key | Meaning |
 |---|---|
