@@ -1,0 +1,19 @@
+# Developer channel and measurement output (local only)
+_dev/
+**/_dev/
+
+# SLA Diagnose reports written in game (keep the empty folder)
+SlaDiagnose/reports/*
+!SlaDiagnose/reports/.gitkeep
+
+# Code patches are not published in this repository
+**/patches/
+
+# Full-size screenshot stays local; the README uses the 1600 px JPG
+screenshots/cable-management-tower.png
+
+# ModKit dumps and local files
+_dump/
+*.log
+Thumbs.db
+desktop.ini

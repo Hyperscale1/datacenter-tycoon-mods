@@ -1,0 +1,148 @@
+<div align="center">
+
+# Data Center Tycoon Mods
+
+**Two Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
+See *why* your cloud SLAs break, and fit more cables into your server room.
+
+![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-2b6cb0)
+![DCT ModKit 0.2.0](https://img.shields.io/badge/DCT%20ModKit-0.2.0-2f855a)
+![Unreal Engine 5.8](https://img.shields.io/badge/Unreal%20Engine-5.8-555)
+![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
+
+*Unofficial mods for Data Center Tycoon. Not verified by the developer.*
+
+[Mods](#mods) · [Install](#installation) · [Co-op](#co-op) · [Compatibility](#compatibility) · [Known limits](#known-limits) · [Problems?](#reporting-problems) · [Uninstall](#uninstall) · [Deutsch](#deutsch)
+
+</div>
+
+<p align="center">
+  <img src="screenshots/cable-management-tower.jpg" alt="Two floor cable shelves stacked on top of each other, with cables on both the lower and the upper shelf" width="100%">
+  <br><sub><b>Cable Management:</b> two floor shelves stacked, cables on both levels (game UI in German)</sub>
+</p>
+
+## Mods
+
+| Mod | What it does | Changes game values? | Co-op |
+|---|---|---|---|
+| [**SLA Diagnose**](SlaDiagnose/) `0.4.0` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
+| [**Cable Management**](CableManagement/) `0.11.0` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
+
+### SLA Diagnose
+
+Stop guessing why a contract fails. The mod watches your cloud contracts and racks and tells you the cause.
+
+- **Toasts in game** (the game's own notification system):
+  - a cloud rack went down or is throttled, with cause and device, e.g. *"Mainframe 09: rack cooling loop needs service – delivers 63 %"*
+  - a rack is fully back (with how long it was out)
+  - a checkpoint was lost (how much training progress must be redone)
+  - SLA at risk / breached / contract terminated, with the main cause
+- **<kbd>F6</kbd> report** on all running contracts and those finished in this session (toasts + UE4SS console + a text file in `SlaDiagnose/reports/`): availability vs. target, allowed and used downtime seconds, time left, every rack with its delivery share, downtime causes in seconds, game warnings (marked when they affect a cloud rack).
+- **Read-only:** never writes game values or your save.
+- English and German (follows the game language).
+
+→ [Full description, settings, how the game computes SLAs](SlaDiagnose/README.md)
+
+### Cable Management
+
+- **More cables per shelf** (cable and pipe shelves, floor and wall): cable lane per shelf cell 20 → 25 cm and no gap between cables (0.4 → 0 cm). Computed from the game values: power about 6 → 8, pipes 3 → 4 per 25 cm cell and level (+33 %).
+- **Stackable floor shelves** (cable shelf and pipe shelf, also the 25 cm ones): one on top of another, **at most 2 high**.
+- **Cables on the upper shelf:** look at a cable on a stack and press <kbd>Page Up</kbd> to put that cable segment on the upper shelf, <kbd>Page Down</kbd> to put it back on the lower one. The game itself only routes cables on the lower shelf.
+- Hints in English and German.
+
+→ [Full description, measurements, settings](CableManagement/README.md)
+
+## Requirements
+
+| | Version | Where |
+|---|---|---|
+| Data Center Tycoon | Steam | [Store page](https://store.steampowered.com/app/5458740/) |
+| UE4SS | **4.0.0** (first version with UE 5.8 support) | [RE-UE4SS v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) |
+| DCT ModKit | **0.2.0** (by MajinBarx) | [DCT ModKit v0.2.0 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.0) |
+
+Both mods declare `min_modkit 0.1.0`; they were developed and tested with ModKit 0.2.0.
+
+## Installation
+
+> [!IMPORTANT]
+> **Back up your saves first.** They are in `%LOCALAPPDATA%\AITycoon\Saved\SaveGames`.
+
+1. **Install UE4SS and the DCT ModKit** as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
+   When it works, `ue4ss\UE4SS.log` (next to the game's `.exe` in `AITycoon\Binaries\Win64`) shows `[DCTModKit] ready`.
+2. **Download this repository:** green **Code** button → **Download ZIP**, then extract it.
+3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement` or both) into the `DCTMods` folder of your game:
+   ```
+   DataCenter Tycoon/
+     DCTMods/
+       SlaDiagnose/
+       CableManagement/
+   ```
+   Your game folder: Steam → right-click the game → **Manage** → **Browse local files**.
+4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 0.4.0`.
+
+Each mod has a `config.json` with its settings, explained in the mod's README.
+
+## Co-op
+
+| Mod | Behaviour |
+|---|---|
+| SLA Diagnose | `multiplayer: any`. Works as guest too, because it only reads. As a guest it shows what your own game knows about the contracts (the host sends the cloud data). |
+| Cable Management | `multiplayer: host_only`. Only the host needs it; it only acts with host authority. **It changes game values for everyone in the session** (more cables per shelf, stacking), so tell your co-op players before you use it. Guests without the mod see the stacks, but lifted cables at about 1 m height. **Not tested with other players yet.** |
+
+## Compatibility
+
+- Developed and tested on **12 December 2026** with the Steam build of that day, **UE4SS 4.0.0** and **DCT ModKit 0.2.0**.
+- The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
+
+## Known limits
+
+The full, honest lists are in each mod's README. The most important ones:
+
+**Cable Management**
+
+- **Removing the upper shelf of a stack:** the game drops *all* cables of that spot onto the floor, including those on the lower shelf, and the lower shelf counts as "not there" for cables. **Fix: save once and reload**, then the game uses the lower shelf again (checked in game). The dropped cables have to be laid again (cable tool, hold <kbd>Q</kbd> = automatic route).
+- Re-planning a cable (cable tool, moving corners, automatic route) can bring an upper cable back down. Just press <kbd>Page Up</kbd> again.
+- At most 2 shelves per stack: the game can only draw cables on the lowest and the top shelf of a stack.
+- The "more cables" value is computed from the game values, not measured up to the limit.
+- 40 cm lanes looked fine but crashed the game shortly after, so the mod uses 25 cm.
+- Not tested in co-op.
+
+**SLA Diagnose**
+
+- As a co-op guest it only knows what the host sends to your game.
+
+**Both**
+
+- Twice at game start the DCT ModKit found no mods at all (cause unknown); another restart helped. `UE4SS.log` then shows `DCT ModKit ready` without any `loaded …` lines.
+
+## Uninstall
+
+- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose` or `-CableManagement` (minus in front), restart the game.
+- **Remove a mod:** delete its folder in `DCTMods`.
+- **Without Cable Management, saves still load** (checked on a copy): stacked shelves stay where they are, cables on the lower shelf are normal, cables on the upper shelf keep their points but are drawn at about 1 m height (looks only). Details in the [Cable Management README](CableManagement/README.md#save-without-the-mod).
+- Remove UE4SS and the ModKit as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
+
+## Reporting problems
+
+- **Game bug?** Turn **all** mods off first (see [Uninstall](#uninstall)). Only if it still happens without mods, report it to the game developer. Bugs caused by mods are not game bugs.
+- **Problem with one of these mods?** Open an [issue here](https://github.com/shinobiofgloom/datacenter-tycoon-mods/issues) or post in the **mod-support** channel of the game's Discord. Please add your `UE4SS.log`.
+
+## Disclaimer
+
+These are **unofficial mods** for Data Center Tycoon, **not verified by the developer** and not made or supported by them. The developer allowed showing these mods on the game's Discord and on Steam and linking this repository (12 December 2026). Use them at your own risk and back up your saves.
+
+## Credits
+
+- [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) by the RE-UE4SS team
+- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) by MajinBarx (including its native code-patch DLL)
+- Idea for Cable Management: Ben2610 from the game's Discord
+
+## License
+
+[MIT](LICENSE) © 2026 shinobiofgloom
+
+## Deutsch
+
+Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md).
+Beide Mods zeigen ihre Hinweise auf Deutsch, wenn das Spiel auf Deutsch läuft.
+Inoffizielle Mods, nicht vom Entwickler geprüft. Vor Fehlermeldungen ans Spiel alle Mods ausschalten; Probleme mit diesen Mods bitte als GitHub-Issue oder im Kanal mod-support im Discord des Spiels.

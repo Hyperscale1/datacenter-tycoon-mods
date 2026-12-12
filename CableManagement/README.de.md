@@ -1,0 +1,119 @@
+# Cable Management
+
+*Mod für Data Center Tycoon (DCT ModKit) · Version 0.11.0 · [English](README.md)*
+
+Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discord des Spiels.
+Ändert Spielwerte, wirkt deshalb nur als Host bzw. solo (`multiplayer: host_only`).
+
+![Zwei gestapelte Boden-Kabelregale, Kabel auf dem unteren und dem oberen Regal](../screenshots/cable-management-tower.jpg)
+
+## Was sie macht
+
+1. **Mehr Kabel pro Regal** (Kabel- und Rohrregale, Boden und Wand): Kabelspur je Regalfeld
+   20 → 25 cm (so breit wie das Regal) und kein Abstand mehr zwischen den Kabeln (0,4 → 0 cm).
+   Gerechnet aus den Spielwerten: Strom etwa 6 → 8, Rohre 3 → 4 je 25-cm-Feld und Ebene (+33 %).
+   **Nicht bis zum Limit nachgemessen**, siehe unten.
+2. **Bodenregale stapelbar** (Kabelregal, Rohrregal, je auch 25 cm): eins auf ein anderes, **höchstens 2 hoch**.
+3. **Kabel aufs obere Regal**: Auf ein Kabel auf einem Turm schauen und <kbd>Bild auf</kbd> drücken → das
+   Kabelstück liegt auf dem oberen Regal. <kbd>Bild ab</kbd> → zurück aufs untere. Das Spiel selbst legt Kabel
+   nur aufs untere Regal; das obere geht nur über diese Taste. Unter dem ganzen Kabelstück muss ein
+   gleich hoher Turm stehen, sonst kommt ein Hinweis.
+4. **Warnung**: Wird das obere Regal eines Turms abgebaut, zeigt die Mod einen Hinweis (siehe Bekannte Haken).
+   Diese Warnung ist eingebaut, aber noch nicht im Spiel gesehen worden.
+
+## Wie das Spiel Regale und Kabel behandelt (am 12.12.2026 am Spiel gemessen)
+
+- **Regal-Limit = Spurbreite**: `DCTCableSettings.ShelfLaneWidth` 3 statt 20 → kein Kabel passt mehr aufs
+  Regal; 6,4 cm → nur noch 2 Stromkabel nebeneinander. **Nicht** das Limit: `TrayCapacity`
+  (mit 2 passten weiter Kabel drauf) und `ShelfMaxRows` (6 Reihen änderten bei 6,4 cm nichts).
+- 40 cm Spur ging auch und sah gut aus, kurz danach stürzte das Spiel aber **im eigenen Code** ab.
+  Verdacht (nicht bewiesen): Die Spur ist dann breiter als das 25-cm-Raster des Spiels. Darum 25 cm.
+- **Stapeln**: Das Bau-Zielen nutzt den Sichtkanal, die Hülle (`Bounds`) eines Bodenregals ignoriert ihn,
+  und als Untergrund zählt nur feste Welt. Die Mod lässt die Hülle den Sichtkanal blocken, **aber nur
+  solange ein Bodenregal zum Platzieren in der Hand ist**. Sonst gehen keine Kabel mehr auf Regale
+  (das Kabelwerkzeug zielt mit demselben Kanal). Dazu `bAllowStacking`/`bSupportsBuilding` an,
+  `bRequireGround` aus für die vier Bodenregal-Definitionen.
+- **Höhengrenze**: Das oberste Regal eines vollen Turms blockt den Sichtkanal nicht, dann gibt es
+  nichts zum Draufbauen. (Umschalten von `bAllowStacking` beim Zielen hat nicht gereicht.)
+- **Kabel im Turm**: Das Spiel führt pro Stelle nur *ein* Regal. Seine Kabelplanung nutzt das untere,
+  angehobene Kabelpunkte behält es (werden auch gespeichert). **Gezeichnet** werden Kabel aber auf der
+  nächsten Höhe, die das Spiel kennt: Bodenregal-Ebenen 6/22/38 cm, Wandregale 94/204 cm plus diese
+  Ebenen. Ein Kabel auf 70,6 cm wurde deshalb auf ~1 m gezeichnet. Die Mod hängt 48 cm als zusätzliche
+  Wandregal-Höhe an (`WallShelfHeights` 94, 204 → 94, 204, 48); dann liegt es sichtbar richtig.
+  Ein mittleres Regal (3er-Turm) kann das Spiel nicht sauber darstellen, deshalb höchstens 2.
+- **Warum das so ist** (12.12.2026 in der exe nachgelesen und im Spielspeicher gemessen): Das Kabel-Subsystem
+  führt eine Feld-Tabelle mit Schlüssel (x, y, Ebenen-Slot). Slots 0–1 sind Deckentrassen, 3–5 die drei
+  Bodenregal-Ebenen, ab 6 je drei Slots pro Eintrag in `WallShelfHeights` (Reihenfolge der Liste!). Ein
+  Bodenregal hat immer die Slots 3–5, egal wie hoch es steht. Das obere Regal eines Turms **überschreibt**
+  deshalb beim Bauen die Einträge des unteren, und beim Abbau löscht das Spiel sie (gemessen: alle 12 Einträge
+  des unteren Regals gehörten dem oberen).
+
+## Bekannte Haken
+
+- **Oberes Regal abbauen** → das Spiel legt alle Kabel dieser Stelle auf den Boden, auch die vom unteren Regal,
+  und das untere Regal gilt für Kabel als „nicht da“. **Abhilfe: einmal speichern und neu laden**, dann nimmt das
+  Spiel das untere Regal wieder (nachgeprüft). Die herabgefallenen Kabel muss man neu verlegen (Kabelwerkzeug,
+  <kbd>Q</kbd> halten = automatische Route). Bodenkabel können im Spiel Stolpern/Störungen machen.
+- **Kabel neu planen** (Kabelwerkzeug, Ecken verschieben, automatische Route) kann ein oberes Kabel
+  wieder nach unten holen. Dann einfach erneut <kbd>Bild auf</kbd>.
+- Nebenwirkung der Wandregal-Höhe 48 cm: Wandregale lassen sich vermutlich auch auf 48 cm bauen (nicht geprüft).
+  Bis 0.10.1 wurde 48 **vorne** einsortiert (48, 94, 204). Weil das Spiel Wandregal-Slots nach dem Listen-Index
+  vergibt und Wandregale sich beim Laden vor „game ready“ registrieren, zeigten die Slots der 94-cm-Wandregale
+  danach auf 48 cm (Auswirkung nicht gemessen). Seit 0.11.0 wird 48 **hinten angehängt** (94, 204, 48) und schon
+  beim Mod-Start gesetzt.
+- Der Mehr-Kabel-Wert ist **gerechnet**, nicht bis zum Limit gemessen.
+- Beim Spielstart hat das DCT ModKit zweimal **gar keine Mods** gefunden (seine Ordnerauflistung über
+  `cmd` kam leer zurück). Ursache unbekannt, ein weiterer Neustart half. Im UE4SS-Log steht dann nur
+  „DCT ModKit ready“ ohne „loaded …“-Zeilen.
+
+## Spielstand ohne Mod
+
+Am 12.12.2026 an einer Kopie nachgeprüft:
+
+- Gestapelte Regale **bleiben stehen** (aus dem Spielstand geladen auf 0,6 und 48,6 cm).
+- Kabel auf dem unteren Regal liegen normal.
+- Kabel auf dem oberen Regal behalten ihre Punkte, werden ohne Mod aber auf **etwa 1 m Höhe gezeichnet**
+  (schweben über dem Turm). Nur Optik; mit Mod liegen sie wieder richtig.
+- Ohne Mod kann man nicht mehr stapeln und keine Kabel hochlegen; die Regale haben wieder 20 cm Spur.
+- Ein Regal, das mit Mod voller belegt wurde als ohne Mod erlaubt, wurde **nicht** getestet.
+
+## Koop
+
+`host_only`: Nur der Host braucht die Mod, sie wirkt nur mit Host-Rechten. **Sie ändert Spielwerte für alle in der
+Sitzung**, deshalb Mitspieler vorher Bescheid geben. Gäste ohne Mod sehen
+Türme, aber angehobene Kabel auf ~1 m (wie „ohne Mod“). Mit Mitspielern noch nicht getestet.
+
+## Einstellungen (`config.json`)
+
+| Schlüssel | Bedeutung |
+|---|---|
+| `more_cables` | Teil 1 an/aus |
+| `cable_values` | feste Werte für `DCTCableSettings` (Standard: `ShelfLaneWidth` 25, `BundleGap` 0) |
+| `cable_levers` / `cable_factor` | optional: diese Werte mit dem Faktor multiplizieren (Standard leer) |
+| `stacking`, `max_stack` | Teil 2 an/aus, höchstens so viele übereinander (2 empfohlen) |
+| `stack_wall_heights` | Höhen der oberen Regale als Wandregal-Höhen anhängen (richtige Kabelhöhe) |
+| `stack_levels` | gescheiterter Versuch (mehr Ebenen pro Regal), bleibt `false` |
+| `cable_lift`, `lift_up_key`, `lift_down_key` | Teil 3 an/aus, Tasten (UE4SS-Namen, Standard `PAGE_UP`/`PAGE_DOWN`) |
+| `lang` | Hinweise: `auto` (Spielsprache), `de`, `en` |
+| `dev` | Entwickler-Kanal `_dev\cmd.txt`, nur zum Entwickeln; auf `false` lassen (Ordner `_dev` mit den Messskripten ist nicht im Repo) |
+
+<kbd>Strg</kbd>+<kbd>F7</kbd> lädt `config.json` neu (ModKit-Taste). Tasten-Änderungen brauchen einen Spielneustart.
+
+## Ausschalten / Entfernen
+
+- Aus: in `DCTMods\load_order.txt` die Zeile `-CableManagement` eintragen (bzw. `CableManagement` zu `-CableManagement` ändern), Spiel neu starten.
+- Entfernen: Ordner `DCTMods\CableManagement` löschen. Spielstände bleiben ladbar (siehe oben).
+
+## Hinweis für Modder
+
+Der Code prüft auf einen optionalen Code-Patch (`patches/tower_levels.json`, DCT ModKit 0.2.0), der **nicht** in
+diesem Repo liegt. Ohne ihn verhält sich die Mod genau wie hier beschrieben.
+
+## Probleme
+
+Vor Fehlermeldungen ans Spiel alle Mods ausschalten. Probleme mit dieser Mod: [GitHub-Issues](https://github.com/shinobiofgloom/datacenter-tycoon-mods/issues) oder der
+Kanal mod-support im Discord des Spiels.
+
+## Lizenz
+
+[MIT](../LICENSE)

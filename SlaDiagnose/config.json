@@ -1,0 +1,13 @@
+{
+  // "auto" follows the game language; or "en" / "de"
+  "lang": "auto",
+  "toasts": true,
+  "toast_rack_down": true,
+  "toast_rack_up": true,
+  "toast_gap_s": 20,
+  "report_toasts": 4,
+  "report_file": true,
+  "report_key": "F6",
+  "sample_ms": 1000,
+  "dev": false
+}

@@ -1,0 +1,33 @@
+{
+  // Part 1: more cables per shelf (cable and pipe shelves, floor and wall).
+  // Measured 12 Dec 2026: the limit is the lane width per 25 cm cell and level
+  // (ShelfLaneWidth 3 instead of 20 -> nothing fits any more). Not: TrayCapacity, ShelfMaxRows.
+  // 40 cm worked, then the game crashed in its own code (suspected: wider than the grid).
+  // So: lane as wide as the shelf (25 cm) and no gap between cables.
+  "more_cables": true,
+  "cable_values": { "ShelfLaneWidth": 25, "BundleGap": 0 },
+
+  // Part 2: floor shelves stackable, at most this many on top of each other.
+  // 2, because the game can only draw cables in a stack on the lowest and the top
+  // shelf (measured 12 Dec 2026); a middle shelf would only be decoration.
+  "stacking": true,
+  "max_stack": 2,
+  // Cable levels of stacked shelves: attempt on 12 Dec 2026 failed (cables no longer
+  // went onto any shelf). Stays off.
+  "stack_levels": false,
+  // Append the heights of upper shelves as wall shelf heights (since 0.11.0), so the game
+  // draws lifted cables there (otherwise they snap to ~100 cm).
+  "stack_wall_heights": true,
+
+  // Part 3: put cables on stacked shelves. Look at a cable on a stack,
+  // Page Up = onto the top shelf, Page Down = back onto the lowest.
+  "cable_lift": true,
+  "lift_up_key": "PAGE_UP",
+  "lift_down_key": "PAGE_DOWN",
+
+  // Language of the hints: "auto" (game language), "de" or "en"
+  "lang": "auto",
+
+  // Developer channel (_dev\cmd.txt). Leave false.
+  "dev": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "SlaDiagnose",
+  "name": "SLA Diagnose",
+  "version": "0.4.0",
+  "author": "shinobiofgloom",
+  "description": "Shows why cloud customer SLAs break. Read-only: never changes game values or saves.",
+  "min_modkit": "0.1.0",
+  "multiplayer": "any"
+}
