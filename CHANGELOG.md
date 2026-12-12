@@ -33,3 +33,14 @@ First public release (development versions up to 0.11.0).
 - Floor cable and pipe shelves stackable 2 high.
 - <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable segment to the upper/lower shelf of a stack.
 - Host only. English and German hints.
+
+## Power Strip Plus
+
+### 1.0.0 – 2026-12-13
+
+First public release.
+
+- Sets the limits of the four distributor sizes (game: 20 / 50 / 200 / 400 kW). Default: size 4 takes 1200 kW, the others stay as in the game.
+- Every size adjustable in `config.json` (20–4000 kW, never below the game's value), with a settings list for the DCT Launcher 0.3.0 or newer.
+- The game uses the same table for all distributors, so network switches of the same size get the new value too.
+- Host only.

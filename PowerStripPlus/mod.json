@@ -1,0 +1,23 @@
+{
+  "id": "PowerStripPlus",
+  "name": "Power Strip Plus",
+  "version": "1.0.0",
+  "author": "shinobiofgloom",
+  "description": "Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Also applies to network switches of the same size. Host only.",
+  "min_modkit": "0.1.0",
+  "multiplayer": "host_only",
+  "settings": [
+    { "key": "tier1_kw", "type": "number", "default": 20, "min": 20, "max": 200, "step": 10, "unit": "kW",
+      "label": { "en": "Size 1 limit", "de": "Grenze Größe 1" },
+      "help": { "en": "Smallest size. The game uses 20 kW. Applies to every distributor of this size.", "de": "Kleinste Größe. Das Spiel nutzt 20 kW. Gilt für alle Verteiler dieser Größe." } },
+    { "key": "tier2_kw", "type": "number", "default": 50, "min": 50, "max": 500, "step": 10, "unit": "kW",
+      "label": { "en": "Size 2 limit", "de": "Grenze Größe 2" },
+      "help": { "en": "The game uses 50 kW. Applies to every distributor of this size.", "de": "Das Spiel nutzt 50 kW. Gilt für alle Verteiler dieser Größe." } },
+    { "key": "tier3_kw", "type": "number", "default": 200, "min": 200, "max": 2000, "step": 50, "unit": "kW",
+      "label": { "en": "Size 3 limit", "de": "Grenze Größe 3" },
+      "help": { "en": "The game uses 200 kW. Applies to every distributor of this size.", "de": "Das Spiel nutzt 200 kW. Gilt für alle Verteiler dieser Größe." } },
+    { "key": "tier4_kw", "type": "number", "default": 1200, "min": 400, "max": 4000, "step": 50, "unit": "kW",
+      "label": { "en": "Size 4 limit", "de": "Grenze Größe 4" },
+      "help": { "en": "Largest size. The game uses 400 kW. Applies to every distributor of this size, network switches too.", "de": "Größte Größe. Das Spiel nutzt 400 kW. Gilt für alle Verteiler dieser Größe, auch Netzwerk-Switches." } }
+  ]
+}

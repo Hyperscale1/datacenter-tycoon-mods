@@ -2,8 +2,8 @@
 
 # Data Center Tycoon Mods
 
-**Two Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
-See *why* your cloud SLAs break, and fit more cables into your server room.
+**Three Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
+See *why* your cloud SLAs break, fit more cables into your server room, and let power distributors carry more.
 
 ![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-2b6cb0)
 ![DCT ModKit 0.2.0](https://img.shields.io/badge/DCT%20ModKit-0.2.0-2f855a)
@@ -27,6 +27,7 @@ See *why* your cloud SLAs break, and fit more cables into your server room.
 |---|---|---|---|
 | [**SLA Diagnose**](SlaDiagnose/) `1.0.1` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
 | [**Cable Management**](CableManagement/) `1.0.1` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
+| [**Power Strip Plus**](PowerStripPlus/) `1.0.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. | Yes | Host only |
 
 ### SLA Diagnose
 
@@ -52,6 +53,15 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 
 → [Full description, measurements, settings](CableManagement/README.md)
 
+### Power Strip Plus
+
+- **More power per distributor:** the game limits a distributor by its size (20 / 50 / 200 / 400 kW). The mod raises size 4 to **1200 kW**; all four sizes are adjustable (20–4000 kW, never below the game's value).
+- **Same table for all distributors:** the game uses these limits for every kind of distributor, so network switches of the same size get the new value too (measured), probably coolant and water manifolds as well.
+- Checked in game: the distributor shows the new limit, and the overload warning moves with it. Nothing is written to your save.
+- Settings window in the DCT Launcher 0.3.0 or newer.
+
+→ [Full description, measurements, settings](PowerStripPlus/README.md)
+
 ## Requirements
 
 | | Version | Where |
@@ -60,7 +70,7 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 | UE4SS | **4.0.0** (first version with UE 5.8 support) | [RE-UE4SS v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) |
 | DCT ModKit | **0.2.0** (by MajinBarx) | [DCT ModKit v0.2.0 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.0) |
 
-Both mods declare `min_modkit 0.1.0`; they were developed and tested with ModKit 0.2.0.
+All mods declare `min_modkit 0.1.0`; they were developed and tested with ModKit 0.2.0.
 
 ## Installation
 
@@ -70,12 +80,13 @@ Both mods declare `min_modkit 0.1.0`; they were developed and tested with ModKit
 1. **Install UE4SS and the DCT ModKit** as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
    When it works, `ue4ss\UE4SS.log` (next to the game's `.exe` in `AITycoon\Binaries\Win64`) shows `[DCTModKit] ready`.
 2. **Download this repository:** green **Code** button → **Download ZIP**, then extract it.
-3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement` or both) into the `DCTMods` folder of your game:
+3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement`, `PowerStripPlus`) into the `DCTMods` folder of your game:
    ```
    DataCenter Tycoon/
      DCTMods/
        SlaDiagnose/
        CableManagement/
+       PowerStripPlus/
    ```
    Your game folder: Steam → right-click the game → **Manage** → **Browse local files**.
 4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.1`.
@@ -88,10 +99,11 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 |---|---|
 | SLA Diagnose | `multiplayer: any`. Works as guest too, because it only reads. As a guest it shows what your own game knows about the contracts (the host sends the cloud data). |
 | Cable Management | `multiplayer: host_only`. Only the host needs it; it only acts with host authority. **It changes game values for everyone in the session** (more cables per shelf, stacking), so tell your co-op players before you use it. Guests without the mod see the stacks, but lifted cables at about 1 m height. **Not tested with other players yet.** |
+| Power Strip Plus | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (higher distributor limits), so tell your co-op players before you use it. **Not tested with other players yet.** |
 
 ## Compatibility
 
-- Developed and tested on **12 December 2026** with the Steam build of that day, **UE4SS 4.0.0** and **DCT ModKit 0.2.0**.
+- Developed and tested on **12–13 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0**.
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
@@ -111,13 +123,20 @@ The full, honest lists are in each mod's README. The most important ones:
 
 - As a co-op guest it only knows what the host sends to your game.
 
+**Power Strip Plus**
+
+- The new limits also apply to network switches (and probably coolant and water manifolds) of the same size: the game uses one table for all distributors.
+- Not tested with a real load above 400 kW on one distributor (the test save had at most 157 kW); the game took the new value at once and showed it.
+- Without the mod, distributors carrying more than the game's limit are overloaded again and hold racks back.
+- Not tested in co-op.
+
 **Both**
 
 - Twice at game start the DCT ModKit found no mods at all (cause unknown); another restart helped. `UE4SS.log` then shows `DCT ModKit ready` without any `loaded …` lines.
 
 ## Uninstall
 
-- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose` or `-CableManagement` (minus in front), restart the game.
+- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose`, `-CableManagement` or `-PowerStripPlus` (minus in front), restart the game.
 - **Remove a mod:** delete its folder in `DCTMods`.
 - **Without Cable Management, saves still load** (checked on a copy): stacked shelves stay where they are, cables on the lower shelf are normal, cables on the upper shelf keep their points but are drawn at about 1 m height (looks only). Details in the [Cable Management README](CableManagement/README.md#save-without-the-mod).
 - Remove UE4SS and the ModKit as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
@@ -143,6 +162,6 @@ These are **unofficial mods** for Data Center Tycoon, **not verified by the deve
 
 ## Deutsch
 
-Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md).
-Beide Mods zeigen ihre Hinweise auf Deutsch, wenn das Spiel auf Deutsch läuft.
+Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md).
+SLA Diagnose und Cable Management zeigen ihre Hinweise auf Deutsch, wenn das Spiel auf Deutsch läuft.
 Inoffizielle Mods, nicht vom Entwickler geprüft. Vor Fehlermeldungen ans Spiel alle Mods ausschalten; Probleme mit diesen Mods bitte als GitHub-Issue oder im Kanal mod-support im Discord des Spiels.
