@@ -1,9 +1,36 @@
 {
   "id": "CableManagement",
   "name": "Cable Management",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "shinobiofgloom",
   "description": "More cables per shelf, floor shelves stackable 2 high, Page Up/Down moves a cable to the upper/lower shelf. Host only.",
   "min_modkit": "0.1.0",
-  "multiplayer": "host_only"
+  "multiplayer": "host_only",
+  "settings": [
+    { "key": "more_cables", "type": "bool", "default": true,
+      "label": { "en": "More cables per shelf", "de": "Mehr Kabel pro Regal" },
+      "help": { "en": "Cable and pipe shelves, floor and wall. Off: the game's values.", "de": "Kabel- und Rohrregale, Boden und Wand. Aus: Werte des Spiels." } },
+    { "key": "cable_values.ShelfLaneWidth", "type": "number", "default": 25, "min": 20, "max": 25, "step": 1, "unit": "cm",
+      "label": { "en": "Cable lane width", "de": "Breite der Kabelspur" },
+      "help": { "en": "The game itself uses 20 cm. Wider than 25 cm is blocked: 40 cm crashed the game.", "de": "Das Spiel selbst nutzt 20 cm. Breiter als 25 cm ist gesperrt: 40 cm ließ das Spiel abstürzen." } },
+    { "key": "cable_values.BundleGap", "type": "number", "default": 0, "min": 0, "max": 0.4, "step": 0.1,
+      "label": { "en": "Gap between cables", "de": "Abstand zwischen Kabeln" },
+      "help": { "en": "The game itself uses 0.4.", "de": "Das Spiel selbst nutzt 0,4." } },
+    { "key": "stacking", "type": "bool", "default": true,
+      "label": { "en": "Stack floor shelves", "de": "Bodenregale stapeln" },
+      "help": { "en": "Floor cable and pipe shelves 2 high.", "de": "Boden-Kabel- und Rohrregale 2 hoch." } },
+    { "key": "cable_lift", "type": "bool", "default": true,
+      "label": { "en": "Move cables by key", "de": "Kabel per Taste umlegen" },
+      "help": { "en": "Look at a cable on a stack and press a key for the upper or lower shelf. Needs \"Stack floor shelves\".", "de": "Auf ein Kabel an einem Turm schauen und die Taste fürs obere oder untere Regal drücken. Braucht „Bodenregale stapeln“." } },
+    { "key": "lift_up_key", "type": "key", "default": "PAGE_UP",
+      "label": { "en": "Key: onto the upper shelf", "de": "Taste: aufs obere Regal" } },
+    { "key": "lift_down_key", "type": "key", "default": "PAGE_DOWN",
+      "label": { "en": "Key: back onto the lower shelf", "de": "Taste: zurück aufs untere Regal" } },
+    { "key": "lang", "type": "choice", "default": "auto",
+      "label": { "en": "Language of the hints", "de": "Sprache der Hinweise" },
+      "options": [
+        { "value": "auto", "label": { "en": "Like the game", "de": "Wie im Spiel" } },
+        { "value": "en", "label": "English" },
+        { "value": "de", "label": "Deutsch" } ] }
+  ]
 }

@@ -1,9 +1,39 @@
 {
   "id": "SlaDiagnose",
   "name": "SLA Diagnose",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "shinobiofgloom",
   "description": "Shows why cloud customer SLAs break. Read-only: never changes game values or saves.",
   "min_modkit": "0.1.0",
-  "multiplayer": "any"
+  "multiplayer": "any",
+  "settings": [
+    { "key": "lang", "type": "choice", "default": "auto",
+      "label": { "en": "Language", "de": "Sprache" },
+      "help": { "en": "Language of toasts and reports.", "de": "Sprache der Hinweise und Berichte." },
+      "options": [
+        { "value": "auto", "label": { "en": "Like the game", "de": "Wie im Spiel" } },
+        { "value": "en", "label": "English" },
+        { "value": "de", "label": "Deutsch" } ] },
+    { "key": "toasts", "type": "bool", "default": true,
+      "label": { "en": "Show toasts", "de": "Hinweise im Spiel zeigen" },
+      "help": { "en": "Off: no toasts at all. The report key still writes to the UE4SS console and the report file.", "de": "Aus: gar keine Hinweise. Die Berichtstaste schreibt weiter in die UE4SS-Konsole und die Berichtsdatei." } },
+    { "key": "toast_rack_down", "type": "bool", "default": true,
+      "label": { "en": "Toast when a rack fails", "de": "Hinweis, wenn ein Rack ausfällt" },
+      "help": { "en": "A cloud contract rack goes down or is throttled, with cause and device.", "de": "Ein Rack eines Cloud-Vertrags fällt aus oder wird gedrosselt, mit Ursache und Gerät." } },
+    { "key": "toast_rack_up", "type": "bool", "default": true,
+      "label": { "en": "Toast when a rack is back", "de": "Hinweis, wenn ein Rack wieder läuft" },
+      "help": { "en": "The rack delivers full performance again, with how long it was out.", "de": "Das Rack liefert wieder volle Leistung, mit der Dauer des Ausfalls." } },
+    { "key": "toast_gap_s", "type": "number", "default": 20, "min": 5, "max": 300, "step": 5, "unit": "s",
+      "label": { "en": "Minimum gap between repeated toasts", "de": "Mindestabstand gleicher Hinweise" },
+      "help": { "en": "At most one toast per rack and cause in this time.", "de": "Höchstens ein Hinweis je Rack und Ursache in dieser Zeit." } },
+    { "key": "report_key", "type": "key", "default": "F6",
+      "label": { "en": "Report key", "de": "Taste für den Bericht" },
+      "help": { "en": "Report on all running contracts. Pick a key the game does not use.", "de": "Bericht zu allen laufenden Verträgen. Eine Taste wählen, die das Spiel nicht nutzt." } },
+    { "key": "report_toasts", "type": "number", "default": 4, "min": 0, "max": 10, "step": 1,
+      "label": { "en": "Contracts shown as toasts in the report", "de": "Verträge als Hinweis im Bericht" },
+      "help": { "en": "The report key shows this many contracts as toasts, worst first. The full report is in the file.", "de": "So viele Verträge zeigt die Berichtstaste als Hinweis, die schlechtesten zuerst. Der ganze Bericht steht in der Datei." } },
+    { "key": "report_file", "type": "bool", "default": true,
+      "label": { "en": "Save the report as a file", "de": "Bericht als Datei speichern" },
+      "help": { "en": "In the mod folder under reports.", "de": "Im Mod-Ordner unter reports." } }
+  ]
 }

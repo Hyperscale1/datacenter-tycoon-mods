@@ -1,6 +1,6 @@
 # SLA Diagnose
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.1 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.2 · [Deutsch](README.de.md)*
 
 Shows **why** a cloud customer's SLA breaks, instead of leaving you to guess.
 **Read-only:** it never changes game values or your save.
@@ -35,12 +35,19 @@ Optional: without `config.json` the mod uses the same values as listed in the sh
 | `lang` | `auto` (game language), `en` or `de` |
 | `toasts` | toasts in game on/off |
 | `toast_rack_down` / `toast_rack_up` | toasts when a rack fails/is throttled, and when it recovers |
-| `toast_gap_s` | at most one toast per rack and cause within this time (seconds) |
-| `report_toasts` | how many contracts <kbd>F6</kbd> shows as toasts |
+| `toast_gap_s` | at most one toast per rack and cause within this time (seconds, 5–300) |
+| `report_toasts` | how many contracts <kbd>F6</kbd> shows as toasts (0–10) |
 | `report_file` | <kbd>F6</kbd> writes `reports\sla_report_*.txt` |
 | `report_key` | key for the report (needs a game restart) |
 | `sample_ms` | how often contracts and racks are checked (milliseconds) |
 | `dev` | developer channel `_dev\cmd.txt`, only for development; leave `false` (the `_dev` folder is not part of this repo) |
+
+- Changes apply at the next game start.
+- Numbers outside the allowed range are set to the nearest allowed value, anything that is not a number
+  falls back to the default. Every such correction is written to `UE4SS.log` as a `WARN` line.
+
+The [DCT Launcher](https://github.com/MajinBarx/DCT-Launcher) 0.3.0 or newer shows these settings in a
+settings window (they are described in `mod.json`); `sample_ms` and `dev` stay hidden there.
 
 ## Co-op
 

@@ -1,5 +1,5 @@
 -- Cable Management logic (reloadable). Globals from main.lua: DCT, CFG, STATE, MOD_DIR.
-local M = { VERSION = "1.0.1" }
+local M = { VERSION = "1.0.2" }
 
 -- Floor shelves (cable and pipe). Wall shelves are not stacked (design decision, 12.12.2026).
 local STACK_DEFS = {
@@ -85,24 +85,71 @@ local function original_list(t, path)
   return read_list(DCT.get(resolve(t), path))
 end
 
+-- Limits (1.0.2) ------------------------------------------------------------------
+-- The DCT Launcher only offers these ranges (mod.json "settings"), but config.json can be
+-- edited by hand. A 40 cm lane crashed the game (12.12.2026), so the lane is never wider
+-- than the shelf cell. Only these DCTCableSettings values are changed, nothing else.
+local CABLE_LIMITS = {
+  ShelfLaneWidth = { lo = 20, hi = 25, default = 25 },  -- game: 20
+  BundleGap = { lo = 0, hi = 0.4, default = 0 },        -- game: 0.4
+}
+local MAX_STACK = 2   -- only 2 was tested: the game draws cables on the lowest and the top shelf only
+
+local function limited(name, raw, lo, hi, default, whole)
+  local v = tonumber(raw)
+  if v == nil or v ~= v then
+    DCT.warn("config %s = %s is not a number, using %s", name, tostring(raw), tostring(default))
+    return default
+  end
+  local c = math.min(hi, math.max(lo, v))
+  if whole then c = math.floor(c + 0.5) end
+  if c ~= v then
+    DCT.warn("config %s = %s is not allowed (%s..%s%s), using %s", name, tostring(v), tostring(lo), tostring(hi),
+      whole and ", whole numbers" or "", tostring(c))
+  end
+  return c
+end
+
+-- Checks config values without touching the game (also called by dev probes).
+function M.checked(cfg)
+  local out = { cable_values = {} }
+  local vals = cfg.cable_values
+  if vals ~= nil and type(vals) ~= "table" then
+    DCT.warn("config cable_values is not a table, ignored")
+    vals = nil
+  end
+  for name, raw in pairs(vals or {}) do
+    local lim = CABLE_LIMITS[name]
+    if lim then
+      out.cable_values[name] = limited("cable_values." .. tostring(name), raw, lim.lo, lim.hi, lim.default)
+    else
+      DCT.warn("config cable_values.%s is not supported, ignored", tostring(name))
+    end
+  end
+  out.max_stack = cfg.max_stack == nil and MAX_STACK or limited("max_stack", cfg.max_stack, 1, MAX_STACK, MAX_STACK, true)
+  return out
+end
+
+-- Writes the checked values back into CFG: the rest of the module sees valid values, and
+-- each correction is logged once per load of config.json (not on every apply).
+local function check_config()
+  local c = M.checked(CFG)
+  CFG.cable_values, CFG.max_stack = c.cable_values, c.max_stack
+end
+
 -- Part 1: more cables -----------------------------------------------------------
 local function apply_cables(log)
   local s = resolve(CABLE)
   if not s then log[#log + 1] = "DCTCableSettings not found"; return end
   local vals = CFG.cable_values or {}
   local keys = {}
-  for k in pairs(vals) do keys[#keys + 1] = k end
+  for k in pairs(vals) do if CABLE_LIMITS[k] then keys[#keys + 1] = k end end
   table.sort(keys)
   for _, path in ipairs(keys) do
+    local lim = CABLE_LIMITS[path]
+    local value = math.min(lim.hi, math.max(lim.lo, tonumber(vals[path]) or lim.default))
     local orig = original(CABLE, path)
-    set(CABLE, path, tonumber(vals[path]))
-    log[#log + 1] = string.format("%s %s -> %s", path, tostring(orig), tostring(DCT.get(s, path)))
-  end
-  local factor = tonumber(CFG.cable_factor) or 2
-  for _, path in ipairs(CFG.cable_levers or {}) do
-    local orig = original(CABLE, path)
-    local new = math.floor(orig * factor + 0.5)
-    set(CABLE, path, new)
+    set(CABLE, path, value)
     log[#log + 1] = string.format("%s %s -> %s", path, tostring(orig), tostring(DCT.get(s, path)))
   end
 end
@@ -128,7 +175,7 @@ end
 -- did not stop a 4th shelf). Instead the top shelf of a full column does not
 -- block Visibility: the aim passes through it, so there is nothing to build on.
 -- Every floor shelf with fewer than max_stack-1 shelves below it is aimable.
-local function max_stack() return math.max(1, math.floor(tonumber(CFG.max_stack) or 2)) end
+local function max_stack() return math.min(MAX_STACK, math.max(1, math.floor(tonumber(CFG.max_stack) or 2))) end
 
 local function all_floor_shelves()
   local out, seen = {}, {}
@@ -266,9 +313,13 @@ local function apply_stacking(log)
     set_array(CABLE, "ShelfLevelHeights", levels)
     log[#log + 1] = "ShelfLevelHeights " .. table.concat(base, ",") .. " -> " .. table.concat(read_list(cs.ShelfLevelHeights), ",")
     for _, path in ipairs(CFG.stack_level_levers or {}) do
-      local orig = original(CABLE, path)
-      set(CABLE, path, orig * max_stack())
-      log[#log + 1] = string.format("%s %s -> %s", path, tostring(orig), tostring(DCT.get(cs, path)))
+      if CABLE_LIMITS[path] then
+        DCT.warn("stack_level_levers: %s is limited, ignored", tostring(path))
+      else
+        local orig = original(CABLE, path)
+        set(CABLE, path, orig * max_stack())
+        log[#log + 1] = string.format("%s %s -> %s", path, tostring(orig), tostring(DCT.get(cs, path)))
+      end
     end
   end
   apply_wall_heights(log)
@@ -730,6 +781,7 @@ end
 -- Only the wall shelf heights, early: at mod load and after every map load, before a
 -- save's shelves register (they do so before "game ready"). Needed by the code patch.
 function M.early_heights(reason)
+  check_config()
   if not CFG.stacking then return nil end
   local log = {}
   apply_wall_heights(log)
@@ -738,6 +790,7 @@ function M.early_heights(reason)
 end
 
 function M.apply(reason)
+  check_config()
   if not DCT.has_authority() then
     M.unapply("co-op guest")   -- drops the early wall shelf heights again
     return "co-op guest: nothing changed (host only)"

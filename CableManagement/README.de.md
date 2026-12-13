@@ -1,6 +1,6 @@
 # Cable Management
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.1 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.2 · [English](README.md)*
 
 Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discord des Spiels.
 Ändert Spielwerte, wirkt deshalb nur als Host bzw. solo (`multiplayer: host_only`).
@@ -90,9 +90,8 @@ Optional: Ohne `config.json` nutzt die Mod dieselben Werte wie in der mitgeliefe
 | Schlüssel | Bedeutung |
 |---|---|
 | `more_cables` | Teil 1 an/aus |
-| `cable_values` | feste Werte für `DCTCableSettings` (Standard: `ShelfLaneWidth` 25, `BundleGap` 0) |
-| `cable_levers` / `cable_factor` | optional: diese Werte mit dem Faktor multiplizieren (Standard leer) |
-| `stacking`, `max_stack` | Teil 2 an/aus, höchstens so viele übereinander (2 empfohlen) |
+| `cable_values` | feste Werte für `DCTCableSettings`: nur `ShelfLaneWidth` (20–25, Standard 25) und `BundleGap` (0–0,4, Standard 0); andere Schlüssel werden ignoriert |
+| `stacking`, `max_stack` | Teil 2 an/aus, höchstens so viele übereinander (1–2, Standard 2) |
 | `stack_wall_heights` | Höhen der oberen Regale als Wandregal-Höhen anhängen (richtige Kabelhöhe) |
 | `stack_levels` | gescheiterter Versuch (mehr Ebenen pro Regal), nur mit `true` aktiv; auf `false` lassen |
 | `cable_lift`, `lift_up_key`, `lift_down_key` | Teil 3 an/aus, Tasten (UE4SS-Namen, Standard `PAGE_UP`/`PAGE_DOWN`) |
@@ -100,6 +99,15 @@ Optional: Ohne `config.json` nutzt die Mod dieselben Werte wie in der mitgeliefe
 | `dev` | Entwickler-Kanal `_dev\cmd.txt`, nur zum Entwickeln; auf `false` lassen (Ordner `_dev` mit den Messskripten ist nicht im Repo) |
 
 <kbd>Strg</kbd>+<kbd>F7</kbd> lädt `config.json` neu (ModKit-Taste). Tasten-Änderungen brauchen einen Spielneustart.
+
+- Zahlen außerhalb des erlaubten Bereichs werden auf den nächsten erlaubten Wert gesetzt, alles, was keine Zahl ist,
+  auf den Standardwert. Jede solche Korrektur steht als `WARN`-Zeile in `UE4SS.log`. Auch eine von Hand geänderte
+  `config.json` kann die Kabelspur also nicht mehr breiter als 25 cm machen.
+- `cable_levers` / `cable_factor` sind seit 1.0.2 entfernt (damit ließ sich jeder Kabelwert vervielfachen, auch die Spurbreite).
+
+Der [DCT Launcher](https://github.com/MajinBarx/DCT-Launcher) ab 0.3.0 zeigt diese Einstellungen in einem
+Einstellungsfenster an (sie sind in `mod.json` beschrieben); `max_stack`, `stack_wall_heights`, `stack_levels` und `dev`
+bleiben dort verborgen.
 
 ## Ausschalten / Entfernen
 

@@ -11,7 +11,7 @@
 --
 -- Read-only: nothing here writes a game value. Output: toasts (the game's own
 -- local notification system), the UE4SS console and files in this mod folder.
-local M = { VERSION = "1.0.1" }
+local M = { VERSION = "1.0.2" }
 local json = DCT.json
 
 -- Config (re-read on every reload, so config.json changes apply with "reload").
@@ -25,6 +25,28 @@ local C = DCT.config({
   report_file = true,      -- write reports/*.txt on the report key
   toast_spacing_ms = 700,  -- gap between toasts (the game merges toasts sent at once)
 })
+
+-- The DCT Launcher only offers the ranges in mod.json "settings", but config.json can
+-- be edited by hand: numbers outside the range are clamped, anything else falls back
+-- to the default (logged once per load).
+local function number_setting(key, lo, hi, default, whole)
+  local raw = C[key]
+  local v = tonumber(raw)
+  if v == nil or v ~= v then
+    if raw ~= nil then DCT.warn("config %s = %s is not a number, using %s", key, tostring(raw), tostring(default)) end
+    v = default
+  end
+  local c = math.min(hi, math.max(lo, v))
+  if whole then c = math.floor(c + 0.5) end
+  if c ~= v then
+    DCT.warn("config %s = %s is not allowed (%s..%s%s), using %s", key, tostring(v), tostring(lo), tostring(hi),
+      whole and ", whole numbers" or "", tostring(c))
+  end
+  C[key] = c
+end
+number_setting("toast_gap_s", 5, 300, 20)
+number_setting("report_toasts", 0, 10, 4, true)
+number_setting("toast_spacing_ms", 200, 5000, 700)
 
 -- Engine value helpers ------------------------------------------------------
 

@@ -4,6 +4,13 @@ Versions follow `MAJOR.MINOR.PATCH`. Each mod has its own version (see its `mod.
 
 ## SLA Diagnose
 
+### 1.0.2 – 2026-12-13
+
+- Settings list in `mod.json` for the settings window of the DCT Launcher 0.3.0 or newer: language, toasts on/off,
+  rack down/up toasts, gap between repeated toasts, report key, contracts shown as toasts, report file.
+- Numbers in `config.json` are checked in the mod too: outside the allowed range they are set to the nearest allowed
+  value, anything that is not a number falls back to the default (a `WARN` line in `UE4SS.log`).
+
 ### 1.0.1 – 2026-12-12
 
 - The <kbd>F6</kbd> report file now also works when the `reports` folder is missing (e.g. a ZIP packed without empty folders): the mod creates it.
@@ -19,6 +26,15 @@ First public release (development versions up to 0.4.0).
 - Read-only, works as host and as guest. English and German.
 
 ## Cable Management
+
+### 1.0.2 – 2026-12-13
+
+- Settings list in `mod.json` for the settings window of the DCT Launcher 0.3.0 or newer: more cables on/off,
+  cable lane width (20–25 cm), gap between cables (0–0.4), stacking on/off, cable lift on/off and its keys, language.
+- Limits are also checked in the mod, because `config.json` can be edited by hand: the lane is never wider than 25 cm
+  (40 cm crashed the game), `BundleGap` stays within 0–0.4, `max_stack` within 1–2. Corrections are logged as `WARN`.
+- Only `ShelfLaneWidth` and `BundleGap` are changed; other keys in `cable_values` are ignored.
+- Removed `cable_levers` / `cable_factor` (empty by default): they could multiply any cable value, the lane width too.
 
 ### 1.0.1 – 2026-12-12
 

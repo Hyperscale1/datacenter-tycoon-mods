@@ -25,8 +25,8 @@ See *why* your cloud SLAs break, fit more cables into your server room, and let 
 
 | Mod | What it does | Changes game values? | Co-op |
 |---|---|---|---|
-| [**SLA Diagnose**](SlaDiagnose/) `1.0.1` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
-| [**Cable Management**](CableManagement/) `1.0.1` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
+| [**SLA Diagnose**](SlaDiagnose/) `1.0.2` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
+| [**Cable Management**](CableManagement/) `1.0.2` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
 | [**Power Strip Plus**](PowerStripPlus/) `1.0.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. | Yes | Host only |
 
 ### SLA Diagnose
@@ -89,7 +89,7 @@ All mods declare `min_modkit 0.1.0`; they were developed and tested with ModKit 
        PowerStripPlus/
    ```
    Your game folder: Steam → right-click the game → **Manage** → **Browse local files**.
-4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.1`.
+4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.2`.
 
 Each mod has a `config.json` with its settings, explained in the mod's README. It is optional: without it, the mods use the same values.
 

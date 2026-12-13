@@ -1,6 +1,6 @@
 # Cable Management
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.1 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.2 · [Deutsch](README.de.md)*
 
 More cables per shelf and stackable floor shelves. Idea from Ben2610 from the game's Discord.
 Changes game values, so it only acts as host or in single player (`multiplayer: host_only`).
@@ -87,9 +87,8 @@ Optional: without `config.json` the mod uses the same values as listed in the sh
 | Key | Meaning |
 |---|---|
 | `more_cables` | part 1 on/off |
-| `cable_values` | fixed values for `DCTCableSettings` (default: `ShelfLaneWidth` 25, `BundleGap` 0) |
-| `cable_levers` / `cable_factor` | optional: multiply these values by the factor (empty by default) |
-| `stacking`, `max_stack` | part 2 on/off, at most this many on top of each other (2 recommended) |
+| `cable_values` | fixed values for `DCTCableSettings`: only `ShelfLaneWidth` (20–25, default 25) and `BundleGap` (0–0.4, default 0); other keys are ignored |
+| `stacking`, `max_stack` | part 2 on/off, at most this many on top of each other (1–2, default 2) |
 | `stack_wall_heights` | append the heights of upper shelves as wall shelf heights (correct cable height) |
 | `stack_levels` | failed attempt (more levels per shelf), only active with `true`; leave `false` |
 | `cable_lift`, `lift_up_key`, `lift_down_key` | part 3 on/off, keys (UE4SS names, default `PAGE_UP`/`PAGE_DOWN`) |
@@ -97,6 +96,15 @@ Optional: without `config.json` the mod uses the same values as listed in the sh
 | `dev` | developer channel `_dev\cmd.txt`, only for development; leave `false` (the `_dev` folder and its measurement scripts are not part of this repo) |
 
 <kbd>Ctrl</kbd>+<kbd>F7</kbd> reloads `config.json` (ModKit key). Changed key bindings need a game restart.
+
+- Numbers outside the allowed range are set to the nearest allowed value, anything that is not a number falls back
+  to the default. Every such correction is written to `UE4SS.log` as a `WARN` line. So a hand-edited `config.json`
+  can no longer set a lane wider than 25 cm.
+- `cable_levers` / `cable_factor` were removed in 1.0.2 (they could multiply any cable value, the lane width too).
+
+The [DCT Launcher](https://github.com/MajinBarx/DCT-Launcher) 0.3.0 or newer shows these settings in a
+settings window (they are described in `mod.json`); `max_stack`, `stack_wall_heights`, `stack_levels` and `dev`
+stay hidden there.
 
 ## Turn off / remove
 

@@ -8,9 +8,7 @@
 -- (config.json is optional for the DCT ModKit; packed ZIPs may leave it out).
 local cfg = DCT.config({
   more_cables = true,
-  cable_values = { ShelfLaneWidth = 25, BundleGap = 0 },
-  cable_levers = {},
-  cable_factor = 2,
+  cable_values = { ShelfLaneWidth = 25, BundleGap = 0 },   -- only these two, limited in logic.lua
   stacking = true,
   max_stack = 2,
   stack_levels = false,     -- failed experiment, stays off
@@ -39,8 +37,8 @@ local function load_logic()
   local ok, mod = pcall(chunk)
   if not ok or type(mod) ~= "table" then DCT.warn("logic.lua failed: %s", tostring(mod)); return false end
   L = mod
-  DCT.log("logic.lua %s loaded (more_cables %s x%s, stacking %s max %s, dev %s)", tostring(L.VERSION),
-    tostring(cfg.more_cables), tostring(cfg.cable_factor), tostring(cfg.stacking), tostring(cfg.max_stack), tostring(cfg.dev))
+  DCT.log("logic.lua %s loaded (more_cables %s, stacking %s max %s, dev %s)", tostring(L.VERSION),
+    tostring(cfg.more_cables), tostring(cfg.stacking), tostring(cfg.max_stack), tostring(cfg.dev))
   return true
 end
 
