@@ -6,7 +6,7 @@
 See *why* your cloud SLAs break, fit more cables into your server room, and let power distributors carry more.
 
 ![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-2b6cb0)
-![DCT ModKit 0.2.0](https://img.shields.io/badge/DCT%20ModKit-0.2.0-2f855a)
+![DCT ModKit 0.2.1](https://img.shields.io/badge/DCT%20ModKit-0.2.1-2f855a)
 ![Unreal Engine 5.8](https://img.shields.io/badge/Unreal%20Engine-5.8-555)
 ![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
 
@@ -68,9 +68,9 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 |---|---|---|
 | Data Center Tycoon | Steam | [Store page](https://store.steampowered.com/app/5458740/) |
 | UE4SS | **4.0.0** (first version with UE 5.8 support) | [RE-UE4SS v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) |
-| DCT ModKit | **0.2.0** (by MajinBarx) | [DCT ModKit v0.2.0 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.0) |
+| DCT ModKit | **0.2.1** (by MajinBarx) | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) |
 
-All mods declare `min_modkit 0.1.0`; they were developed and tested with ModKit 0.2.0.
+All mods declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, the current versions were tested with 0.2.1.
 
 ## Installation
 
@@ -103,7 +103,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 
 ## Compatibility
 
-- Developed and tested on **12–13 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0**.
+- Developed and tested on **12–13 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0 / 0.2.1**.
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
