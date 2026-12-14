@@ -2,8 +2,8 @@
 
 # Data Center Tycoon Mods
 
-**Three Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
-See *why* your cloud SLAs break, fit more cables into your server room, and let power distributors carry more.
+**Four Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
+See *why* your cloud SLAs break, fit more cables into your server room, let power distributors carry more, and run faster.
 
 ![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-2b6cb0)
 ![DCT ModKit 0.2.1](https://img.shields.io/badge/DCT%20ModKit-0.2.1-2f855a)
@@ -28,6 +28,7 @@ See *why* your cloud SLAs break, fit more cables into your server room, and let 
 | [**SLA Diagnose**](SlaDiagnose/) `1.0.2` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
 | [**Cable Management**](CableManagement/) `1.0.2` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
 | [**Power Strip Plus**](PowerStripPlus/) `1.0.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. | Yes | Host only |
+| [**Fast Feet**](FastFeet/) `1.0.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host only |
 
 ### SLA Diagnose
 
@@ -62,6 +63,15 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 
 → [Full description, measurements, settings](PowerStripPlus/README.md)
 
+### Fast Feet
+
+- **Faster on foot:** your own character's walking and sprinting speed is multiplied by a factor. Default **x1.5** (walking 160 → 240 cm/s, sprinting 400 → 600 cm/s), adjustable from x1.0 to x2.0. The drink boost (coffee) stacks on top.
+- **Only your own character**, never another player's. Nothing is written to your save; switching off puts the game's values back.
+- <kbd>F8</kbd> switches the mod on and off while playing (to compare). Settings window in the DCT Launcher 0.3.0 or newer.
+- **Co-op:** host only, and as host it is on by default, so you are faster than your guests. The setting `coop_host` = `false` limits it to the times nobody else is in your game.
+
+→ [Full description, how it works, settings](FastFeet/README.md)
+
 ## Requirements
 
 | | Version | Where |
@@ -70,7 +80,7 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 | UE4SS | **4.0.0** (first version with UE 5.8 support) | [RE-UE4SS v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) |
 | DCT ModKit | **0.2.1** (by MajinBarx) | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) |
 
-All mods declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, the current versions were tested with 0.2.1.
+SLA Diagnose, Cable Management and Power Strip Plus declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, the current versions were tested with 0.2.1. Fast Feet declares `min_modkit 0.2.1` (the only version it was tested with).
 
 ## Installation
 
@@ -80,13 +90,14 @@ All mods declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, the 
 1. **Install UE4SS and the DCT ModKit** as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
    When it works, `ue4ss\UE4SS.log` (next to the game's `.exe` in `AITycoon\Binaries\Win64`) shows `[DCTModKit] ready`.
 2. **Download this repository:** green **Code** button → **Download ZIP**, then extract it.
-3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement`, `PowerStripPlus`) into the `DCTMods` folder of your game:
+3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement`, `PowerStripPlus`, `FastFeet`) into the `DCTMods` folder of your game:
    ```
    DataCenter Tycoon/
      DCTMods/
        SlaDiagnose/
        CableManagement/
        PowerStripPlus/
+       FastFeet/
    ```
    Your game folder: Steam → right-click the game → **Manage** → **Browse local files**.
 4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.2`.
@@ -100,10 +111,11 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 | SLA Diagnose | `multiplayer: any`. Works as guest too, because it only reads. As a guest it shows what your own game knows about the contracts (the host sends the cloud data). |
 | Cable Management | `multiplayer: host_only`. Only the host needs it; it only acts with host authority. **It changes game values for everyone in the session** (more cables per shelf, stacking), so tell your co-op players before you use it. Guests without the mod see the stacks, but lifted cables at about 1 m height. **Not tested with other players yet.** |
 | Power Strip Plus | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (higher distributor limits), so tell your co-op players before you use it. **Not tested with other players yet.** |
+| Fast Feet | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It only changes **your own** character, never another player's, but as host it is on by default, so **you are faster than your guests**; tell your co-op players before you use it. Setting `coop_host` = `false`: only active while nobody else is in your game. **Not tested with other players yet**, including how a guest is detected. |
 
 ## Compatibility
 
-- Developed and tested on **12–13 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0 / 0.2.1**.
+- Developed and tested on **12–14 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0 / 0.2.1**.
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
@@ -130,13 +142,20 @@ The full, honest lists are in each mod's README. The most important ones:
 - Without the mod, distributors carrying more than the game's limit are overloaded again and hold racks back.
 - Not tested in co-op.
 
+**Fast Feet**
+
+- Tested in single player only: the log shows walking 160 → 240 and sprinting 400 → 600 cm/s at x1.5, and <kbd>F8</kbd> puts the game's values back.
+- Not tested in co-op. The check "is somebody else in my game" (`coop_host` = `false`) is measured in single player only; with a real guest it should say yes, but that has not been seen.
+- How the walking animation looks at high factors is not checked.
+- <kbd>F8</kbd> is the default key because F10 opens the UE4SS console.
+
 **Both**
 
 - Twice at game start the DCT ModKit found no mods at all (cause unknown); another restart helped. `UE4SS.log` then shows `DCT ModKit ready` without any `loaded …` lines.
 
 ## Uninstall
 
-- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose`, `-CableManagement` or `-PowerStripPlus` (minus in front), restart the game.
+- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose`, `-CableManagement`, `-PowerStripPlus` or `-FastFeet` (minus in front), restart the game.
 - **Remove a mod:** delete its folder in `DCTMods`.
 - **Without Cable Management, saves still load** (checked on a copy): stacked shelves stay where they are, cables on the lower shelf are normal, cables on the upper shelf keep their points but are drawn at about 1 m height (looks only). Details in the [Cable Management README](CableManagement/README.md#save-without-the-mod).
 - Remove UE4SS and the ModKit as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
@@ -162,6 +181,6 @@ These are **unofficial mods** for Data Center Tycoon, **not verified by the deve
 
 ## Deutsch
 
-Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md).
+Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md) · [Fast Feet](FastFeet/README.de.md).
 SLA Diagnose und Cable Management zeigen ihre Hinweise auf Deutsch, wenn das Spiel auf Deutsch läuft.
 Inoffizielle Mods, nicht vom Entwickler geprüft. Vor Fehlermeldungen ans Spiel alle Mods ausschalten; Probleme mit diesen Mods bitte als GitHub-Issue oder im Kanal mod-support im Discord des Spiels.

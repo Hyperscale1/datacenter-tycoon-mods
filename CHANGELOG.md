@@ -60,3 +60,15 @@ First public release.
 - Every size adjustable in `config.json` (20–4000 kW, never below the game's value), with a settings list for the DCT Launcher 0.3.0 or newer.
 - The game uses the same table for all distributors, so network switches of the same size get the new value too.
 - Host only.
+
+## Fast Feet
+
+### 1.0.0 – 2026-12-14
+
+First public release (development versions up to 0.1.2).
+
+- Your own character walks and sprints faster: `MaxWalkSpeed` (160) and `SprintSpeed` (400) are multiplied by a factor, default x1.5 (walking 240, sprinting 600 cm/s), adjustable x1.0 to x2.0. The drink boost stacks on top.
+- Only your own character, only with host authority; nothing is written to the save. Switching off puts the game's values back.
+- <kbd>F8</kbd> switches the mod on and off while playing. Setting `coop_host` (default on): off = only active while nobody else is in your game.
+- Settings list for the DCT Launcher 0.3.0 or newer. Host only. English and German.
+- Tested in single player only; not tested with a real co-op guest.

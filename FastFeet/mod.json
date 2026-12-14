@@ -1,0 +1,26 @@
+{
+  "id": "FastFeet",
+  "name": "Fast Feet",
+  "version": "1.0.0",
+  "author": "shinobiofgloom",
+  "description": "Your character walks and sprints faster (default x1.5, adjustable). Only your own character is changed, never other players. Single player and co-op host only (as host it can be limited to times when you are alone).",
+  "descriptions": {
+    "de": "Deine Figur läuft und rennt schneller (Standard x1,5, einstellbar). Geändert wird nur deine eigene Figur, nie die anderer Spieler. Nur Einzelspiel und Koop-Host."
+  },
+  "min_modkit": "0.2.1",
+  "multiplayer": "host_only",
+  "settings": [
+    { "key": "speed_factor", "type": "number", "default": 1.5, "min": 1.0, "max": 2.0, "step": 0.1, "unit": "x",
+      "label": { "en": "Speed factor", "de": "Tempo-Faktor" },
+      "help": { "en": "How much faster you walk and sprint. 1.0 is the game's own speed (walking 160, sprinting 400 cm/s). Stacks with the coffee boost.",
+                "de": "Wie viel schneller du läufst und rennst. 1,0 ist das Tempo des Spiels (Gehen 160, Rennen 400 cm/s). Wirkt zusätzlich zum Kaffee-Schub." } },
+    { "key": "coop_host", "type": "bool", "default": true,
+      "label": { "en": "Also active as co-op host", "de": "Auch als Koop-Host aktiv" },
+      "help": { "en": "Off: the mod only works while nobody else is in your game (single player, or co-op without guests). Either way it only changes your own character, never other players, and a co-op guest never gets it.",
+                "de": "Aus: Die Mod wirkt nur, solange niemand sonst in deinem Spiel ist (Einzelspiel oder Koop ohne Gäste). In beiden Fällen ändert sie nur deine eigene Figur, nie andere Spieler, und ein Koop-Gast bekommt sie nie." } },
+    { "key": "toggle_key", "type": "key", "default": "F8",
+      "label": { "en": "Key: switch on/off while playing", "de": "Taste: im Spiel an/aus" },
+      "help": { "en": "Switches the speed-up on and off to compare. Not saved: after a restart the mod is on again.",
+                "de": "Schaltet das Tempo an und aus, zum Vergleichen. Wird nicht gespeichert: Nach einem Neustart ist die Mod wieder an." } }
+  ]
+}
