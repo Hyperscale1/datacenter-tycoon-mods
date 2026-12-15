@@ -17,14 +17,16 @@
 --    inputs, so the extra inputs are made at the next moment that comes before a save plugs its cables in: the
 --    game's "build registry changed" call to all distributors (DCTDistributor:HandleBuildRegistryChanged, seen
 --    right after every combiner of a loading save), the BeginPlay of the next actor, or a timer for combiners
---    built in a running game. The hook is only registered when more than 5 inputs are set.
---    A combiner has no kW limit of its own: it passes on what its sources give (measured: 100 kW from two
---    gas turbines, with the size 1 limit at 1 kW the power combiner still gave its full 3 kW).
+--    built in a running game. Both hooks are only registered when more than 5 inputs are set, and only with the
+--    BeginPlay hook of DCT ModKit 0.6.0 (without it the extra inputs stay off: their cables would be lost).
+--    No kW limit of a combiner was found in the game code, and it passes on what its sources give (measured
+--    without load: 100 kW from two gas turbines; with the size 1 limit at 1 kW the power combiner still offered its
+--    full 3 kW). Not tested under load.
 --
 -- 3. Transformers. A transformer, large transformer and substation pass on at most their CapacityKW
 --    (50 / 160 / 800 kW in the game). The game reads it live from the device (measured on a 50 kW transformer:
---    set to 80 it gave 80 kW, set to 200 it gave the 100 kW of its two turbines). It is not saved: the mod sets it
---    again on every device after loading and on new ones within two seconds. Default = game values.
+--    set to 80 it offered 80 kW, set to 200 the 100 kW of its two turbines; without load). It is not saved: the
+--    mod sets it again on every device after loading and checks every two seconds for new ones. Default = game.
 --
 -- Changes game values, so it only acts with authority (solo or co-op host): the DCT ModKit applies tweaks of
 -- host_only mods only then, and the combiner and transformer parts check the authority themselves.
@@ -83,8 +85,14 @@ local function number_setting(key, lo, hi, whole)
     v = DEFAULTS[key]
   end
   local s = math.min(math.max(v, lo), hi)
-  if whole then s = math.floor(s + 0.5) end
-  if s ~= v then DCT.warn("%s %s is outside %g..%g, using %g", key, tostring(v), lo, hi, s) end
+  if s ~= v then
+    DCT.warn("%s %s is outside %g..%g, using %g", key, tostring(v), lo, hi, s)
+  end
+  if whole and s ~= math.floor(s) then
+    local r = math.floor(s + 0.5)
+    DCT.warn("%s %g is not a whole number, using %d", key, s, r)
+    s = r
+  end
   return s
 end
 
@@ -104,9 +112,12 @@ local function sizes_from_config()
   return sizes
 end
 
+local inputs_blocked = false   -- no BeginPlay hook (DCT ModKit before 0.6.0): extra inputs stay off
+
 local function read_settings()
   S.sizes = sizes_from_config()
   S.inputs = number_setting("combiner_inputs", GAME_INPUTS, MAX_INPUTS, true)
+  if inputs_blocked then S.inputs = GAME_INPUTS end
   S.kw = {}
   for _, t in ipairs(TRANSFORMERS) do S.kw[t.key] = number_setting(t.key, t.game, t.game * 10) end
 end
@@ -132,10 +143,17 @@ end
 ---------------------------------------------------------------------------------------------------------------
 -- 1. Distributors
 
+-- Only sizes the game's table has (a shorter table after a game update would otherwise grow by reading past its end).
 local function register_sizes()
+  local s = DCT.settings("DCTCableSettings")
+  local okN, num = pcall(function() return s.SplitterSizes:GetArrayNum() end)
+  local n = (okN and type(num) == "number") and math.min(num, 4) or 4
+  if okN and num ~= 4 then
+    DCT.warn("the game has %s distributor sizes, this mod knows 4 (game update?): setting %d", tostring(num), n)
+  end
   local set = {}
-  for i = 1, 4 do set["SplitterSizes[" .. i .. "]"] = S.sizes[i] end
-  DCT.tweak({ target = "settings:DCTCableSettings", set = set })
+  for i = 1, n do set["SplitterSizes[" .. i .. "]"] = S.sizes[i] end
+  if n > 0 then DCT.tweak({ target = "settings:DCTCableSettings", set = set }) end
 end
 
 ---------------------------------------------------------------------------------------------------------------
@@ -201,6 +219,13 @@ local function add_inputs(comb, total)
     end)
     if not ok then
       DCT.warn("input %d of %s: %s", slot + 1, comb:GetFName():ToString(), tostring(e))
+      if valid(inlet) then pcall(function() inlet:K2_DestroyActor() end) end
+      break
+    end
+    if inlet_count(comb) ~= n then
+      -- something added inputs while this one was made (should not happen): keep theirs, drop this one
+      DCT.warn("inputs of %s changed while input %d was made: stopped", comb:GetFName():ToString(), slot + 1)
+      pcall(function() inlet:K2_DestroyActor() end)
       break
     end
     local okA, eA = pcall(function() comb.Inlets[n + 1] = inlet end)
@@ -261,10 +286,17 @@ local hook_state = "not needed"
 local function ensure_hooks()
   if hook_state ~= "not needed" then return end
   local okB, eB = pcall(DCT.on_begin_play, on_begin_play)
-  if not okB or eB == false then
-    DCT.warn("BeginPlay hook not available (%s): extra inputs only after loading and by timer", tostring(eB))
+  if not okB or eB == false or type(DCT.on_begin_play) ~= "function" then
+    -- Without it the extra inputs would only come after a save plugged its cables in: those cables would be lost.
+    inputs_blocked = true
+    S.inputs = GAME_INPUTS
+    hook_state = "off"
+    DCT.warn("no BeginPlay hook (%s; needs DCT ModKit 0.6.0 or newer): extra combiner inputs are off", tostring(eB))
+    return
   end
-  local ok, e = pcall(DCT.hook, "/Script/AITycoon.DCTDistributor:HandleBuildRegistryChanged", nil, function()
+  -- As pre hook: one Lua call per distributor and change (the ModKit adds an empty pre hook to a post-only hook).
+  -- The game calls this only after the combiner's BeginPlay has made its five inputs.
+  local ok, e = pcall(DCT.hook, "/Script/AITycoon.DCTDistributor:HandleBuildRegistryChanged", function()
     if pending_n > 0 then process_pending() end
   end)
   hook_state = (ok and e ~= nil and e ~= false) and "on" or ("FAILED " .. tostring(e))
@@ -276,7 +308,8 @@ end
 
 -- Every combiner in the world gets the set number of inputs (start of a game, Ctrl+F7, safety net).
 local function fill_all_combiners()
-  if S.inputs <= GAME_INPUTS or not DCT.has_authority() then return 0, 0 end
+  if S.inputs <= GAME_INPUTS or busy or not DCT.has_authority() then return 0, 0 end
+  busy = true                            -- the new inputs' BeginPlay must not start process_pending meanwhile
   local found, made = 0, 0
   for _, c in ipairs(COMBINER_CLASSES) do
     for _, comb in ipairs(DCT.find_all(c) or {}) do
@@ -287,6 +320,7 @@ local function fill_all_combiners()
       end
     end
   end
+  busy = false
   return found, made
 end
 
@@ -363,6 +397,7 @@ DCT.on("data_reloaded", function()
   if S.inputs > GAME_INPUTS then ensure_hooks() end
   local found, made = fill_all_combiners()
   local changed = transformers_needed() and apply_transformers() or 0
+  if DCT.world() then S.prev_kw = nil end   -- the transformers of this world have the new values now
   DCT.log("%s %s (Ctrl+F7): %s; %d inputs added to %d combiners, %d transformers set%s", "Power Strip Plus", VERSION,
     describe(), made, found, changed,
     S.inputs < before and " (fewer inputs: takes effect after loading a save)" or "")
@@ -377,10 +412,11 @@ end)
 -- After loading a game: what the game uses now (UE4SS.log), then the safety net for combiners and transformers.
 DCT.on("game_ready", function()
   local s = DCT.settings("DCTCableSettings")
-  if not s then DCT.warn("DCTCableSettings not found"); return end
   local now = {}
   local okN, num = pcall(function() return s.SplitterSizes:GetArrayNum() end)
-  if okN then
+  if not s then
+    DCT.warn("DCTCableSettings not found")
+  elseif okN then
     for i = 1, math.min(num, 8) do now[#now + 1] = string.format("%g", s.SplitterSizes[i]) end
   end
   if #now ~= 4 then
@@ -394,8 +430,9 @@ DCT.on("game_ready", function()
   made_loading = 0
   local found, made = fill_all_combiners()
   local changed = transformers_needed() and apply_transformers() or 0
-  DCT.log("game uses %s kW; combiners: %d, %d inputs each, extra inputs made while loading %d, now %d; transformers set: %d",
-    table.concat(now, " / "), found, S.inputs, loading, made, changed)
+  local comb = S.inputs <= GAME_INPUTS and "combiners as in the game (5 inputs)"
+    or string.format("combiners: %d, %d inputs each, extra inputs made while loading %d, now %d", found, S.inputs, loading, made)
+  DCT.log("game uses %s kW; %s; transformers set: %d", table.concat(now, " / "), comb, changed)
 end)
 
 -- Transformers built later, and any the game resets: checked every two seconds (a few devices, cheap).

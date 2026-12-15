@@ -61,8 +61,10 @@ First public release (development versions up to 0.11.0).
 - Without the mod or with fewer inputs, cables on the extra inputs are unplugged when a save loads (tested, no crash).
 - **Transformers:** new settings `transformer_kw` (50–500), `transformer_large_kw` (160–1600) and `substation_kw`
   (800–8000), default = the game's 50 / 160 / 800 kW. The game reads a transformer's limit live from the device.
-- Combiners have no kW limit of their own (measured), so there is no kW setting for them.
-- Needs DCT ModKit 0.6.0 (`min_modkit` 0.6.0).
+- No kW limit of a combiner was found in the game code (in the game only measured without load), so there is no
+  kW setting for combiners.
+- Needs DCT ModKit 0.6.0 (`min_modkit` 0.6.0): **update the ModKit first**, or the mod does not load and
+  distributors fall back to the game's 400 kW. Without the ModKit's BeginPlay hook the extra inputs stay off.
 - The log line after loading also shows the combiners and transformers; distributor sizes are read without going
   past the end of the game's table.
 

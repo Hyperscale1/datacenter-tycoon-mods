@@ -6,7 +6,7 @@
 See *why* your cloud SLAs break, fit more cables into your server room, let power distributors carry more, and run faster.
 
 ![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-2b6cb0)
-![DCT ModKit 0.2.1](https://img.shields.io/badge/DCT%20ModKit-0.2.1-2f855a)
+![DCT ModKit 0.2.1 / 0.6.0](https://img.shields.io/badge/DCT%20ModKit-0.2.1%20%2F%200.6.0-2f855a)
 ![Unreal Engine 5.8](https://img.shields.io/badge/Unreal%20Engine-5.8-555)
 ![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
 
@@ -58,9 +58,10 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 
 - **More power per distributor:** the game limits a distributor by its size (20 / 50 / 200 / 400 kW). The mod raises size 4 to **1200 kW**; all four sizes are adjustable (20–4000 kW, never below the game's value).
 - **Same table for all distributors:** the game uses these limits for every kind of distributor, so network switches of the same size get the new value too (measured), probably coolant and water manifolds as well.
-- Checked in game: the distributor shows the new limit, and the overload warning moves with it. Nothing is written to your save.
+- Checked in game: the distributor shows the new limit, and the overload warning moves with it. The distributor limits are not written to your save.
 - **Combiners (1.1.0, optional):** power, MV and HV combiners get up to **10 inputs** instead of 5 (default 5). Inputs 6 and 7 sit on the two ends, 8–10 at the back. The game counts them, shows them on the combiner's screen and keeps their cables in the save. Without the mod, cables on inputs 6–10 are unplugged when the save loads.
-- **Transformers (1.1.0, optional):** limits of the 50 kW and 160 kW transformers and the substation adjustable up to 10 times the game's value (default = game). A combiner has no kW limit of its own; the transformer behind it is the bottleneck.
+- **Transformers (1.1.0, optional):** limits of the 50 kW and 160 kW transformers and the substation adjustable up to 10 times the game's value (default = game). In the game code a combiner has no kW limit of its own (in game only tested without load), so the transformer behind it is the bottleneck.
+- **Version 1.1.0 needs DCT ModKit 0.6.0 or newer: update the ModKit first** (DCT Launcher: *Update ModKit*). With an older ModKit the mod does not load, and distributors fall back to 400 kW.
 - Settings window in the DCT Launcher 0.3.0 or newer.
 
 → [Full description, measurements, settings](PowerStripPlus/README.md)
@@ -80,7 +81,7 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 |---|---|---|
 | Data Center Tycoon | Steam | [Store page](https://store.steampowered.com/app/5458740/) |
 | UE4SS | **4.0.0** (first version with UE 5.8 support) | [RE-UE4SS v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) |
-| DCT ModKit | **0.2.1** (by MajinBarx) | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) |
+| DCT ModKit | **0.2.1** (by MajinBarx); **0.6.0** for Power Strip Plus 1.1.0 | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) · [v0.6.0 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.6.0) |
 
 SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, the current versions were tested with 0.2.1. Fast Feet declares `min_modkit 0.2.1` (the only version it was tested with). **Power Strip Plus 1.1.0 needs DCT ModKit 0.6.0** (`min_modkit 0.6.0`, it uses `DCT.on_begin_play`) and was tested with 0.6.0.
 
@@ -117,7 +118,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 
 ## Compatibility
 
-- Developed and tested on **12–14 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0 / 0.2.1**.
+- Developed and tested on **12–14 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0 / 0.2.1**. Power Strip Plus 1.1.0: tested on **15 December 2026** with game build 27393617 and **DCT ModKit 0.6.0**.
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
@@ -144,6 +145,7 @@ The full, honest lists are in each mod's README. The most important ones:
 - Without the mod, distributors carrying more than the game's limit are overloaded again and hold racks back.
 - Extra combiner inputs (1.1.0): leave room at the ends and behind a combiner, or the cable finds no way there. Without the mod (or with fewer inputs) cables on inputs 6–10 are unplugged when the save loads; tested in game, no crash.
 - Transformer limits (1.1.0) were measured by the power a transformer offers, not under a real load; the 160 kW transformer and the substation were not built in the test.
+- With more than 5 combiner inputs the mod listens to a call the game makes for every distributor on every build, also while a save loads. Only tested in a small save; large saves may load more slowly.
 - Not tested in co-op.
 
 **Fast Feet**

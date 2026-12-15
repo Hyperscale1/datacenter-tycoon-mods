@@ -7,6 +7,10 @@ und jede Größe ist einstellbar. Optional und standardmäßig aus: **bis zu 10 
 HS-Kombinierern** und **höhere Grenzen für Trafos und Umspannwerke**. Ändert Spielwerte, wirkt deshalb nur als
 Host oder im Einzelspiel (`multiplayer: host_only`). Braucht das DCT ModKit 0.6.0 oder neuer.
 
+> [!IMPORTANT]
+> **Erst das DCT ModKit aktualisieren** (DCT Launcher: *Update ModKit*), dann diese Mod. Mit einem älteren ModKit
+> lädt Version 1.1.0 gar nicht: Deine Verteiler fallen dann auf die 400 kW des Spiels zurück, bis das ModKit neu ist.
+
 ## Was sie macht
 
 ### Verteiler
@@ -39,8 +43,9 @@ Strom-, MS- und HS-Kombinierer nehmen im Spiel fünf Quellen. Mit `combiner_inpu
 - Das Spiel behandelt die Zusatz-Eingänge wie seine eigenen: Sie heißen „Power Combiner · input 6“ usw., der
   Kombinierer zählt ihre Leistung mit, sein Bildschirm zeigt z. B. „1 / 10 IN“, sie ziehen beim Umbauen mit um,
   verschwinden beim Verkauf und ihre Kabel bleiben im Spielstand.
-- Ein Kombinierer hat **keine eigene kW-Grenze**: Er gibt die Summe seiner Quellen weiter. Was die Leistung
-  dahinter begrenzt, ist das nächste Gerät, z. B. ein Trafo oder Umspannwerk (nächster Abschnitt).
+- **Eine kW-Grenze des Kombinierers** gibt es im Spielcode nicht, und im Test gab er die Summe seiner Quellen weiter
+  (ohne Last gemessen, bis 100 kW). Deshalb gibt es für Kombinierer keine kW-Einstellung: Was die Leistung dahinter
+  begrenzt, ist das nächste Gerät, z. B. ein Trafo oder Umspannwerk (nächster Abschnitt).
 
 ### Trafos und Umspannwerke (neu in 1.1.0)
 
@@ -63,7 +68,7 @@ Die Standardwerte sind die des Spiels; es ändert sich also nichts, bis man sie 
   - Auf **1200 kW**: wieder frei, und der Verteiler zeigt 1200 kW als Grenze an.
   - Auf 1 kW: Auch ein Netzwerk-Switch der Größe 4 hielt Racks zurück, bei 100 kW nicht. Daher wissen wir,
     dass die Tabelle auch für Netzwerk-Switches gilt (in deren eigener Einheit).
-- Ein Spielstand speichert nur die Größe jedes Verteilers, nicht die kW. Die Mod schreibt nichts in den Spielstand.
+- Ein Spielstand speichert nur die Größe jedes Verteilers, nicht die kW: Die Verteiler-Grenzen werden nie gespeichert.
 
 **Kombinierer (15.12.2026, Spiel-Build 27393617):**
 
@@ -73,21 +78,25 @@ Die Standardwerte sind die des Spiels; es ändert sich also nichts, bis man sie 
 - Ein Dieselgenerator an Eingang 6 eines Strom-Kombinierers: Der Kombinierer gab seine 3 kW weiter. Zwei Gasturbinen
   (je 50 kW) an Eingang 1 und Eingang 6 eines MS-Kombinierers: 100 kW. Mit den Eingängen der Mod: Generator und
   Turbine an Eingang 7, gespeichert, neu geladen: beide Kabel steckten wieder (3 kW und 100 kW).
-- Mit der Größe-1-Grenze auf 1 kW gab der Strom-Kombinierer trotzdem die vollen 3 kW seines Generators weiter: Die
-  Kombinierer-Eingänge werden nicht von der Verteiler-Tabelle begrenzt.
-- Ein im laufenden Spiel gebauter HS-Kombinierer hatte sofort seine 10 Eingänge; beim Verkauf verschwanden alle 10.
+- Mit der Größe-1-Grenze auf 1 kW bot der Strom-Kombinierer trotzdem die vollen 3 kW seines Generators an. Wie alle
+  Kombinierer-Messungen war das **ohne Last**: Eine Grenze, die erst unter Last greift, sähe man hier nicht.
+- Ein im laufenden Spiel gebauter HS-Kombinierer hatte sofort seine 10 Eingänge; beim Verkauf verschwanden alle 10
+  (voller Preis zurück).
 - **Ohne die Mod** (und mit weniger Eingängen) lädt das Spiel einen solchen Spielstand ohne Probleme, die Kombinierer
   haben wieder fünf Eingänge, und **Kabel an Eingang 6–10 sind ausgesteckt** (die Generatoren bleiben stehen).
   Geprüft durch Laden desselben Spielstands mit abgeschalteter Mod.
 
 **Trafos (15.12.2026):** Ein Trafo gibt höchstens seine eigene `CapacityKW` weiter. Ein 50-kW-Trafo hinter zwei
-Gasturbinen (100 kW) gab 50 kW; auf 80 kW gesetzt sofort 80 kW, auf 200 kW die vollen 100 kW. Der Wert wird nicht
-gespeichert; die Mod setzt ihn nach dem Laden neu und bei neuen Trafos innerhalb von zwei Sekunden.
+Gasturbinen (100 kW) bot 50 kW an; auf 80 kW gesetzt sofort 80 kW, auf 200 kW die vollen 100 kW. Der Wert wird nicht
+gespeichert; die Mod setzt ihn nach dem Laden neu (im Spiel gesehen) und sucht alle zwei Sekunden nach neuen Trafos
+(nicht eigens getestet).
 
 **Nicht getestet:** eine echte Last über den alten Grenzen (im Test-Spielstand gibt es kaum Racks, der Trafo wurde
 nur an der angebotenen Leistung gemessen, nicht unter Last), der große Trafo und das Umspannwerk selbst (gleiche
 Geräteart wie der Trafo, aber zu groß für den Testraum), Einstellungen per <kbd>Strg</kbd>+<kbd>F7</kbd> im laufenden
-Spiel ändern und Koop mit anderen Spielern.
+Spiel ändern, Koop mit anderen Spielern und **große Spielstände mit mehr als 5 Kombinierer-Eingängen**: Die Mod hört
+dann auf einen Aufruf, den das Spiel bei jedem Bauen für jeden Verteiler macht, auch beim Laden. Getestet nur in einem
+kleinen Spielstand; große Spielstände laden damit womöglich länger.
 
 ## Einstellungen (`config.json`)
 
@@ -109,7 +118,8 @@ Optional: Ohne `config.json` nutzt die Mod dieselben Werte wie in der mitgeliefe
   kommen sofort dazu; weniger wirken erst nach dem Laden eines Spielstands (im laufenden Spiel nimmt die Mod keine
   Eingänge weg).
 - Nach dem Laden eines Spielstands zeigt `UE4SS.log`, was das Spiel wirklich nutzt, z. B.
-  `[PowerStripPlus] game uses 20 / 50 / 200 / 1200 kW; combiners: 2, 10 inputs each, extra inputs made while loading 10, now 0; transformers set: 1`.
+  `[PowerStripPlus] game uses 20 / 50 / 200 / 1200 kW; combiners: 2, 10 inputs each, extra inputs made while loading 10, now 0; transformers set: 1`
+  (mit 5 Eingängen: `combiners as in the game (5 inputs)`).
 
 Der [DCT Launcher](https://github.com/MajinBarx/DCT-Launcher) ab 0.3.0 zeigt diese Einstellungen in einem
 Einstellungsfenster an (sie sind in `mod.json` beschrieben).
@@ -118,7 +128,8 @@ Einstellungsfenster an (sie sind in `mod.json` beschrieben).
 
 `multiplayer: host_only`. Nur der Host braucht sie; als Gast macht die Mod nichts. **Sie ändert Spielwerte für
 alle in der Sitzung**, also vorher den Mitspielern Bescheid sagen. Die Zusatz-Eingänge der Kombinierer legt der
-Host an; ob Gäste sie am richtigen Platz sehen, ist **nicht getestet**. **Noch nicht mit anderen Spielern getestet.**
+Host an; ob Gäste sie am richtigen Platz sehen, ist **nicht getestet** (laut Spielcode sehen Gäste Eingang 6–10
+vermutlich dort, wo Eingang 5 sitzt). **Noch nicht mit anderen Spielern getestet.**
 
 ## Ausschalten / entfernen
 

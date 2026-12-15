@@ -7,6 +7,10 @@ and every size is adjustable. Optional, off by default: **up to 10 inputs on pow
 and **higher limits for transformers and substations**. Changes game values, so it only acts as host or in
 single player (`multiplayer: host_only`). Needs the DCT ModKit 0.6.0 or newer.
 
+> [!IMPORTANT]
+> **Update the DCT ModKit first** (DCT Launcher: *Update ModKit*), then this mod. With an older ModKit,
+> version 1.1.0 does not load at all: your distributors fall back to the game's 400 kW until the ModKit is updated.
+
 ## What it does
 
 ### Distributors
@@ -39,8 +43,9 @@ Power, MV and HV combiners take five sources in the game. With `combiner_inputs`
 - The game treats the extra inputs like its own: they are named "Power Combiner · input 6" and so on, the
   combiner counts their power, its screen shows e.g. "1 / 10 IN", they move with the combiner and go away
   when you sell it, and the save keeps their cables.
-- A combiner has **no kW limit of its own**: it passes on the sum of its sources. What limits the power behind
-  it is the next device, e.g. a transformer or substation (next section).
+- **No kW limit of a combiner** was found in the game code, and in the test it passed on the sum of its sources
+  (measured without load, up to 100 kW). So there is no kW setting for combiners: what limits the power behind
+  one is the next device, e.g. a transformer or substation (next section).
 
 ### Transformers and substations (new in 1.1.0)
 
@@ -63,7 +68,7 @@ The defaults are the game's values, so nothing changes until you raise them.
   - Set to **1200 kW**: free again, and the distributor shows 1200 kW as its limit.
   - Set to 1 kW: a network switch of size 4 also held racks back, at 100 kW it did not. That is how we know
     the table applies to network switches too (in their own unit).
-- A save only stores each distributor's size, not the kW. The mod does not write anything into the save.
+- A save only stores each distributor's size, not the kW: the distributor limits are never saved.
 
 **Combiners (15 Dec 2026, game build 27393617):**
 
@@ -73,21 +78,24 @@ The defaults are the game's values, so nothing changes until you raise them.
 - A diesel generator on input 6 of a power combiner: the combiner gave its 3 kW. Two gas turbines (50 kW each)
   on input 1 and input 6 of an MV combiner: it gave 100 kW. With the mod's own inputs: generator and turbine on
   input 7, saved, loaded again: both cables were plugged in again (3 kW and 100 kW).
-- With the size 1 limit set to 1 kW the power combiner still gave the full 3 kW of its generator: the combiner
-  inputs are not limited by the distributor table.
-- An HV combiner built in the running game got its 10 inputs at once; selling it removed all 10.
+- With the size 1 limit set to 1 kW the power combiner still offered the full 3 kW of its generator. Like all
+  combiner measurements this was **without load**: a limit that only acts under load would not show here.
+- An HV combiner built in the running game got its 10 inputs at once; selling it removed all 10 (full refund).
 - **Without the mod** (and with fewer inputs) the game loads such a save without problems, the combiners have five
   inputs again, and **cables on inputs 6–10 are unplugged** (the generators stay where they are). Checked by
   loading the same save with the mod turned off.
 
 **Transformers (15 Dec 2026):** a transformer passes on at most its own `CapacityKW`. A 50 kW transformer behind
-two gas turbines (100 kW) gave 50 kW; set to 80 kW it gave 80 kW at once, set to 200 kW the full 100 kW. The value
-is not saved; the mod sets it again after loading and on new transformers within two seconds.
+two gas turbines (100 kW) offered 50 kW; set to 80 kW it offered 80 kW at once, set to 200 kW the full 100 kW. The
+value is not saved; the mod sets it again after loading (seen in the game) and looks for new transformers every
+two seconds (not tested separately).
 
 **Not tested:** a real load above the old limits (the test save has almost no racks, so the transformer was only
 measured by the power it offers, not under load), the large transformer and the substation themselves (same
 kind of device as the transformer, but too big for the test room), changing the settings with
-<kbd>Ctrl</kbd>+<kbd>F7</kbd> while a game runs, and co-op with other players.
+<kbd>Ctrl</kbd>+<kbd>F7</kbd> while a game runs, co-op with other players, and **large saves with more than 5
+combiner inputs**: the mod then listens to a call the game makes for every distributor on every build, also while a
+save loads. It was only tested in a small save; loading a large one may take longer.
 
 ## Settings (`config.json`)
 
@@ -107,7 +115,8 @@ Optional: without `config.json` the mod uses the same values as the shipped file
 - <kbd>Ctrl</kbd>+<kbd>F7</kbd> (DCT ModKit) reads `config.json` again without a game restart. More combiner inputs
   are added at once; fewer inputs take effect after loading a save (inputs are never taken away in a running game).
 - After loading a game, `UE4SS.log` shows what the game really uses, e.g.
-  `[PowerStripPlus] game uses 20 / 50 / 200 / 1200 kW; combiners: 2, 10 inputs each, extra inputs made while loading 10, now 0; transformers set: 1`.
+  `[PowerStripPlus] game uses 20 / 50 / 200 / 1200 kW; combiners: 2, 10 inputs each, extra inputs made while loading 10, now 0; transformers set: 1`
+  (with 5 inputs: `combiners as in the game (5 inputs)`).
 
 The [DCT Launcher](https://github.com/MajinBarx/DCT-Launcher) 0.3.0 or newer shows these settings in a
 settings window (they are described in `mod.json`).
@@ -116,7 +125,8 @@ settings window (they are described in `mod.json`).
 
 `multiplayer: host_only`. Only the host needs it; as a guest the mod does nothing. **It changes game values
 for everyone in the session**, so tell your co-op players before you use it. The extra combiner inputs are made
-by the host; whether guests see them in the right place has **not been tested**. **Not tested with other players yet.**
+by the host; whether guests see them in the right place has **not been tested** (from the game code, guests
+probably see inputs 6–10 where input 5 is). **Not tested with other players yet.**
 
 ## Turn off / remove
 
