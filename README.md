@@ -27,7 +27,7 @@ See *why* your cloud SLAs break, fit more cables into your server room, let powe
 |---|---|---|---|
 | [**SLA Diagnose**](SlaDiagnose/) `1.0.2` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
 | [**Cable Management**](CableManagement/) `1.0.2` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
-| [**Power Strip Plus**](PowerStripPlus/) `1.0.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. | Yes | Host only |
+| [**Power Strip Plus**](PowerStripPlus/) `1.1.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host only |
 | [**Fast Feet**](FastFeet/) `1.0.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host only |
 
 ### SLA Diagnose
@@ -59,6 +59,8 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 - **More power per distributor:** the game limits a distributor by its size (20 / 50 / 200 / 400 kW). The mod raises size 4 to **1200 kW**; all four sizes are adjustable (20–4000 kW, never below the game's value).
 - **Same table for all distributors:** the game uses these limits for every kind of distributor, so network switches of the same size get the new value too (measured), probably coolant and water manifolds as well.
 - Checked in game: the distributor shows the new limit, and the overload warning moves with it. Nothing is written to your save.
+- **Combiners (1.1.0, optional):** power, MV and HV combiners get up to **10 inputs** instead of 5 (default 5). Inputs 6 and 7 sit on the two ends, 8–10 at the back. The game counts them, shows them on the combiner's screen and keeps their cables in the save. Without the mod, cables on inputs 6–10 are unplugged when the save loads.
+- **Transformers (1.1.0, optional):** limits of the 50 kW and 160 kW transformers and the substation adjustable up to 10 times the game's value (default = game). A combiner has no kW limit of its own; the transformer behind it is the bottleneck.
 - Settings window in the DCT Launcher 0.3.0 or newer.
 
 → [Full description, measurements, settings](PowerStripPlus/README.md)
@@ -80,7 +82,7 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 | UE4SS | **4.0.0** (first version with UE 5.8 support) | [RE-UE4SS v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) |
 | DCT ModKit | **0.2.1** (by MajinBarx) | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) |
 
-SLA Diagnose, Cable Management and Power Strip Plus declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, the current versions were tested with 0.2.1. Fast Feet declares `min_modkit 0.2.1` (the only version it was tested with).
+SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, the current versions were tested with 0.2.1. Fast Feet declares `min_modkit 0.2.1` (the only version it was tested with). **Power Strip Plus 1.1.0 needs DCT ModKit 0.6.0** (`min_modkit 0.6.0`, it uses `DCT.on_begin_play`) and was tested with 0.6.0.
 
 ## Installation
 
@@ -110,7 +112,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 |---|---|
 | SLA Diagnose | `multiplayer: any`. Works as guest too, because it only reads. As a guest it shows what your own game knows about the contracts (the host sends the cloud data). |
 | Cable Management | `multiplayer: host_only`. Only the host needs it; it only acts with host authority. **It changes game values for everyone in the session** (more cables per shelf, stacking), so tell your co-op players before you use it. Guests without the mod see the stacks, but lifted cables at about 1 m height. **Not tested with other players yet.** |
-| Power Strip Plus | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (higher distributor limits), so tell your co-op players before you use it. **Not tested with other players yet.** |
+| Power Strip Plus | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (higher distributor and transformer limits, extra combiner inputs made by the host), so tell your co-op players before you use it. **Not tested with other players yet**, including where guests see the extra combiner inputs. |
 | Fast Feet | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It only changes **your own** character, never another player's, but as host it is on by default, so **you are faster than your guests**; tell your co-op players before you use it. Setting `coop_host` = `false`: only active while nobody else is in your game. **Not tested with other players yet**, including how a guest is detected. |
 
 ## Compatibility
@@ -140,6 +142,8 @@ The full, honest lists are in each mod's README. The most important ones:
 - The new limits also apply to network switches (and probably coolant and water manifolds) of the same size: the game uses one table for all distributors.
 - Not tested with a real load above 400 kW on one distributor (the test save had at most 157 kW); the game took the new value at once and showed it.
 - Without the mod, distributors carrying more than the game's limit are overloaded again and hold racks back.
+- Extra combiner inputs (1.1.0): leave room at the ends and behind a combiner, or the cable finds no way there. Without the mod (or with fewer inputs) cables on inputs 6–10 are unplugged when the save loads; tested in game, no crash.
+- Transformer limits (1.1.0) were measured by the power a transformer offers, not under a real load; the 160 kW transformer and the substation were not built in the test.
 - Not tested in co-op.
 
 **Fast Feet**

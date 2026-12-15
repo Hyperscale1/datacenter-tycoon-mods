@@ -52,6 +52,20 @@ First public release (development versions up to 0.11.0).
 
 ## Power Strip Plus
 
+### 1.1.0 – 2026-12-15
+
+- **Combiners:** new setting `combiner_inputs` (5–10, default 5 = as in the game): power, MV and HV combiners get up
+  to 10 inputs. Inputs 6 and 7 sit on the two ends, 8–10 at the back. The mod makes them the way the game makes its
+  own five, so the game counts their power, shows them on the combiner's screen ("1 / 10 IN"), they move with the
+  combiner, go away when it is sold, and the save keeps their cables. Air and water combiners keep five.
+- Without the mod or with fewer inputs, cables on the extra inputs are unplugged when a save loads (tested, no crash).
+- **Transformers:** new settings `transformer_kw` (50–500), `transformer_large_kw` (160–1600) and `substation_kw`
+  (800–8000), default = the game's 50 / 160 / 800 kW. The game reads a transformer's limit live from the device.
+- Combiners have no kW limit of their own (measured), so there is no kW setting for them.
+- Needs DCT ModKit 0.6.0 (`min_modkit` 0.6.0).
+- The log line after loading also shows the combiners and transformers; distributor sizes are read without going
+  past the end of the game's table.
+
 ### 1.0.0 – 2026-12-13
 
 First public release.

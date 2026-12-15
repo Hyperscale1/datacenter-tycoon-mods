@@ -2,5 +2,9 @@
   "tier1_kw": 20,
   "tier2_kw": 50,
   "tier3_kw": 200,
-  "tier4_kw": 1200
+  "tier4_kw": 1200,
+  "combiner_inputs": 5,
+  "transformer_kw": 50,
+  "transformer_large_kw": 160,
+  "substation_kw": 800
 }

@@ -1,12 +1,15 @@
 # Power Strip Plus
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.0 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.1.0 · [English](README.md)*
 
 Stromverteiler (Steckdosenleisten) schaffen mehr: Die größte Größe nimmt **1200 kW statt 400 kW**,
-und jede Größe ist einstellbar. Ändert Spielwerte, wirkt deshalb nur als Host oder im Einzelspiel
-(`multiplayer: host_only`).
+und jede Größe ist einstellbar. Optional und standardmäßig aus: **bis zu 10 Eingänge an Strom-, MS- und
+HS-Kombinierern** und **höhere Grenzen für Trafos und Umspannwerke**. Ändert Spielwerte, wirkt deshalb nur als
+Host oder im Einzelspiel (`multiplayer: host_only`). Braucht das DCT ModKit 0.6.0 oder neuer.
 
 ## Was sie macht
+
+### Verteiler
 
 Im Spiel rüstet man einen Verteiler auf eine von vier Größen auf. Jede Größe hat eine Grenze; darüber ist der
 Verteiler überlastet und hält Racks zurück. Die Mod setzt diese vier Grenzen:
@@ -25,7 +28,33 @@ Die Upgrade-Kosten bleiben wie im Spiel.
 > Netzwerk-Switches derselben Größe (gemessen) und vermutlich auch für Kühl- und Wasserverteiler dieser Größe
 > (nicht gemessen). Mit den Standardwerten ändert sich nur Größe 4.
 
-## Wie das Spiel Verteiler begrenzt (am Spiel nachgemessen, 12.12.2026)
+### Kombinierer (neu in 1.1.0)
+
+Strom-, MS- und HS-Kombinierer nehmen im Spiel fünf Quellen. Mit `combiner_inputs` bekommen sie bis zu
+**10 Eingänge** (Standard 5 = wie im Spiel). Luft- und Wasser-Kombinierer behalten fünf.
+
+- Eingang 1–5 bleiben vorne. **Eingang 6 und 7 sitzen an den beiden Enden, 8 und 9 hinten außen, 10 hinten
+  neben dem Ausgang.** An den Enden und hinter dem Kombinierer Platz lassen, sonst findet das Kabel keinen Weg
+  („No way: … blocks it“).
+- Das Spiel behandelt die Zusatz-Eingänge wie seine eigenen: Sie heißen „Power Combiner · input 6“ usw., der
+  Kombinierer zählt ihre Leistung mit, sein Bildschirm zeigt z. B. „1 / 10 IN“, sie ziehen beim Umbauen mit um,
+  verschwinden beim Verkauf und ihre Kabel bleiben im Spielstand.
+- Ein Kombinierer hat **keine eigene kW-Grenze**: Er gibt die Summe seiner Quellen weiter. Was die Leistung
+  dahinter begrenzt, ist das nächste Gerät, z. B. ein Trafo oder Umspannwerk (nächster Abschnitt).
+
+### Trafos und Umspannwerke (neu in 1.1.0)
+
+| Gerät | Spiel | Mod-Standard | Erlaubt in den Einstellungen |
+|---|---|---|---|
+| Trafo 50 kW | 50 kW | 50 kW | 50 – 500 kW |
+| Trafo 160 kW | 160 kW | 160 kW | 160 – 1600 kW |
+| Umspannwerk | 800 kW | 800 kW | 800 – 8000 kW |
+
+Die Standardwerte sind die des Spiels; es ändert sich also nichts, bis man sie erhöht.
+
+## Wie das Spiel das macht (am Spiel nachgemessen)
+
+**Verteiler (12.12.2026):**
 
 - Die Grenzen sind `DCTCableSettings.SplitterSizes` = 20 / 50 / 200 / 400 kW. Ein Verteiler hat keinen
   eigenen kW-Wert; er speichert nur seine Größe (1 bis 4).
@@ -36,8 +65,29 @@ Die Upgrade-Kosten bleiben wie im Spiel.
     dass die Tabelle auch für Netzwerk-Switches gilt (in deren eigener Einheit).
 - Ein Spielstand speichert nur die Größe jedes Verteilers, nicht die kW. Die Mod schreibt nichts in den Spielstand.
 
-**Nicht getestet:** eine echte Last über 400 kW an einem Verteiler (im Test-Spielstand lagen höchstens
-157 kW an einer Kette) und Koop mit anderen Spielern.
+**Kombinierer (15.12.2026, Spiel-Build 27393617):**
+
+- Jeder Eingang eines Kombinierers ist ein eigenes kleines Objekt (`ADCTCombinerInlet`). Das Spiel legt beim Start
+  des Kombinierers fünf davon an, je eines für fünf feste Plätze. Die Mod legt Eingang 6–10 auf dieselbe Weise an
+  und setzt sie an eigene Plätze.
+- Ein Dieselgenerator an Eingang 6 eines Strom-Kombinierers: Der Kombinierer gab seine 3 kW weiter. Zwei Gasturbinen
+  (je 50 kW) an Eingang 1 und Eingang 6 eines MS-Kombinierers: 100 kW. Mit den Eingängen der Mod: Generator und
+  Turbine an Eingang 7, gespeichert, neu geladen: beide Kabel steckten wieder (3 kW und 100 kW).
+- Mit der Größe-1-Grenze auf 1 kW gab der Strom-Kombinierer trotzdem die vollen 3 kW seines Generators weiter: Die
+  Kombinierer-Eingänge werden nicht von der Verteiler-Tabelle begrenzt.
+- Ein im laufenden Spiel gebauter HS-Kombinierer hatte sofort seine 10 Eingänge; beim Verkauf verschwanden alle 10.
+- **Ohne die Mod** (und mit weniger Eingängen) lädt das Spiel einen solchen Spielstand ohne Probleme, die Kombinierer
+  haben wieder fünf Eingänge, und **Kabel an Eingang 6–10 sind ausgesteckt** (die Generatoren bleiben stehen).
+  Geprüft durch Laden desselben Spielstands mit abgeschalteter Mod.
+
+**Trafos (15.12.2026):** Ein Trafo gibt höchstens seine eigene `CapacityKW` weiter. Ein 50-kW-Trafo hinter zwei
+Gasturbinen (100 kW) gab 50 kW; auf 80 kW gesetzt sofort 80 kW, auf 200 kW die vollen 100 kW. Der Wert wird nicht
+gespeichert; die Mod setzt ihn nach dem Laden neu und bei neuen Trafos innerhalb von zwei Sekunden.
+
+**Nicht getestet:** eine echte Last über den alten Grenzen (im Test-Spielstand gibt es kaum Racks, der Trafo wurde
+nur an der angebotenen Leistung gemessen, nicht unter Last), der große Trafo und das Umspannwerk selbst (gleiche
+Geräteart wie der Trafo, aber zu groß für den Testraum), Einstellungen per <kbd>Strg</kbd>+<kbd>F7</kbd> im laufenden
+Spiel ändern und Koop mit anderen Spielern.
 
 ## Einstellungen (`config.json`)
 
@@ -45,14 +95,21 @@ Optional: Ohne `config.json` nutzt die Mod dieselben Werte wie in der mitgeliefe
 
 | Schlüssel | Bedeutung |
 |---|---|
-| `tier1_kw` … `tier4_kw` | Grenze von Größe 1 bis 4 in kW (Standard 20 / 50 / 200 / 1200) |
+| `tier1_kw` … `tier4_kw` | Grenze von Verteiler-Größe 1 bis 4 in kW (Standard 20 / 50 / 200 / 1200) |
+| `combiner_inputs` | Eingänge von Strom-, MS- und HS-Kombinierern, 5–10 (Standard 5) |
+| `transformer_kw` | Grenze des Trafos 50 kW (Standard 50) |
+| `transformer_large_kw` | Grenze des Trafos 160 kW (Standard 160) |
+| `substation_kw` | Grenze des Umspannwerks (Standard 800) |
 
-- Werte außerhalb des erlaubten Bereichs (Tabelle oben) werden auf den nächsten erlaubten Wert gesetzt.
-- Eine Größe ist nie kleiner als die darunter (sonst würde ein Upgrade die Grenze senken).
+- Werte außerhalb des erlaubten Bereichs (Tabellen oben) werden auf den nächsten erlaubten Wert gesetzt; Eingänge
+  sind ganze Zahlen.
+- Eine Verteiler-Größe ist nie kleiner als die darunter (sonst würde ein Upgrade die Grenze senken).
 - Jede solche Korrektur steht als `WARN`-Zeile in `UE4SS.log`.
-- <kbd>Strg</kbd>+<kbd>F7</kbd> (DCT ModKit) liest `config.json` ohne Spielneustart neu ein.
-- Nach dem Laden eines Spielstands zeigt `UE4SS.log` die Werte, die das Spiel wirklich nutzt, z. B.
-  `[PowerStripPlus] game uses 20 / 50 / 200 / 1200 kW`.
+- <kbd>Strg</kbd>+<kbd>F7</kbd> (DCT ModKit) liest `config.json` ohne Spielneustart neu ein. Mehr Kombinierer-Eingänge
+  kommen sofort dazu; weniger wirken erst nach dem Laden eines Spielstands (im laufenden Spiel nimmt die Mod keine
+  Eingänge weg).
+- Nach dem Laden eines Spielstands zeigt `UE4SS.log`, was das Spiel wirklich nutzt, z. B.
+  `[PowerStripPlus] game uses 20 / 50 / 200 / 1200 kW; combiners: 2, 10 inputs each, extra inputs made while loading 10, now 0; transformers set: 1`.
 
 Der [DCT Launcher](https://github.com/MajinBarx/DCT-Launcher) ab 0.3.0 zeigt diese Einstellungen in einem
 Einstellungsfenster an (sie sind in `mod.json` beschrieben).
@@ -60,14 +117,18 @@ Einstellungsfenster an (sie sind in `mod.json` beschrieben).
 ## Koop
 
 `multiplayer: host_only`. Nur der Host braucht sie; als Gast macht die Mod nichts. **Sie ändert Spielwerte für
-alle in der Sitzung**, also vorher den Mitspielern Bescheid sagen. **Noch nicht mit anderen Spielern getestet.**
+alle in der Sitzung**, also vorher den Mitspielern Bescheid sagen. Die Zusatz-Eingänge der Kombinierer legt der
+Host an; ob Gäste sie am richtigen Platz sehen, ist **nicht getestet**. **Noch nicht mit anderen Spielern getestet.**
 
 ## Ausschalten / entfernen
 
 - Aus: in `DCTMods\load_order.txt` die Zeile `-PowerStripPlus` eintragen, Spiel neu starten.
 - Entfernen: Ordner `DCTMods\PowerStripPlus` löschen.
-- Ohne die Mod gelten wieder die Grenzen des Spiels (400 kW für Größe 4). Verteiler, an denen mehr hängt, sind
-  dann überlastet und halten Racks zurück; vorher die Last verteilen oder Racks ausschalten.
+- Ohne die Mod gelten wieder die Grenzen des Spiels (400 kW für Größe 4, 50 / 160 / 800 kW für Trafos und
+  Umspannwerke). Verteiler und Trafos, an denen mehr hängt, sind dann überlastet; vorher die Last verteilen oder
+  Racks ausschalten.
+- **Kombinierer haben wieder fünf Eingänge.** Kabel an Eingang 6–10 sind nach dem Laden ausgesteckt. Diese Quellen
+  vorher an andere Kombinierer hängen oder danach neu einstecken.
 
 ## Probleme
 
