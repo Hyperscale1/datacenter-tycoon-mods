@@ -164,9 +164,13 @@ STATE.coll = STATE.coll or {}   -- actor full name -> { orig, cur } (no object r
 
 -- Removed shelves stay a moment with bGone = true (shrink effect) before they are
 -- destroyed; they are skipped (crash 12.12.2026 18:17:48 right after a removal).
+-- 1.0.3: the 1x1 floor shelves have classes of their own (BP_DCT_CableShelf_1x1_C seen in game build 27393617;
+-- BP_DCT_PipeShelf_1x1_C by the same naming, not seen); before, the mod did not count them as floor shelves.
+local FLOOR_SHELF_CLASS = { BP_DCT_CableShelf_C = true, BP_DCT_PipeShelf_C = true,
+  BP_DCT_CableShelf_1x1_C = true, BP_DCT_PipeShelf_1x1_C = true }
 local function is_floor_shelf(a)
   local ok, cls = pcall(function() return a:GetClass():GetFName():ToString() end)
-  if not (ok and (cls == "BP_DCT_CableShelf_C" or cls == "BP_DCT_PipeShelf_C")) then return false end
+  if not (ok and FLOOR_SHELF_CLASS[cls]) then return false end
   local okg, gone = pcall(function() return a.bGone end)
   return okg and gone ~= true
 end

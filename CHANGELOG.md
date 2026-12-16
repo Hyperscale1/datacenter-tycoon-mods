@@ -39,9 +39,12 @@ First public release (development versions up to 0.4.0).
 
 - Shelves that appear at about the same time are handled together, once. Loading a save while a game runs spawns all
   its shelves; before, every one of them made the mod go through all shelves three times, so the work grew with the
-  square of the number of shelves (computed from the code, not measured in a large save). DCT ModKit 0.5.1 and newer
-  checks every object it finds, which made each of these passes slower.
+  square of the number of shelves. Measured on 16 Dec 2026 with 26 shelves: 116 ms one by one, 5 ms together (not
+  measured in a large save). DCT ModKit 0.5.1 and newer checks every object it finds, which made each pass slower.
 - A loaded save now writes one summary line to `UE4SS.log` instead of one line per stacked shelf.
+- Fixed: the 1×1 floor shelves have a class name of their own, and the mod did not recognize them. Aiming for stacking
+  in build mode, the height limit, moving cables and the warning after removing a shelf now include them. Tested with
+  1×1 cable shelves built and stacked by script; not tried by hand.
 - README: the "ModKit found no mods" problem was fixed in DCT ModKit 0.2.1.
 
 ### 1.0.2 – 2026-12-13

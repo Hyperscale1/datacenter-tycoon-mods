@@ -50,6 +50,9 @@ Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discor
 
 ## Bekannte Haken
 
+- **1×1-Bodenregale** behandelt die Mod erst seit 1.0.3 wie die großen (vorher erkannte sie ihre Klasse nicht).
+  Getestet am 16.12.2026 mit per Skript gebauten und gestapelten 1×1-Kabelregalen; das Zielen auf ein 1×1-Regal im
+  Baumodus und das Umlegen von Kabeln auf einem 1×1-Turm wurden nicht von Hand probiert, 1×1-Rohrregale gar nicht.
 - **Oberes Regal abbauen** → das Spiel legt alle Kabel dieser Stelle auf den Boden, auch die vom unteren Regal,
   und das untere Regal gilt für Kabel als „nicht da“. **Abhilfe: einmal speichern und neu laden**, dann nimmt das
   Spiel das untere Regal wieder (nachgeprüft). Die herabgefallenen Kabel muss man neu verlegen (Kabelwerkzeug,

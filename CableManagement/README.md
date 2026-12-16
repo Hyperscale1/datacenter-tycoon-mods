@@ -49,6 +49,9 @@ Changes game values, so it only acts as host or in single player (`multiplayer: 
 
 ## Known limits
 
+- **1×1 floor shelves** are handled like the large ones only since 1.0.3 (before, the mod did not recognize their
+  class). Tested on 16 Dec 2026 with 1×1 cable shelves built and stacked by script; aiming at a 1×1 shelf in build
+  mode and moving cables on a 1×1 stack were not tried by hand, 1×1 pipe shelves not at all.
 - **Removing the upper shelf** → the game drops all cables of that spot onto the floor, including those of the
   lower shelf, and the lower shelf counts as "not there" for cables. **Fix: save once and reload**, then the game
   uses the lower shelf again (checked in game). The dropped cables have to be laid again (cable tool, hold <kbd>Q</kbd> =
