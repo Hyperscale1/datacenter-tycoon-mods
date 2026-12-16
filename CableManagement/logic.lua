@@ -1,5 +1,5 @@
 -- Cable Management logic (reloadable). Globals from main.lua: DCT, CFG, STATE, MOD_DIR.
-local M = { VERSION = "1.0.2" }
+local M = { VERSION = "1.0.3" }
 
 -- Floor shelves (cable and pipe). Wall shelves are not stacked (design decision, 12.12.2026).
 local STACK_DEFS = {
@@ -328,13 +328,28 @@ local function apply_stacking(log)
   if not ok then log[#log + 1] = "refresh_aim: " .. tostring(aimable); aimable, tops = 0, 0 end
   if not STATE.spawn_hooked then
     STATE.spawn_hooked = true
+    -- 1.0.3: shelves that appear close together are handled together, once. Loading a save spawns
+    -- every shelf of it; handled one by one, each shelf looked at all shelves three times (cost grows
+    -- with the square of the shelves, and DCT ModKit 0.5.1 and newer checks every object it finds).
+    -- Only names are kept, never the objects (they must not be held over a wait).
     for _, cls in ipairs(SHELF_CLASSES) do
       pcall(DCT.on_spawn, cls, function(a)
         local ok, full = pcall(function() return a:GetFullName() end)
         if not ok then return end
+        STATE.spawned = STATE.spawned or {}
+        STATE.spawned[#STATE.spawned + 1] = full
+        -- One timer per batch. A timer that never came back is given up after 5 s.
+        if STATE.spawn_timer_at and os.time() - STATE.spawn_timer_at < 5 then return end
+        STATE.spawn_timer_at = os.time()
         DCT.after(300, function()
+          STATE.spawn_timer_at = nil
+          local names = STATE.spawned or {}
+          STATE.spawned = {}
           local mm = STATE.M
-          if mm and mm.on_shelf_spawn then mm.on_shelf_spawn(full) end
+          if mm and mm.on_shelves_spawned then mm.on_shelves_spawned(names)
+          elseif mm and mm.on_shelf_spawn then
+            for _, n in ipairs(names) do mm.on_shelf_spawn(n) end
+          end
         end)
       end)
     end
@@ -344,19 +359,42 @@ local function apply_stacking(log)
     n, max_stack())
 end
 
-function M.on_shelf_spawn(full)
+-- Shelves that appeared (names). One look at all shelves for the whole batch.
+function M.on_shelves_spawned(names)
   local list = all_floor_shelves()
-  local me
-  for _, s in ipairs(list) do if s.full == full then me = s end end
-  if not me then return end   -- not a floor shelf, or already gone
-  local below = count_below(list, me)
+  local by = {}
+  for _, s in ipairs(list) do by[s.full] = s end
+  local mine = {}
+  for _, full in ipairs(names or {}) do
+    local s = by[full]
+    if s then mine[#mine + 1] = s end   -- others: not a floor shelf, or already gone
+  end
+  if #mine == 0 then return end
   if STATE.stack_on then pcall(refresh_aim) end
   if M.snapshot_columns then pcall(M.snapshot_columns) end
-  if below >= max_stack() then
-    DCT.warn("floor shelf placed ABOVE the limit: z %.1f, %d below (max %d)", me.z, below, max_stack())
-  elseif CFG.dev or below > 0 then
-    DCT.log("floor shelf placed at z %.1f (%d below)", me.z, below)
+  -- A single shelf: the player placed it. Many at once: a save was loaded; then only a summary,
+  -- and at most 5 lines about shelves above the limit.
+  local single = #mine == 1
+  local stacked, above = 0, 0
+  for _, me in ipairs(mine) do
+    local below = count_below(list, me)
+    if below > 0 then stacked = stacked + 1 end
+    if below >= max_stack() then
+      above = above + 1
+      if above <= 5 then
+        DCT.warn("floor shelf placed ABOVE the limit: z %.1f, %d below (max %d)", me.z, below, max_stack())
+      end
+    elseif single and (CFG.dev or below > 0) then
+      DCT.log("floor shelf placed at z %.1f (%d below)", me.z, below)
+    end
   end
+  if not single then
+    DCT.log("%d floor shelves appeared (%d stacked, %d above the limit)", #mine, stacked, above)
+  end
+end
+
+function M.on_shelf_spawn(full)
+  M.on_shelves_spawned({ full })
 end
 
 -- The local player's controller (in co-op the host also holds the guests' ones).

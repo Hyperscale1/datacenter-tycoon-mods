@@ -1,6 +1,6 @@
 # Cable Management
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.2 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.3 · [Deutsch](README.de.md)*
 
 More cables per shelf and stackable floor shelves. Idea from Ben2610 from the game's Discord.
 Changes game values, so it only acts as host or in single player (`multiplayer: host_only`).
@@ -60,8 +60,9 @@ Changes game values, so it only acts as host or in single player (`multiplayer: 
   wall shelves register while loading, before "game ready", the slots of the 94 cm wall shelves then pointed to
   48 cm (effect not measured). Since 0.11.0 (and in all 1.x versions), 48 is **appended** (94, 204, 48) and set right at mod start.
 - The "more cables" value is **computed**, not measured up to the limit.
-- Twice at game start the DCT ModKit found **no mods at all** (its folder listing via `cmd` came back empty).
-  Cause unknown, another restart helped. The UE4SS log then only shows "DCT ModKit ready" without "loaded …" lines.
+- With DCT ModKit 0.2.0 the ModKit twice found **no mods at all** at game start (its folder listing via `cmd`
+  came back empty). Fixed in DCT ModKit 0.2.1, which reads the folders without `cmd`: update the ModKit if you see
+  "DCT ModKit ready" in the UE4SS log without any "loaded …" lines.
 
 ## Save without the mod
 

@@ -35,6 +35,15 @@ First public release (development versions up to 0.4.0).
 
 ## Cable Management
 
+### 1.0.3 – 2026-12-16
+
+- Shelves that appear at about the same time are handled together, once. Loading a save while a game runs spawns all
+  its shelves; before, every one of them made the mod go through all shelves three times, so the work grew with the
+  square of the number of shelves (computed from the code, not measured in a large save). DCT ModKit 0.5.1 and newer
+  checks every object it finds, which made each of these passes slower.
+- A loaded save now writes one summary line to `UE4SS.log` instead of one line per stacked shelf.
+- README: the "ModKit found no mods" problem was fixed in DCT ModKit 0.2.1.
+
 ### 1.0.2 – 2026-12-13
 
 - Settings list in `mod.json` for the settings window of the DCT Launcher 0.3.0 or newer: more cables on/off,

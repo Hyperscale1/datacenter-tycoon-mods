@@ -1,6 +1,6 @@
 # Cable Management
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.2 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.3 · [English](README.md)*
 
 Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discord des Spiels.
 Ändert Spielwerte, wirkt deshalb nur als Host bzw. solo (`multiplayer: host_only`).
@@ -62,9 +62,9 @@ Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discor
   danach auf 48 cm (Auswirkung nicht gemessen). Seit 0.11.0 (und in allen 1.x-Versionen) wird 48 **hinten angehängt** (94, 204, 48) und schon
   beim Mod-Start gesetzt.
 - Der Mehr-Kabel-Wert ist **gerechnet**, nicht bis zum Limit gemessen.
-- Beim Spielstart hat das DCT ModKit zweimal **gar keine Mods** gefunden (seine Ordnerauflistung über
-  `cmd` kam leer zurück). Ursache unbekannt, ein weiterer Neustart half. Im UE4SS-Log steht dann nur
-  „DCT ModKit ready“ ohne „loaded …“-Zeilen.
+- Mit DCT ModKit 0.2.0 hat das ModKit beim Spielstart zweimal **gar keine Mods** gefunden (seine
+  Ordnerauflistung über `cmd` kam leer zurück). Behoben in DCT ModKit 0.2.1, das die Ordner ohne `cmd` liest:
+  Steht im UE4SS-Log „DCT ModKit ready“ ohne „loaded …“-Zeilen, das ModKit aktualisieren.
 
 ## Spielstand ohne Mod
 
