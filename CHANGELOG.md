@@ -4,6 +4,14 @@ Versions follow `MAJOR.MINOR.PATCH`. Each mod has its own version (see its `mod.
 
 ## SLA Diagnose
 
+### 1.0.3 – 2026-12-16
+
+- Checked with game build 27393617 and DCT ModKit 0.6.1: the game values the mod reads (contract, rack and supply
+  states, field names) are unchanged, so nothing had to change for them.
+- Fixed: right after a save loaded, the mod reset its statistics a second time one second later.
+- `sample_ms` (only in `config.json`) is now checked: 250–10000 ms. Before, a value that is not a number stopped the
+  checks.
+
 ### 1.0.2 – 2026-12-13
 
 - Settings list in `mod.json` for the settings window of the DCT Launcher 0.3.0 or newer: language, toasts on/off,

@@ -14,6 +14,17 @@ local cfg = DCT.config({
   dev = false,        -- developer channel: commands in _dev/cmd.txt
 })
 
+-- sample_ms is not in the launcher's settings list, but config.json can be edited by hand:
+-- a text stopped the checks (the timer could not start), a tiny value checked far too often. So: 250..10000 ms.
+do
+  local v = tonumber(cfg.sample_ms)
+  local c = math.floor(math.min(10000, math.max(250, v or 1000)) + 0.5)
+  if v == nil or c ~= v then
+    DCT.warn("config sample_ms = %s is not allowed (250..10000 ms), using %d", tostring(cfg.sample_ms), c)
+  end
+  cfg.sample_ms = c
+end
+
 local dir = DCT.mod.dir
 local M = nil       -- current diag module
 local state = {}    -- survives reloads of diag.lua (statistics, last events)

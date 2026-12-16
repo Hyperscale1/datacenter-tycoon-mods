@@ -11,7 +11,7 @@
 --
 -- Read-only: nothing here writes a game value. Output: toasts (the game's own
 -- local notification system), the UE4SS console and files in this mod folder.
-local M = { VERSION = "1.0.2" }
+local M = { VERSION = "1.0.3" }
 local json = DCT.json
 
 -- Config (re-read on every reload, so config.json changes apply with "reload").
@@ -779,6 +779,9 @@ end
 
 function M.on_game_ready(gs)
   reset_state("game ready")
+  -- Remember this game state, or the next tick takes it for a new one and resets a second time
+  -- (seen in UE4SS.log on 16 Dec 2026: "state reset (game ready)", one second later "new game state").
+  STATE.world = obj_name(gs or DCT.game_state())
   DCT.log("game ready, authority=%s, lang=%s", tostring(DCT.has_authority()), tostring((L() and M.lang) or "?"))
 end
 

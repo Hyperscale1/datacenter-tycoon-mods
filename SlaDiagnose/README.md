@@ -1,6 +1,6 @@
 # SLA Diagnose
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.2 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.3 · [Deutsch](README.de.md)*
 
 Shows **why** a cloud customer's SLA breaks, instead of leaving you to guess.
 **Read-only:** it never changes game values or your save.
@@ -39,7 +39,7 @@ Optional: without `config.json` the mod uses the same values as listed in the sh
 | `report_toasts` | how many contracts <kbd>F6</kbd> shows as toasts (0–10) |
 | `report_file` | <kbd>F6</kbd> writes `reports\sla_report_*.txt` |
 | `report_key` | key for the report (needs a game restart) |
-| `sample_ms` | how often contracts and racks are checked (milliseconds) |
+| `sample_ms` | how often contracts and racks are checked (milliseconds, 250–10000, default 1000) |
 | `dev` | developer channel `_dev\cmd.txt`, only for development; leave `false` (the `_dev` folder is not part of this repo) |
 
 - Changes apply at the next game start.
