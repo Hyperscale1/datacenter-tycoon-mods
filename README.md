@@ -2,8 +2,8 @@
 
 # Data Center Tycoon Mods
 
-**Four Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
-See *why* your cloud SLAs break, fit more cables into your server room, let power distributors carry more, and run faster.
+**Five Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
+See *why* your cloud SLAs break, fit more cables into your server room, let power distributors carry more, run faster, and connect up to 96 racks to one fiber cabinet.
 
 ![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-2b6cb0)
 ![DCT ModKit 0.2.1 / 0.6.0](https://img.shields.io/badge/DCT%20ModKit-0.2.1%20%2F%200.6.0-2f855a)
@@ -29,6 +29,7 @@ See *why* your cloud SLAs break, fit more cables into your server room, let powe
 | [**Cable Management**](CableManagement/) `1.0.3` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
 | [**Power Strip Plus**](PowerStripPlus/) `1.1.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host only |
 | [**Fast Feet**](FastFeet/) `1.0.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host only |
+| [**Fiber Cabinet**](GlasfaserSchrank/) `2.0.0` | A network cabinet that is a real rack of the game: install a power supply, an uplink module and up to six port modules (8, 12 or 16 sockets) in the game's rack menu, up to 96 sockets. | Adds a buildable and five parts | Host only |
 
 ### SLA Diagnose
 
@@ -75,15 +76,30 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 
 → [Full description, how it works, settings](FastFeet/README.md)
 
+### Fiber Cabinet
+
+<p align="center">
+  <img src="screenshots/fiber-cabinet-overview.jpg" alt="A Fiber Cabinet with six port modules and a power supply between storage racks; its screen shows Running" width="100%">
+  <br><sub><b>Fiber Cabinet:</b> six port modules, 96 sockets (game UI in English)</sub>
+</p>
+
+- **A real rack of the game** (a copy of the storage array): build it empty in the tab *Cable management* (15,000 $, level 5), then open the game's own rack menu with <kbd>E</kbd> and install a power supply, an uplink module and up to six port modules, like drives.
+- **Port modules** with 8, 12 or 16 sockets on their front, up to **96 sockets** per cabinet, for racks or switches. **Uplink modules** 1G and 10G set how many racks the cabinet carries (capacity class 2 or 3 of the game's switch table).
+- **Like any rack:** the uplink goes into the cabinet's network socket, <kbd>G</kbd> moves it with all cables, holding <kbd>X</kbd> sells it with its contents for the full price. Without power, power supply or uplink module, everything behind it shows *No Network*.
+- **Before removing the mod, turn on the removal switch** (`remove_all`): it sells every cabinet with its contents. Without it, a save loaded without the mod loses its cabinets without money back.
+- Needs **DCT ModKit 0.6.0 or newer**. Self-check in `UE4SS.log`. English and German.
+
+→ [Full description, parts, limits, settings](GlasfaserSchrank/README.md)
+
 ## Requirements
 
 | | Version | Where |
 |---|---|---|
 | Data Center Tycoon | Steam | [Store page](https://store.steampowered.com/app/5458740/) |
 | UE4SS | **4.0.0** (first version with UE 5.8 support) | [RE-UE4SS v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) |
-| DCT ModKit | **0.2.1** or newer (by MajinBarx); **0.6.0** or newer for Power Strip Plus 1.1.0; tested with 0.6.1 | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) · [v0.6.0 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.6.0) |
+| DCT ModKit | **0.2.1** or newer (by MajinBarx); **0.6.0** or newer for Power Strip Plus 1.1.0 and Fiber Cabinet; tested with 0.6.1 | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) · [v0.6.0 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.6.0) |
 
-SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, versions 1.0.3 were tested with 0.6.1. Fast Feet declares `min_modkit 0.2.1` and was tested with 0.2.1; with 0.6.1 it loads and changes the speed (log). **Power Strip Plus 1.1.0 needs DCT ModKit 0.6.0** (`min_modkit 0.6.0`, it uses `DCT.on_begin_play`) and was tested with 0.6.0.
+SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, versions 1.0.3 were tested with 0.6.1. Fast Feet declares `min_modkit 0.2.1` and was tested with 0.2.1; with 0.6.1 it loads and changes the speed (log). **Power Strip Plus 1.1.0 needs DCT ModKit 0.6.0** (`min_modkit 0.6.0`, it uses `DCT.on_begin_play`) and was tested with 0.6.0. **Fiber Cabinet 2.0.0 needs DCT ModKit 0.6.0** (`min_modkit 0.6.0`: buildables, extra outputs, `DCT.on_begin_play`) and was tested with 0.6.1 and 0.8.1.
 
 ## Installation
 
@@ -93,7 +109,7 @@ SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were develope
 1. **Install UE4SS and the DCT ModKit** as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
    When it works, `ue4ss\UE4SS.log` (next to the game's `.exe` in `AITycoon\Binaries\Win64`) shows `[DCTModKit] ready`.
 2. **Download this repository:** green **Code** button → **Download ZIP**, then extract it.
-3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement`, `PowerStripPlus`, `FastFeet`) into the `DCTMods` folder of your game:
+3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement`, `PowerStripPlus`, `FastFeet`, `GlasfaserSchrank`) into the `DCTMods` folder of your game:
    ```
    DataCenter Tycoon/
      DCTMods/
@@ -101,6 +117,7 @@ SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were develope
        CableManagement/
        PowerStripPlus/
        FastFeet/
+       GlasfaserSchrank/
    ```
    Your game folder: Steam → right-click the game → **Manage** → **Browse local files**.
 4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.3`.
@@ -115,11 +132,13 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 | Cable Management | `multiplayer: host_only`. Only the host needs it; it only acts with host authority. **It changes game values for everyone in the session** (more cables per shelf, stacking), so tell your co-op players before you use it. Guests without the mod see the stacks, but lifted cables at about 1 m height. **Not tested with other players yet.** |
 | Power Strip Plus | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (higher distributor and transformer limits, extra combiner inputs made by the host), so tell your co-op players before you use it. **Not tested with other players yet**, including where guests see the extra combiner inputs. |
 | Fast Feet | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It only changes **your own** character, never another player's, but as host it is on by default, so **you are faster than your guests**; tell your co-op players before you use it. Setting `coop_host` = `false`: only active while nobody else is in your game. **Not tested with other players yet**, including how a guest is detected. |
+| Fiber Cabinet | `multiplayer: host_only`. Made for single player and the host. **Co-op is not tested at all:** neither what a guest without the mod sees of the cabinets, nor what the mod does on a guest's PC (the ModKit loads its Lua and parts there too). For now, use it in single player. |
 
 ## Compatibility
 
 - Developed and tested on **12–14 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0 / 0.2.1**. Power Strip Plus 1.1.0: tested on **15 December 2026** with game build 27393617 and **DCT ModKit 0.6.0**.
 - **16 December 2026**, game build 27393617, **DCT ModKit 0.6.1**: SLA Diagnose 1.0.3 and Cable Management 1.0.3 tested in game; Power Strip Plus 1.1.0 and Fast Feet 1.0.0 load and set their values (`UE4SS.log`).
+- **16 December 2026**, game build 27393617: Fiber Cabinet 2.0.0 tested in game with **DCT ModKit 0.6.1**, and again with **DCT ModKit 0.8.1** (single player).
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
@@ -156,13 +175,22 @@ The full, honest lists are in each mod's README. The most important ones:
 - How the walking animation looks at high factors is not checked.
 - <kbd>F8</kbd> is the default key because F10 opens the UE4SS console.
 
-**Both**
+**Fiber Cabinet**
+
+- **Without the mod the cabinets are gone:** a save loaded without it loses its cabinets, modules and power supplies without money back, and the racks behind them lose their network. Turn on the removal switch first (see [Uninstall](#uninstall)).
+- The modules look like drive sleds, and the rack menu still says *Controller* and *Bay*. The menu's part filter is a workaround: rows may flash for a moment.
+- Aiming at a socket, the card shows the game's *Cannot be removed*; holding <kbd>X</kbd> still sells the cabinet. <kbd>G</kbd> and <kbd>X</kbd> at a socket follow the default keys only.
+- The cabinet takes one place of its own capacity class.
+- Not tested in co-op.
+
+**All**
 
 - With DCT ModKit 0.2.0 the ModKit twice found no mods at all at game start; fixed in DCT ModKit 0.2.1. If `UE4SS.log` shows `DCT ModKit ready` without any `loaded …` lines, update the ModKit.
 
 ## Uninstall
 
-- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose`, `-CableManagement`, `-PowerStripPlus` or `-FastFeet` (minus in front), restart the game.
+- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose`, `-CableManagement`, `-PowerStripPlus`, `-FastFeet` or `-GlasfaserSchrank` (minus in front), restart the game.
+- **Fiber Cabinet: turn on the removal switch first.** Set *Removal switch: sell all cabinets* (launcher settings, or `"remove_all": true` in `GlasfaserSchrank\config.json`), load each save that has cabinets, save, quit, then turn the mod off or remove it. Otherwise those saves lose their cabinets without money back. Details in the [Fiber Cabinet README](GlasfaserSchrank/README.md#removing-the-mod-removal-switch).
 - **Remove a mod:** delete its folder in `DCTMods`.
 - **Without Cable Management, saves still load** (checked on a copy): stacked shelves stay where they are, cables on the lower shelf are normal, cables on the upper shelf keep their points but are drawn at about 1 m height (looks only). Details in the [Cable Management README](CableManagement/README.md#save-without-the-mod).
 - Remove UE4SS and the ModKit as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
@@ -188,6 +216,6 @@ These are **unofficial mods** for Data Center Tycoon, **not verified by the deve
 
 ## Deutsch
 
-Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md) · [Fast Feet](FastFeet/README.de.md).
+Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md) · [Fast Feet](FastFeet/README.de.md) · [Glasfaser-Schrank](GlasfaserSchrank/README.de.md).
 SLA Diagnose und Cable Management zeigen ihre Hinweise auf Deutsch, wenn das Spiel auf Deutsch läuft.
 Inoffizielle Mods, nicht vom Entwickler geprüft. Vor Fehlermeldungen ans Spiel alle Mods ausschalten; Probleme mit diesen Mods bitte als GitHub-Issue oder im Kanal mod-support im Discord des Spiels.

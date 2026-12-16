@@ -1,0 +1,26 @@
+{
+  "id": "GlasfaserSchrank",
+  "name": "Fiber Cabinet",
+  "version": "2.0.0",
+  "author": "shinobiofgloom",
+  "description": "A network cabinet that is a real game rack (a copy of the storage array): build it empty in the tab Cable management, then install a power supply, an uplink module (1G or 10G) and up to six port modules (8, 12 or 16 sockets) in the game's own rack menu. The uplink goes into the cabinet's network socket like at any rack. Without power, power supply, uplink module, when switched off or on a network failure, everything behind it shows No Network. Before removing the mod, turn on the removal switch. Single player / host only.",
+  "descriptions": {
+    "de": "Ein Netzwerkschrank, der ein echtes Rack des Spiels ist (Kopie des Speicher-Arrays): leer im Reiter Kabelmanagement bauen, dann im Rack-Menü des Spiels Netzteil, Uplink-Modul (1G oder 10G) und bis zu sechs Port-Module (8, 12 oder 16 Buchsen) einsetzen. Der Uplink kommt in die Netzwerkbuchse des Schranks wie bei jedem Rack. Ohne Strom, Netzteil, Uplink-Modul, ausgeschaltet oder bei einer Netzwerkstörung zeigt alles dahinter „Kein Netzwerk“. Vor dem Entfernen der Mod den Abbau-Schalter einschalten. Nur Einzelspiel/Host."
+  },
+  "min_modkit": "0.6.0",
+  "multiplayer": "host_only",
+  "settings": [
+    { "key": "lang", "type": "choice", "default": "auto",
+      "label": { "en": "Language", "de": "Sprache" },
+      "help": { "en": "Names and descriptions of the cabinet and its modules. Read at game start.",
+                "de": "Namen und Beschreibungen des Schranks und seiner Module. Wird beim Spielstart gelesen." },
+      "options": [
+        { "value": "auto", "label": { "en": "Like the game", "de": "Wie im Spiel" } },
+        { "value": "en", "label": "English" },
+        { "value": "de", "label": "Deutsch" } ] },
+    { "key": "remove_all", "type": "bool", "default": false,
+      "label": { "en": "Removal switch: sell all cabinets", "de": "Abbau-Schalter: alle Schränke verkaufen" },
+      "help": { "en": "Turn on before you remove the mod. While it is on, every save you load sells all its Fiber Cabinets with their modules and power supplies for the full price (new ones too). Then save, quit and remove the mod. Without this, a save loaded without the mod loses its cabinets without any money back.",
+                "de": "Vor dem Entfernen der Mod einschalten. Solange er an ist, verkauft jeder geladene Spielstand alle Glasfaser-Schränke samt Modulen und Netzteil zum vollen Preis (auch neu gebaute). Danach speichern, beenden und die Mod entfernen. Ohne den Schalter verliert ein Spielstand, der ohne die Mod geladen wird, seine Schränke ohne Erstattung." } }
+  ]
+}

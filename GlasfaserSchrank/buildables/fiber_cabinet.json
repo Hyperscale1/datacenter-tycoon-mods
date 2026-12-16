@@ -1,0 +1,16 @@
+{
+  // The cabinet: a copy of the storage array, so it is a real game rack (rack menu, power supply, power cable,
+  // status, rename, power button). Price and unlock level of the storage array. No "category" here: a text in
+  // the JSON makes a new build menu tab, so main.lua gives it the tab of the Network Switch 12 (cable management)
+  // and the texts in the player's language (the names below are the English fallback).
+  "buildables": [
+    {
+      "id": "FiberCabinet",
+      "base": "StorageRackS1",
+      "name": "Fiber Cabinet",
+      "description": "Network cabinet as a real rack: install a power supply, an uplink module and port modules in the rack menu (E), 8, 12 or 16 sockets per port module. Without power the racks behind it go offline. (Mod)",
+      "price": 15000,
+      "unlock_level": 5
+    }
+  ]
+}

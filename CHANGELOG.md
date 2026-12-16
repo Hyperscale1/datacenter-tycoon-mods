@@ -108,3 +108,27 @@ First public release (development versions up to 0.1.2).
 - <kbd>F8</kbd> switches the mod on and off while playing. Setting `coop_host` (default on): off = only active while nobody else is in your game.
 - Settings list for the DCT Launcher 0.3.0 or newer. Host only. English and German.
 - Tested in single player only; not tested with a real co-op guest.
+
+## Fiber Cabinet
+
+### 2.0.0 – 2026-12-16
+
+First public release. Versions 1.x were development versions (a switch with its own menu) and were never released;
+2.0.0 is built from the ground up as a real rack of the game.
+
+- Build the cabinet empty (15,000 $, level 5, tab *Cable management*) and install a power supply, an uplink module and up
+  to six port modules in the game's own rack menu, like drives. Swapping, taking out and the price difference are the
+  game's own.
+- Port modules with 8, 12 or 16 sockets on their front (up to 96 per cabinet); uplink modules 1G (capacity class 2) and
+  10G (class 3). Unlock levels 5 / 7 / 8 (port modules) and 5 / 7 (uplink modules).
+- The uplink goes into the cabinet's network socket like at any rack. Without power, power supply or uplink module, when
+  switched off or on a network failure, everything behind it shows *No Network*.
+- Cables on sockets that are gone (module taken out or swapped for a smaller one) are unplugged, like at a removed switch.
+- Moving with G and selling with X (*sell rack with its contents*, full price back) work like at any rack, also while
+  aiming at a socket (default keys only).
+- The cabinet's rack menu offers only its modules and power supplies; normal storage arrays do not offer the modules.
+- Removal switch (`remove_all`) sells every cabinet with its contents before the mod is removed. Without it, a save loaded
+  without the mod loses its cabinets without money back.
+- Self-check in `UE4SS.log` once per loaded world. Settings list in `mod.json` (language, removal switch).
+- Needs DCT ModKit 0.6.0 or newer. Tested in single player with game build 27393617 and DCT ModKit 0.6.1 and 0.8.1; co-op
+  not tested (host only).

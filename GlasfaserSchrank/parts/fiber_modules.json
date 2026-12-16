@@ -1,0 +1,58 @@
+{
+  // Modules of the Fiber Cabinet: real hardware parts, bought and installed in the game's rack menu.
+  // Tier 1, or the storage array refuses them ("only fits an all-flash array", measured 16.12.2026).
+  // A drive bay of the storage array takes two drives, so the game charges price and power twice
+  // (measured 16.12.2026): the port module costs 900 $ and draws 40 W in the cabinet.
+  // No storage, never fails, no spare part. main.lua gives them their texts in the player's language
+  // (the names below are the English fallback).
+  "parts": [
+    {
+      "id": "ctrl_netuplink1",
+      "base": "ctrl_hba",
+      "name": "Uplink Module 1G",
+      "short_name": "Uplink 1G",
+      "description": "Needed in the Fiber Cabinet: connects it to the network (uplink cable at the back). No effect in other storage arrays.",
+      "price": 800,
+      "set": { "PowerWatts": 15, "Tier": 1, "StorageTokens": 0, "FailWeight": 0, "FaultTolerance": 0, "RebuildSeconds": 0 }
+    },
+    {
+      "id": "drive_netport8",
+      "base": "drive_hdd",
+      "name": "Port Module 8",
+      "short_name": "Port Module 8",
+      "description": "8 network sockets on the front of the module, for racks or switches. Only in the Fiber Cabinet; no storage, never fails.",
+      "price": 450,
+      "set": { "PowerWatts": 20, "Tier": 1, "StorageTokens": 0, "FailWeight": 0, "FaultTolerance": 0, "RebuildSeconds": 0 }
+    },
+    {
+      // In the cabinet: 2,400 $ and 70 W (halved here, see above).
+      "id": "drive_netport12",
+      "base": "drive_hdd",
+      "name": "Port Module 12",
+      "short_name": "Port Module 12",
+      "description": "12 network sockets on the front of the module, for racks or switches. Only in the Fiber Cabinet; no storage, never fails.",
+      "price": 1200,
+      "set": { "PowerWatts": 35, "Tier": 1, "StorageTokens": 0, "FailWeight": 0, "FaultTolerance": 0, "RebuildSeconds": 0 }
+    },
+    {
+      // In the cabinet: 4,800 $ and 100 W (halved here, see above).
+      "id": "drive_netport16",
+      "base": "drive_hdd",
+      "name": "Port Module 16",
+      "short_name": "Port Module 16",
+      "description": "16 network sockets on the front of the module, for racks or switches. Only in the Fiber Cabinet; no storage, never fails.",
+      "price": 2400,
+      "set": { "PowerWatts": 50, "Tier": 1, "StorageTokens": 0, "FailWeight": 0, "FaultTolerance": 0, "RebuildSeconds": 0 }
+    },
+    {
+      // A controller place holds one controller: price and power as written (= the RAID controller).
+      "id": "ctrl_netuplink10",
+      "base": "ctrl_raid",
+      "name": "Uplink Module 10G",
+      "short_name": "Uplink 10G",
+      "description": "Uplink of the Fiber Cabinet with capacity class 3 (more racks behind it than the 1G module). No effect in other storage arrays.",
+      "price": 30000,
+      "set": { "PowerWatts": 25, "Tier": 1, "StorageTokens": 0, "FailWeight": 0, "FaultTolerance": 0, "RebuildSeconds": 0 }
+    }
+  ]
+}
