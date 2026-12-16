@@ -25,8 +25,8 @@ See *why* your cloud SLAs break, fit more cables into your server room, let powe
 
 | Mod | What it does | Changes game values? | Co-op |
 |---|---|---|---|
-| [**SLA Diagnose**](SlaDiagnose/) `1.0.2` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
-| [**Cable Management**](CableManagement/) `1.0.2` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
+| [**SLA Diagnose**](SlaDiagnose/) `1.0.3` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
+| [**Cable Management**](CableManagement/) `1.0.3` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
 | [**Power Strip Plus**](PowerStripPlus/) `1.1.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host only |
 | [**Fast Feet**](FastFeet/) `1.0.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host only |
 
@@ -81,9 +81,9 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 |---|---|---|
 | Data Center Tycoon | Steam | [Store page](https://store.steampowered.com/app/5458740/) |
 | UE4SS | **4.0.0** (first version with UE 5.8 support) | [RE-UE4SS v4.0.0 release](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) |
-| DCT ModKit | **0.2.1** (by MajinBarx); **0.6.0** for Power Strip Plus 1.1.0 | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) · [v0.6.0 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.6.0) |
+| DCT ModKit | **0.2.1** or newer (by MajinBarx); **0.6.0** or newer for Power Strip Plus 1.1.0; tested with 0.6.1 | [DCT ModKit v0.2.1 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.2.1) · [v0.6.0 release](https://github.com/MajinBarx/DCTModKit/releases/tag/v0.6.0) |
 
-SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, the current versions were tested with 0.2.1. Fast Feet declares `min_modkit 0.2.1` (the only version it was tested with). **Power Strip Plus 1.1.0 needs DCT ModKit 0.6.0** (`min_modkit 0.6.0`, it uses `DCT.on_begin_play`) and was tested with 0.6.0.
+SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were developed with ModKit 0.2.0, versions 1.0.3 were tested with 0.6.1. Fast Feet declares `min_modkit 0.2.1` and was tested with 0.2.1; with 0.6.1 it loads and changes the speed (log). **Power Strip Plus 1.1.0 needs DCT ModKit 0.6.0** (`min_modkit 0.6.0`, it uses `DCT.on_begin_play`) and was tested with 0.6.0.
 
 ## Installation
 
@@ -103,7 +103,7 @@ SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were develope
        FastFeet/
    ```
    Your game folder: Steam → right-click the game → **Manage** → **Browse local files**.
-4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.2`.
+4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.3`.
 
 Each mod has a `config.json` with its settings, explained in the mod's README. It is optional: without it, the mods use the same values.
 
@@ -119,6 +119,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 ## Compatibility
 
 - Developed and tested on **12–14 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0 / 0.2.1**. Power Strip Plus 1.1.0: tested on **15 December 2026** with game build 27393617 and **DCT ModKit 0.6.0**.
+- **16 December 2026**, game build 27393617, **DCT ModKit 0.6.1**: SLA Diagnose 1.0.3 and Cable Management 1.0.3 tested in game; Power Strip Plus 1.1.0 and Fast Feet 1.0.0 load and set their values (`UE4SS.log`).
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
@@ -157,7 +158,7 @@ The full, honest lists are in each mod's README. The most important ones:
 
 **Both**
 
-- Twice at game start the DCT ModKit found no mods at all (cause unknown); another restart helped. `UE4SS.log` then shows `DCT ModKit ready` without any `loaded …` lines.
+- With DCT ModKit 0.2.0 the ModKit twice found no mods at all at game start; fixed in DCT ModKit 0.2.1. If `UE4SS.log` shows `DCT ModKit ready` without any `loaded …` lines, update the ModKit.
 
 ## Uninstall
 
