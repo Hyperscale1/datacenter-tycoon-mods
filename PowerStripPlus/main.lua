@@ -31,7 +31,7 @@
 -- Changes game values, so it only acts with authority (solo or co-op host): the DCT ModKit applies tweaks of
 -- host_only mods only then, and the combiner and transformer parts check the authority themselves.
 
-local VERSION = "1.1.0"
+local VERSION = "1.1.1"
 
 -- Defaults = the shipped config.json, so the mod works the same without it.
 local DEFAULTS = {

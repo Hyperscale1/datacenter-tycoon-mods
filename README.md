@@ -26,11 +26,11 @@ See *why* your cloud SLAs break, fit more cables into your server room, let powe
 | Mod | What it does | Changes game values? | Co-op |
 |---|---|---|---|
 | [**SLA Diagnose**](SlaDiagnose/) `1.0.3` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
-| [**Cable Management**](CableManagement/) `1.0.3` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
-| [**Power Strip Plus**](PowerStripPlus/) `1.1.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host only |
-| [**Big UPS**](BigUPS/) `1.0.0` | The two UPS types get a bigger capacity value (40 / 150 kW instead of 8 / 30 kW, so the battery lasts longer under the same load) and a higher charge power. | Yes | Host only |
+| [**Cable Management**](CableManagement/) `1.0.4` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
+| [**Power Strip Plus**](PowerStripPlus/) `1.1.1` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host only |
+| [**Big UPS**](BigUPS/) `1.0.1` | The two UPS types get a bigger capacity value (40 / 150 kW instead of 8 / 30 kW, so the battery lasts longer under the same load) and a higher charge power. | Yes | Host only |
 | [**Fast Feet**](FastFeet/) `1.0.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host only |
-| [**Fiber Cabinet**](GlasfaserSchrank/) `2.0.0` | A network cabinet that is a real rack of the game: install a power supply, an uplink module and up to six port modules (8, 12 or 16 sockets) in the game's rack menu, up to 96 sockets. | Adds a buildable and five parts | Host only |
+| [**Fiber Cabinet**](GlasfaserSchrank/) `2.0.1` | A network cabinet that is a real rack of the game: install a power supply, an uplink module and up to six port modules (8, 12 or 16 sockets) in the game's rack menu, up to 96 sockets. | Adds a buildable and five parts | Host only |
 
 ### SLA Diagnose
 

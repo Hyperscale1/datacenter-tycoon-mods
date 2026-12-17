@@ -1,7 +1,7 @@
 {
   "id": "BigUPS",
   "name": "Big UPS",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "shinobiofgloom",
   "description": "UPS units get a bigger capacity value (small 40 kW instead of 8, large 150 kW instead of 30), so the battery lasts longer under the same load, and they charge faster. Backup time and battery wear stay as in the game. Host only.",
   "min_modkit": "0.6.0",

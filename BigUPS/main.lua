@@ -14,7 +14,7 @@
 -- The values are not saved in the save game (as with transformers): the mod sets them again after loading and
 -- checks every two seconds for new devices. Nothing is kept across a world: only object paths, never objects.
 
-local VERSION = "1.0.0"
+local VERSION = "1.0.1"
 
 -- Defaults = the shipped config.json, so the mod works the same without it.
 local DEFAULTS = { ups_kw = 40, ups_large_kw = 150, ups_charge_factor = 5, ups_large_charge_factor = 5 }

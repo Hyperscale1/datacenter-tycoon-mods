@@ -41,7 +41,7 @@
 -- values; objects are looked up again in every call); never read a game array past its end; never call GetFName()
 -- on an empty object reference (check valid() first: pcall does not catch that native crash).
 
-local VERSION = "2.0.0"
+local VERSION = "2.0.1"
 local CAB_ID = "FiberCabinet"
 
 local PATH = {

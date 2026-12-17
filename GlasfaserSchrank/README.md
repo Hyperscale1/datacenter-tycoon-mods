@@ -1,6 +1,6 @@
 # Fiber Cabinet
 
-*Data Center Tycoon mod for the DCT ModKit · version 2.0.0 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 2.0.1 · [Deutsch](README.de.md)*
 
 *Unofficial mod, not verified by the developer of Data Center Tycoon.*
 

@@ -1,6 +1,6 @@
 # Cable Management
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.3 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.4 · [English](README.md)*
 
 Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discord des Spiels.
 Ändert Spielwerte, wirkt deshalb nur als Host bzw. solo (`multiplayer: host_only`).

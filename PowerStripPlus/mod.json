@@ -1,7 +1,7 @@
 {
   "id": "PowerStripPlus",
   "name": "Power Strip Plus",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "shinobiofgloom",
   "description": "Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable (also applies to network switches of the same size). Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. Host only.",
   "min_modkit": "0.6.0",

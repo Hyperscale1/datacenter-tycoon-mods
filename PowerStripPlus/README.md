@@ -1,6 +1,6 @@
 # Power Strip Plus
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.1.0 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.1.1 · [Deutsch](README.de.md)*
 
 Power distributors (power strips) carry more: the largest size takes **1200 kW instead of 400 kW**,
 and every size is adjustable. Optional, off by default: **up to 10 inputs on power, MV and HV combiners**

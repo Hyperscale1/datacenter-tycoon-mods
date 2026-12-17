@@ -1,6 +1,6 @@
 # Glasfaser-Schrank
 
-*Mod für Data Center Tycoon und das DCT ModKit · Version 2.0.0 · [English](README.md)*
+*Mod für Data Center Tycoon und das DCT ModKit · Version 2.0.1 · [English](README.md)*
 
 *Inoffizielle Mod, nicht vom Entwickler von Data Center Tycoon geprüft.*
 

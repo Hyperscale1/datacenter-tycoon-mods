@@ -1,6 +1,6 @@
 # Cable Management
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.3 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.4 · [Deutsch](README.de.md)*
 
 More cables per shelf and stackable floor shelves. Idea from Ben2610 from the game's Discord.
 Changes game values, so it only acts as host or in single player (`multiplayer: host_only`).

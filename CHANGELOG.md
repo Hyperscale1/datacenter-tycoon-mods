@@ -35,6 +35,13 @@ First public release (development versions up to 0.4.0).
 
 ## Cable Management
 
+### 1.0.4 – 2026-12-17
+
+- Co-op: when another player is in the game, the host gets one notice (toast and log line) per world: guests without
+  the mod may see raised cables at about 1 m, and a guest who removes the upper shelf of a stack drops its cables to the
+  floor. Not tested with other players yet; the README says so.
+- No change to the cable values, stacking or the keys.
+
 ### 1.0.3 – 2026-12-16
 
 - Shelves that appear at about the same time are handled together, once. Loading a save while a game runs spawns all
@@ -71,6 +78,13 @@ First public release (development versions up to 0.11.0).
 - Host only. English and German hints.
 
 ## Power Strip Plus
+
+### 1.1.1 – 2026-12-17
+
+- Co-op: when another player is in the game, the host gets one notice (toast and log line) per world: guests without
+  the mod may still see the game's limits, and inputs 6-10 of a combiner may sit in the wrong place for them. The README
+  now advises keeping the combiner inputs at 5 in co-op until this is tested with other players.
+- No change to the limits, combiners or transformers.
 
 ### 1.1.0 – 2026-12-15
 
@@ -111,6 +125,15 @@ First public release (development versions up to 0.1.2).
 
 ## Fiber Cabinet
 
+### 2.0.1 – 2026-12-17
+
+- Co-op: the mod now also asks the game state whether this PC is the host (the ModKit answers yes while the world is
+  not known yet, e.g. while a guest joins). With another player in the game the host gets one notice per world.
+- Co-op: actions at the cabinet's network socket (E, hold E) are only handled when they come from the host's own
+  player; before, the host's camera and carried cable were also used for a guest's action. Not tested with other
+  players yet; the README says what is not known.
+- No change to the cabinet, modules, power rule or saves.
+
 ### 2.0.0 – 2026-12-16
 
 First public release. Versions 1.x were development versions (a switch with its own menu) and were never released;
@@ -134,6 +157,12 @@ First public release. Versions 1.x were development versions (a switch with its 
   not tested (host only).
 
 ## Big UPS
+
+### 1.0.1 – 2026-12-17
+
+- Co-op: when another player is in the game, the host gets one notice (toast and log line) per world: the values are set
+  on the host, and guests without the mod may still see 8 / 30 kW. Not tested with other players yet.
+- No change to the values.
 
 ### 1.0.0 - 2026-12-17
 

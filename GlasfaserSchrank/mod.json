@@ -1,7 +1,7 @@
 {
   "id": "GlasfaserSchrank",
   "name": "Fiber Cabinet",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "shinobiofgloom",
   "description": "A network cabinet that is a real game rack (a copy of the storage array): build it empty in the tab Cable management, then install a power supply, an uplink module (1G or 10G) and up to six port modules (8, 12 or 16 sockets) in the game's own rack menu. The uplink goes into the cabinet's network socket like at any rack. Without power, power supply, uplink module, when switched off or on a network failure, everything behind it shows No Network. Before removing the mod, turn on the removal switch. Single player / host only.",
   "descriptions": {

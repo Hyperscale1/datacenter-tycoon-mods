@@ -1,6 +1,6 @@
 # Power Strip Plus
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.1.0 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.1.1 · [English](README.md)*
 
 Stromverteiler (Steckdosenleisten) schaffen mehr: Die größte Größe nimmt **1200 kW statt 400 kW**,
 und jede Größe ist einstellbar. Optional und standardmäßig aus: **bis zu 10 Eingänge an Strom-, MS- und
