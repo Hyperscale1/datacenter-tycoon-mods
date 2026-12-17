@@ -1,0 +1,23 @@
+{
+  "id": "BigUPS",
+  "name": "Big UPS",
+  "version": "1.0.0",
+  "author": "shinobiofgloom",
+  "description": "UPS units get a bigger capacity value (small 40 kW instead of 8, large 150 kW instead of 30), so the battery lasts longer under the same load, and they charge faster. Backup time and battery wear stay as in the game. Host only.",
+  "min_modkit": "0.6.0",
+  "multiplayer": "host_only",
+  "settings": [
+    { "key": "ups_kw", "type": "number", "default": 40, "min": 8, "max": 80, "step": 4, "unit": "kW",
+      "label": { "en": "UPS 8 kW: power", "de": "USV 8 kW: Leistung" },
+      "help": { "en": "Capacity of the small UPS. The game uses 8 kW. The bigger it is, the longer the battery lasts under the same load.", "de": "Kapazität der kleinen USV. Das Spiel nutzt 8 kW. Je größer, desto länger hält die Batterie bei gleicher Last." } },
+    { "key": "ups_large_kw", "type": "number", "default": 150, "min": 30, "max": 300, "step": 10, "unit": "kW",
+      "label": { "en": "UPS 30 kW: power", "de": "USV 30 kW: Leistung" },
+      "help": { "en": "Capacity of the large UPS. The game uses 30 kW. The bigger it is, the longer the battery lasts under the same load.", "de": "Kapazität der großen USV. Das Spiel nutzt 30 kW. Je größer, desto länger hält die Batterie bei gleicher Last." } },
+    { "key": "ups_charge_factor", "type": "number", "default": 5, "min": 1, "max": 10, "step": 0.5, "unit": "x",
+      "label": { "en": "UPS 8 kW: charge speed", "de": "USV 8 kW: Ladegeschwindigkeit" },
+      "help": { "en": "Multiplies the charge power of the small UPS. 1 = as in the game. Measured: x5 charges about 2.5 times as fast.", "de": "Vervielfacht die Ladeleistung der kleinen USV. 1 = wie im Spiel. Gemessen: ×5 lädt etwa 2,5-mal so schnell." } },
+    { "key": "ups_large_charge_factor", "type": "number", "default": 5, "min": 1, "max": 10, "step": 0.5, "unit": "x",
+      "label": { "en": "UPS 30 kW: charge speed", "de": "USV 30 kW: Ladegeschwindigkeit" },
+      "help": { "en": "Multiplies the charge power of the large UPS. 1 = as in the game. Measured on the small UPS: x5 charges about 2.5 times as fast.", "de": "Vervielfacht die Ladeleistung der großen USV. 1 = wie im Spiel. An der kleinen USV gemessen: ×5 lädt etwa 2,5-mal so schnell." } }
+  ]
+}

@@ -2,8 +2,8 @@
 
 # Data Center Tycoon Mods
 
-**Five Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
-See *why* your cloud SLAs break, fit more cables into your server room, let power distributors carry more, run faster, and connect up to 96 racks to one fiber cabinet.
+**Six Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
+See *why* your cloud SLAs break, fit more cables into your server room, let power distributors carry more, give UPS units a bigger capacity, run faster, and connect up to 96 racks to one fiber cabinet.
 
 ![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-2b6cb0)
 ![DCT ModKit 0.2.1 / 0.6.0](https://img.shields.io/badge/DCT%20ModKit-0.2.1%20%2F%200.6.0-2f855a)
@@ -28,6 +28,7 @@ See *why* your cloud SLAs break, fit more cables into your server room, let powe
 | [**SLA Diagnose**](SlaDiagnose/) `1.0.3` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
 | [**Cable Management**](CableManagement/) `1.0.3` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
 | [**Power Strip Plus**](PowerStripPlus/) `1.1.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host only |
+| [**Big UPS**](BigUPS/) `1.0.0` | The two UPS types get a bigger capacity value (40 / 150 kW instead of 8 / 30 kW, so the battery lasts longer under the same load) and a higher charge power. | Yes | Host only |
 | [**Fast Feet**](FastFeet/) `1.0.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host only |
 | [**Fiber Cabinet**](GlasfaserSchrank/) `2.0.0` | A network cabinet that is a real rack of the game: install a power supply, an uplink module and up to six port modules (8, 12 or 16 sockets) in the game's rack menu, up to 96 sockets. | Adds a buildable and five parts | Host only |
 
@@ -66,6 +67,16 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 - Settings window in the DCT Launcher 0.3.0 or newer.
 
 → [Full description, measurements, settings](PowerStripPlus/README.md)
+
+### Big UPS
+
+- **Bigger capacity:** the UPS 8 kW gets a capacity value of **40 kW**, the UPS 30 kW **150 kW** (adjustable up to 10 times the game's value). Measured in game: the battery's discharge is divided by this value, so the same load empties the battery **5 times slower**.
+- **Faster charging:** the charge power is multiplied by a factor, default x5. Measured: this charges only about **2.5 times as fast**.
+- **Not changed:** backup time and battery wear.
+- **Also measured:** with 11.8 kW (more than the game's 8 kW) the small UPS ran on battery without an overload warning, switched itself off at a charge of about 0.0045 after 168 s, and the generator behind it was then overloaded.
+- **Not measured yet:** whether the capacity value is also the overload limit of the UPS (not compared with the game's 8 kW), that the values survive saving and loading, co-op, and the large UPS under a real load.
+
+ [Full description, measurements, settings](BigUPS/README.md)
 
 ### Fast Feet
 
@@ -109,13 +120,14 @@ SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were develope
 1. **Install UE4SS and the DCT ModKit** as described in the [ModKit README](https://github.com/MajinBarx/DCTModKit#installation).
    When it works, `ue4ss\UE4SS.log` (next to the game's `.exe` in `AITycoon\Binaries\Win64`) shows `[DCTModKit] ready`.
 2. **Download this repository:** green **Code** button → **Download ZIP**, then extract it.
-3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement`, `PowerStripPlus`, `FastFeet`, `GlasfaserSchrank`) into the `DCTMods` folder of your game:
+3. **Copy the mod folders** you want (`SlaDiagnose`, `CableManagement`, `PowerStripPlus`, `BigUPS`, `FastFeet`, `GlasfaserSchrank`) into the `DCTMods` folder of your game:
    ```
    DataCenter Tycoon/
      DCTMods/
        SlaDiagnose/
        CableManagement/
        PowerStripPlus/
+       BigUPS/
        FastFeet/
        GlasfaserSchrank/
    ```
@@ -131,6 +143,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 | SLA Diagnose | `multiplayer: any`. Works as guest too, because it only reads. As a guest it shows what your own game knows about the contracts (the host sends the cloud data). |
 | Cable Management | `multiplayer: host_only`. Only the host needs it; it only acts with host authority. **It changes game values for everyone in the session** (more cables per shelf, stacking), so tell your co-op players before you use it. Guests without the mod see the stacks, but lifted cables at about 1 m height. **Not tested with other players yet.** |
 | Power Strip Plus | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (higher distributor and transformer limits, extra combiner inputs made by the host), so tell your co-op players before you use it. **Not tested with other players yet**, including where guests see the extra combiner inputs. |
+| Big UPS | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (UPS capacity and charge power), so tell your co-op players before you use it. **Not tested with other players yet.** |
 | Fast Feet | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It only changes **your own** character, never another player's, but as host it is on by default, so **you are faster than your guests**; tell your co-op players before you use it. Setting `coop_host` = `false`: only active while nobody else is in your game. **Not tested with other players yet**, including how a guest is detected. |
 | Fiber Cabinet | `multiplayer: host_only`. Made for single player and the host. **Co-op is not tested at all:** neither what a guest without the mod sees of the cabinets, nor what the mod does on a guest's PC (the ModKit loads its Lua and parts there too). For now, use it in single player. |
 
@@ -139,6 +152,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 - Developed and tested on **12–14 December 2026** with the Steam build of those days, **UE4SS 4.0.0** and **DCT ModKit 0.2.0 / 0.2.1**. Power Strip Plus 1.1.0: tested on **15 December 2026** with game build 27393617 and **DCT ModKit 0.6.0**.
 - **16 December 2026**, game build 27393617, **DCT ModKit 0.6.1**: SLA Diagnose 1.0.3 and Cable Management 1.0.3 tested in game; Power Strip Plus 1.1.0 and Fast Feet 1.0.0 load and set their values (`UE4SS.log`).
 - **16 December 2026**, game build 27393617: Fiber Cabinet 2.0.0 tested in game with **DCT ModKit 0.6.1**, and again with **DCT ModKit 0.8.1** (single player).
+- **17 December 2026**, game build 27393617, **DCT ModKit 0.8.2**: Big UPS 1.0.0 tested in game (single player), see its README for what was measured and what was not.
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
@@ -168,6 +182,13 @@ The full, honest lists are in each mod's README. The most important ones:
 - With more than 5 combiner inputs the mod listens to a call the game makes for every distributor on every build, also while a save loads. Only tested in a small save; large saves may load more slowly.
 - Not tested in co-op.
 
+**Big UPS**
+
+- Charging is not x5 faster: x5 charge power measured about x2.5, and the exact formula is unknown (two points).
+- Whether the capacity value is also the UPS's overload limit (not compared with the game's 8 kW), and saving and loading, were not measured yet. The large UPS was only read, not tested under a load.
+- With an empty battery the UPS switches itself off at a charge of about 0.0045 and does not charge while the load is bigger than the input gives.
+- The game's backup time and battery wear are unchanged. Not tested in co-op.
+
 **Fast Feet**
 
 - Tested in single player only: the log shows walking 160 → 240 and sprinting 400 → 600 cm/s at x1.5, and <kbd>F8</kbd> puts the game's values back.
@@ -189,7 +210,7 @@ The full, honest lists are in each mod's README. The most important ones:
 
 ## Uninstall
 
-- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose`, `-CableManagement`, `-PowerStripPlus`, `-FastFeet` or `-GlasfaserSchrank` (minus in front), restart the game.
+- **Turn a mod off:** in `DCTMods\load_order.txt` write `-SlaDiagnose`, `-CableManagement`, `-PowerStripPlus`, `-BigUPS`, `-FastFeet` or `-GlasfaserSchrank` (minus in front), restart the game.
 - **Fiber Cabinet: turn on the removal switch first.** Set *Removal switch: sell all cabinets* (launcher settings, or `"remove_all": true` in `GlasfaserSchrank\config.json`), load each save that has cabinets, save, quit, then turn the mod off or remove it. Otherwise those saves lose their cabinets without money back. Details in the [Fiber Cabinet README](GlasfaserSchrank/README.md#removing-the-mod-removal-switch).
 - **Remove a mod:** delete its folder in `DCTMods`.
 - **Without Cable Management, saves still load** (checked on a copy): stacked shelves stay where they are, cables on the lower shelf are normal, cables on the upper shelf keep their points but are drawn at about 1 m height (looks only). Details in the [Cable Management README](CableManagement/README.md#save-without-the-mod).
@@ -216,6 +237,6 @@ These are **unofficial mods** for Data Center Tycoon, **not verified by the deve
 
 ## Deutsch
 
-Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md) · [Fast Feet](FastFeet/README.de.md) · [Glasfaser-Schrank](GlasfaserSchrank/README.de.md).
+Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md) · [Big UPS](BigUPS/README.de.md) · [Fast Feet](FastFeet/README.de.md) · [Glasfaser-Schrank](GlasfaserSchrank/README.de.md).
 SLA Diagnose und Cable Management zeigen ihre Hinweise auf Deutsch, wenn das Spiel auf Deutsch läuft.
 Inoffizielle Mods, nicht vom Entwickler geprüft. Vor Fehlermeldungen ans Spiel alle Mods ausschalten; Probleme mit diesen Mods bitte als GitHub-Issue oder im Kanal mod-support im Discord des Spiels.

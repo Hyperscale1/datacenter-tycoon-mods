@@ -132,3 +132,20 @@ First public release. Versions 1.x were development versions (a switch with its 
 - Self-check in `UE4SS.log` once per loaded world. Settings list in `mod.json` (language, removal switch).
 - Needs DCT ModKit 0.6.0 or newer. Tested in single player with game build 27393617 and DCT ModKit 0.6.1 and 0.8.1; co-op
   not tested (host only).
+
+## Big UPS
+
+### 1.0.0 - 2026-12-17
+
+First release.
+
+- The capacity value (`CapacityKW`) of the two UPS types is raised: UPS 8 kW to 40 kW, UPS 30 kW to 150 kW (settings).
+  Measured in game: the battery's discharge is divided by it, so the same load empties the battery 5 times slower.
+- The charge power (`ChargeKW`) is multiplied by a factor, default x5. Measured: this charges about 2.5 times as fast,
+  not 5 times.
+- Backup time and battery wear are not changed. Host only.
+- Measured with a load of 11.8 kW (more than the game's 8 kW) on the small UPS at 40 kW: it carried it without an
+  overload warning, and switched itself off at a charge of about 0.0045 after 168 s; the generator behind was then
+  overloaded and the racks throttled.
+- Not measured yet: whether `CapacityKW` is also the UPS's overload limit (not compared with the game's 8 kW), that
+  the values survive saving and loading, co-op, and the large UPS under a real load.
