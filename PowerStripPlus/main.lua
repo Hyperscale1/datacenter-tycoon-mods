@@ -439,3 +439,27 @@ end)
 DCT.every(2000, function()
   if transformers_needed() and DCT.world() then apply_transformers() end
 end)
+
+-- Co-op: all values are set on the host only and are NOT measured on a guest (README). The host is told once per
+-- world when another player is in the game.
+local told = false
+pcall(DCT.on_spawn, "DCTGameState", function() told = false end)
+DCT.every(3000, function()
+  if told or not DCT.world() or not DCT.has_authority() then return end
+  local ok, n = pcall(function() return DCT.game_state().PlayerArray:GetArrayNum() end)
+  if not (ok and type(n) == "number" and n > 1) then return end
+  told = true
+  DCT.log("Power Strip Plus: other players are in this game. Limits are set on the host only; guests without the mod may see the game's limits (not measured)%s.",
+    S.inputs > GAME_INPUTS and ", and combiner inputs 6-10 may sit in the wrong place for them" or "")
+  local de = DCT.language() == "de"
+  local extra = S.inputs > GAME_INPUTS
+  local text
+  if de then
+    text = "Power Strip Plus: Mitspieler im Spiel. Die Grenzen gelten fuer alle, Mitspieler ohne Mod sehen evtl. die Spielwerte"
+      .. (extra and " und die Zusatz-Eingaenge 6-10 evtl. an falscher Stelle." or ".")
+  else
+    text = "Power Strip Plus: other players in the game. Limits apply to everyone; guests without the mod may see the game's values"
+      .. (extra and " and inputs 6-10 may sit in the wrong place." or ".")
+  end
+  pcall(DCT.toast, text, "info")
+end)

@@ -126,7 +126,9 @@ settings window (they are described in `mod.json`).
 `multiplayer: host_only`. Only the host needs it; as a guest the mod does nothing. **It changes game values
 for everyone in the session**, so tell your co-op players before you use it. The extra combiner inputs are made
 by the host; whether guests see them in the right place has **not been tested** (from the game code, guests
-probably see inputs 6–10 where input 5 is). **Not tested with other players yet.**
+probably see inputs 6–10 where input 5 is). **Not tested with other players yet.** Limits and capacities are set
+on the host; guests without the mod may still see the game's values. With another player in the game, the host gets
+one notice (toast and log line) per world. For co-op, keep the combiner inputs at 5 until this is tested.
 
 ## Turn off / remove
 

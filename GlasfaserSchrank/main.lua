@@ -2080,9 +2080,33 @@ end
 
 local prev_cabs = {}                      -- cabinet addresses of the last tick (a sold cabinet: core removed at once)
 local checked_gen = nil
+-- Co-op: DCT.has_authority() answers "yes" when the world is not known yet (e.g. while a guest joins), so the game
+-- state is asked as well. Only a clear "no" stops the mod; an error counts as the host, as before.
+local function is_host()
+  if not DCT.has_authority() then return false end
+  local gs = DCT.game_state()
+  if not gs then return true end
+  local ok, a = pcall(function() return gs:HasAuthority() end)
+  return not (ok and a == false)
+end
+
+-- Once per world, when another player is in the game: the host is told what was not measured with guests.
+local coop_told = false
+local function coop_notice()
+  if coop_told then return end
+  local ok, n = pcall(function() return DCT.game_state().PlayerArray:GetArrayNum() end)
+  if not (ok and type(n) == "number" and n > 1) then return end
+  coop_told = true
+  DCT.log("co-op: other players are in this game. Not measured with guests: how the cabinet and its modules look to them, and whether they can place or install parts. Parts that do not belong are taken out again by the host.")
+  local de = CFG.lang == "de" or (CFG.lang ~= "en" and DCT.language() == "de")
+  toast(de and "Glasfaser-Schrank: Mitspieler im Spiel. Mit Mitspielern nicht getestet: Schrank und Module koennen fuer sie anders aussehen, falsche Teile wirft der Host wieder aus."
+    or "Fiber Cabinet: other players in the game. Not tested with guests: the cabinet and its modules may look different to them; parts that do not belong are taken out again by the host.")
+end
+
 local function tick()
-  if not DCT.has_authority() then return end
+  if not is_host() then return end
   ticks = ticks + 1
+  if ready and ticks % 4 == 0 then coop_notice() end
   local list = cabinets()
   if ready and checked_gen ~= gen and ticks % 6 == 0 then
     checked_gen = gen
@@ -2427,8 +2451,21 @@ guard("/Script/AITycoon.DCTPlayerController:ClientOpenRackService", function(sel
 guard("/Script/AITycoon.DCTHUD:CloseRackService", function() menu_closed() end)
 guard("/Script/AITycoon.DCTPlayerController:CloseRackService", function() menu_closed() end)
 
-guard("/Script/InteractionSystem.InteractionComponent:Server_Interact", function(self, target) before_interact(target, false) end)
-guard("/Script/InteractionSystem.InteractionComponent:Server_BeginHold", function(self, target) before_interact(target, true) end)
+-- Co-op: before_interact looks through the HOST's camera and carried cable, so it only acts when the interaction
+-- comes from the host's own player. An unknown answer (nothing valid to compare) counts as the host, as before.
+local function from_host(self)
+  local comp = arg(self)
+  local mine = nil
+  pcall(function() mine = DCT.player().Pawn.Interaction end)
+  if not (valid(comp) and valid(mine)) then return true end
+  return same(comp, mine)
+end
+guard("/Script/InteractionSystem.InteractionComponent:Server_Interact", function(self, target)
+  if from_host(self) then before_interact(target, false) end
+end)
+guard("/Script/InteractionSystem.InteractionComponent:Server_BeginHold", function(self, target)
+  if from_host(self) then before_interact(target, true) end
+end)
 
 DCT.on("map_loaded", function()
   ready = false
@@ -2442,6 +2479,7 @@ end)
 
 DCT.on("game_ready", function()
   ready = false
+  coop_told = false
   gen = gen + 1
   S = {}
   sold, prev_cabs, removed_n, removed_money = {}, {}, 0, 0

@@ -166,3 +166,23 @@ end
 
 DCT.on("game_ready", function() apply("game ready") end)
 DCT.on("data_reloaded", function() reload_cfg(); apply("Ctrl+F7") end)
+
+-- Co-op: everything is set on the host only and nothing is measured with a guest (README). The host is told once per
+-- world when another player is in the game, because guests (without the mod) may see raised cables on the wrong
+-- height, and a guest who removes the upper shelf of a stack drops its cables to the floor.
+local told = false
+pcall(DCT.on_spawn, "DCTGameState", function() told = false end)
+DCT.every(3000, function()
+  if told or not DCT.world() or not DCT.has_authority() then return end
+  local ok, n = pcall(function() return DCT.game_state().PlayerArray:GetArrayNum() end)
+  if not (ok and type(n) == "number" and n > 1) then return end
+  told = true
+  DCT.log("co-op: other players are in this game. Not measured with guests: raised cables may look like ~1 m high to them, and a guest who removes the upper shelf of a stack drops its cables to the floor.")
+  local text
+  if DCT.language() == "de" then
+    text = "Cable Management: Mitspieler im Spiel. Angehobene Kabel sehen sie evtl. auf ca. 1 m. Baut ein Mitspieler das obere Regal ab, fallen die Kabel auf den Boden."
+  else
+    text = "Cable Management: other players in the game. They may see raised cables at about 1 m. If a guest removes the upper shelf, its cables fall to the floor."
+  end
+  pcall(DCT.toast, text, "warning")
+end)

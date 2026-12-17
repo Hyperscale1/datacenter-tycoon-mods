@@ -128,7 +128,10 @@ Klasse): `self-check: OK` oder die Probleme.
 - Der Schrank belegt selbst einen Platz seiner Kapazitätsklasse (siehe *Kapazität*).
 - Das Bild auf der Baukarte des Schranks nutzt Interna des ModKits (geprüft mit 0.6.0, 0.6.1 und 0.8.1). Ändert ein späteres
   ModKit sie, fehlt nur das Bild; das Log sagt es dann.
-- Koop: ungetestet, nur Host.
+- Koop: ungetestet, nur Host. Gäste brauchen die Mod nicht. Nicht bekannt: wie Schrank und Module für einen Gast ohne
+  Mod aussehen und ob ein Gast Teile einbauen kann; ein falsches Teil wirft der Host nach etwa zwei Sekunden wieder
+  aus. Die Mod reagiert an der Netzwerkbuchse nur auf Aktionen des eigenen Spielers des Hosts. Ist ein Mitspieler im
+  Spiel, bekommt der Host pro Welt einen Hinweis.
 - Ein Spiel-Update kann ändern, worauf die Mod baut. Die Selbstprüfung in `UE4SS.log` zeigt dann, was nicht stimmt.
 
 ## Dank

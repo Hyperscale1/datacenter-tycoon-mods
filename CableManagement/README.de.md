@@ -85,6 +85,8 @@ Am 12.12.2026 an einer Kopie nachgeprüft:
 `host_only`: Nur der Host braucht die Mod, sie wirkt nur mit Host-Rechten. **Sie ändert Spielwerte für alle in der
 Sitzung**, deshalb Mitspieler vorher Bescheid geben. Gäste ohne Mod sehen
 Türme, aber angehobene Kabel auf ~1 m (wie „ohne Mod“). Mit Mitspielern noch nicht getestet.
+Baut ein Gast das obere Regal eines Turms ab, fallen dessen Kabel auf den Boden, und der Host wird nicht gewarnt.
+Ist ein Mitspieler im Spiel, bekommt der Host pro Welt einen Hinweis (Toast und Logzeile) dazu.
 
 ## Einstellungen (`config.json`)
 

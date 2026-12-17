@@ -51,7 +51,10 @@ Game build 27393617, DCT ModKit 0.8.2, single player, 17 December 2026. Values r
 
 ## Notes
 
-- Host only: the values are set when you play solo or host a co-op game.
+- Host only: the values are set when you play solo or host a co-op game. Guests do not need the mod.
+- Co-op: **not tested with other players.** The values are set on the host and apply to everyone's game logic, but
+  it is not known whether a guest without the mod sees the new capacity in the UI. When another player is in the
+  game, the host gets one notice (toast and log line) per world.
 - The values are not saved in the save game. The mod sets them again after loading.
 - Distributors behind the UPS keep their own limit (20 / 50 / 200 / 400 kW). With a big UPS you may want
   *Power Strip Plus* too (not required).

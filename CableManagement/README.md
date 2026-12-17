@@ -83,6 +83,8 @@ Checked on a copy of a save, 12 Dec 2026:
 `host_only`: only the host needs the mod; it only acts with host authority. **It changes game values for everyone
 in the session**, so tell your co-op players before you use it. Guests without the mod see
 stacks, but lifted cables at ~1 m (as "without the mod"). Not tested with other players yet.
+If a guest removes the upper shelf of a stack, its cables fall to the floor, and the host is not warned. When
+another player is in the game, the host gets one notice (toast and log line) per world about this.
 
 ## Settings (`config.json`)
 

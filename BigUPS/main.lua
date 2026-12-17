@@ -177,7 +177,27 @@ DCT.on("game_ready", function()
   DCT.log("Big UPS: %d devices found, %d values set. %s", found, changed, notes)
 end)
 
+-- Co-op: the values are set on the host only and are NOT measured on a guest (README). When another player is in the
+-- game, the host is told once per world. Not told when nothing is changed.
+local told = false
+pcall(DCT.on_spawn, "DCTGameState", function() told = false end)
+local function others_present()
+  local ok, n = pcall(function() return DCT.game_state().PlayerArray:GetArrayNum() end)
+  return ok and type(n) == "number" and n > 1
+end
+local function coop_notice()
+  if told or not DCT.has_authority() or not others_present() then return end
+  told = true
+  DCT.log("Big UPS: other players are in this game. The values are set on the host only; guests without the mod may still see the game's 8 / 30 kW (not measured).")
+  local de = DCT.language() == "de"
+  pcall(DCT.toast, de and "Big UPS: Mitspieler im Spiel. Die Werte gelten fuer alle, Mitspieler ohne Mod sehen evtl. noch 8/30 kW."
+    or "Big UPS: other players in the game. The values apply to everyone; guests without the mod may still see 8/30 kW.", "info")
+end
+
 -- UPS built later, and any the game resets: checked every two seconds (few devices, cheap).
 DCT.every(2000, function()
-  if DCT.world() and needed() then apply() end
+  if DCT.world() and needed() then
+    apply()
+    coop_notice()
+  end
 end)

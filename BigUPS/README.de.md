@@ -52,7 +52,10 @@ Spiel-Build 27393617, DCT ModKit 0.8.2, Einzelspiel, 17. Dezember 2026. Werte au
 
 ## Hinweise
 
-- Nur Host: Die Werte gelten im Einzelspiel und für den Host eines Koop-Spiels.
+- Nur Host: Die Werte gelten im Einzelspiel und für den Host eines Koop-Spiels. Gäste brauchen die Mod nicht.
+- Koop: **Mit Mitspielern nicht getestet.** Die Werte werden beim Host gesetzt und gelten für die Spiellogik aller.
+  Ob ein Gast ohne Mod die neue Kapazität in der Anzeige sieht, ist nicht bekannt. Ist ein Mitspieler im Spiel,
+  bekommt der Host pro Welt einen Hinweis (Toast und Logzeile).
 - Die Werte stehen nicht im Spielstand. Die Mod setzt sie nach dem Laden neu.
 - Verteiler hinter der USV behalten ihre eigene Grenze (20 / 50 / 200 / 400 kW). Bei großer USV lohnt sich
   evtl. auch *Power Strip Plus* (nicht nötig).

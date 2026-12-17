@@ -127,7 +127,10 @@ problems.
 - The cabinet takes one place of its own capacity class (see *Capacity*).
 - The picture on the cabinet's build card uses ModKit internals (checked with 0.6.0, 0.6.1 and 0.8.1). If a later ModKit changes
   them, only the picture is missing; the log then says so.
-- Co-op: untested, host only.
+- Co-op: untested, host only. Guests do not need the mod. Not known: how the cabinet and its modules look to a
+  guest without the mod, and whether a guest can install parts; a part that does not belong is taken out again by the
+  host after about two seconds. The mod reacts to network-socket actions only when they come from the host's own
+  player. With another player in the game the host gets one notice per world.
 - A game update can change what the mod relies on. The self-check in `UE4SS.log` then shows what is wrong.
 
 ## Credits
