@@ -178,3 +178,14 @@ First release.
   overloaded and the racks throttled.
 - Not measured yet: whether `CapacityKW` is also the UPS's overload limit (not compared with the game's 8 kW), that
   the values survive saving and loading, co-op, and the large UPS under a real load.
+
+## Auto Counteroffer
+
+### 1.0.0 – 2026-12-17
+
+First release.
+
+- A rival company's poaching offer is answered with the game's own counteroffer (`ServerAnswerPoach(true)` on the host's controller), once per offer. One second later the mod checks the result and tells you who stays and the new salary.
+- Costs what the game charges: +25 % salary every time (`PoachCounterRaise`), mood target +10, loyal for 60 minutes. Every offer gets the counteroffer; no limit, no choice of employees.
+- Settings: on/off, message on/off, key (default F9), language. Host only.
+- Measured in single player (game build 27393617, DCT ModKit 0.8.3): the answer call and its effect, and the mod answering a test offer within 2 seconds. Not measured: the game's own offers (the test offers were written by a script), a refused counteroffer, co-op.

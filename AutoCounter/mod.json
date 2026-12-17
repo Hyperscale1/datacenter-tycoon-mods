@@ -1,0 +1,32 @@
+{
+  "id": "AutoCounter",
+  "name": "Auto Counteroffer",
+  "version": "1.0.0",
+  "author": "shinobiofgloom",
+  "description": "When a rival company wants to poach one of your employees, the mod answers with the game's own counteroffer, so you do not have to click the banner within 90 seconds. The employee's salary goes up by the game's raise (25 %) each time, and the game's cost applies. Host only.",
+  "descriptions": {
+    "de": "Will eine Rivalenfirma einen deiner Mitarbeiter abwerben, antwortet die Mod mit dem Gegenangebot des Spiels, du musst das Banner nicht mehr innerhalb von 90 Sekunden anklicken. Das Gehalt des Mitarbeiters steigt jedes Mal um den Aufschlag des Spiels (25 %), es gelten die Kosten des Spiels. Nur Host."
+  },
+  "min_modkit": "0.6.0",
+  "multiplayer": "host_only",
+  "settings": [
+    { "key": "enabled", "type": "bool", "default": true,
+      "label": { "en": "Answer offers automatically", "de": "Angebote automatisch beantworten" },
+      "help": { "en": "On: every poaching offer gets the counteroffer at once. Off: the mod does nothing and you answer the banner yourself.",
+                "de": "An: jedes Abwerbe-Angebot bekommt sofort das Gegenangebot. Aus: die Mod tut nichts, du beantwortest das Banner selbst." } },
+    { "key": "notify", "type": "bool", "default": true,
+      "label": { "en": "Show a message", "de": "Hinweis im Spiel zeigen" },
+      "help": { "en": "A message with the name and the new salary after each counteroffer.",
+                "de": "Ein Hinweis mit Name und neuem Gehalt nach jedem Gegenangebot." } },
+    { "key": "toggle_key", "type": "key", "default": "F9",
+      "label": { "en": "Key: switch on/off while playing", "de": "Taste: im Spiel an/aus" },
+      "help": { "en": "Switches the automatic answer on and off. Not saved: after a restart the setting above applies.",
+                "de": "Schaltet die automatische Antwort an und aus. Wird nicht gespeichert: Nach einem Neustart gilt die Einstellung oben." } },
+    { "key": "lang", "type": "choice", "default": "auto",
+      "label": { "en": "Language of the messages", "de": "Sprache der Hinweise" },
+      "options": [
+        { "value": "auto", "label": { "en": "Like the game", "de": "Wie im Spiel" } },
+        { "value": "en", "label": "English" },
+        { "value": "de", "label": "Deutsch" } ] }
+  ]
+}

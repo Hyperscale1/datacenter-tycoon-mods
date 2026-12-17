@@ -2,8 +2,8 @@
 
 # Data Center Tycoon Mods
 
-**Six Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
-See *why* your cloud SLAs break, fit more cables into your server room, let power distributors carry more, give UPS units a bigger capacity, run faster, and connect up to 96 racks to one fiber cabinet.
+**Seven Lua mods for [Data Center Tycoon](https://store.steampowered.com/app/5458740/) on top of UE4SS and the DCT ModKit.**
+See *why* your cloud SLAs break, fit more cables into your server room, let power distributors carry more, give UPS units a bigger capacity, run faster, answer poaching offers automatically, and connect up to 96 racks to one fiber cabinet.
 
 ![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-2b6cb0)
 ![DCT ModKit 0.2.1 / 0.6.0](https://img.shields.io/badge/DCT%20ModKit-0.2.1%20%2F%200.6.0-2f855a)
@@ -30,6 +30,7 @@ See *why* your cloud SLAs break, fit more cables into your server room, let powe
 | [**Power Strip Plus**](PowerStripPlus/) `1.1.1` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host only |
 | [**Big UPS**](BigUPS/) `1.0.1` | The two UPS types get a bigger capacity value (40 / 150 kW instead of 8 / 30 kW, so the battery lasts longer under the same load) and a higher charge power. | Yes | Host only |
 | [**Fast Feet**](FastFeet/) `1.0.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host only |
+| [**Auto Counteroffer**](AutoCounter/) `1.0.0` | Answers a rival company's poaching offer with the game's own counteroffer (+25 % salary each time), so you do not have to click the banner within 90 seconds. | Yes, salaries (the game's own counteroffer) | Host only |
 | [**Fiber Cabinet**](GlasfaserSchrank/) `2.0.1` | A network cabinet that is a real rack of the game: install a power supply, an uplink module and up to six port modules (8, 12 or 16 sockets) in the game's rack menu, up to 96 sockets. | Adds a buildable and five parts | Host only |
 
 ### SLA Diagnose
@@ -77,6 +78,14 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 - **Not measured yet:** whether the capacity value is also the overload limit of the UPS (not compared with the game's 8 kW), that the values survive saving and loading, co-op, and the large UPS under a real load.
 
  [Full description, measurements, settings](BigUPS/README.md)
+
+### Auto Counteroffer
+
+- **What it does:** a poaching offer from a rival company gets the game's own counteroffer at once, as if you had pressed the banner's button. One second later it tells you who stays and the new salary.
+- **What it costs:** the game's raise, **+25 % salary every time**, for good. Every offer gets the counteroffer (no limit, no choice of employees). Switch it off with the setting or <kbd>F9</kbd> if you want to decide yourself.
+- **Measured:** the answer call, its effect on salary and mood, and the mod answering a test offer within 2 seconds. **Not measured:** the game's own offers (none came in during the test, the test offers were written by a script), a refused counteroffer, and co-op.
+
+ [Full description, settings](AutoCounter/README.md)
 
 ### Fast Feet
 
@@ -145,6 +154,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 | Power Strip Plus | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (higher distributor and transformer limits, extra combiner inputs made by the host), so tell your co-op players before you use it. **Not tested with other players yet**, including where guests see the extra combiner inputs. |
 | Big UPS | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (UPS capacity and charge power), so tell your co-op players before you use it. **Not tested with other players yet.** |
 | Fast Feet | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It only changes **your own** character, never another player's, but as host it is on by default, so **you are faster than your guests**; tell your co-op players before you use it. Setting `coop_host` = `false`: only active while nobody else is in your game. **Not tested with other players yet**, including how a guest is detected. |
+| Auto Counteroffer | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It changes salaries for the whole company (the game's counteroffer). **Not tested with other players yet.** |
 | Fiber Cabinet | `multiplayer: host_only`. Made for single player and the host. **Co-op is not tested at all:** neither what a guest without the mod sees of the cabinets, nor what the mod does on a guest's PC (the ModKit loads its Lua and parts there too). For now, use it in single player. |
 
 ## Compatibility
@@ -153,6 +163,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 - **16 December 2026**, game build 27393617, **DCT ModKit 0.6.1**: SLA Diagnose 1.0.3 and Cable Management 1.0.3 tested in game; Power Strip Plus 1.1.0 and Fast Feet 1.0.0 load and set their values (`UE4SS.log`).
 - **16 December 2026**, game build 27393617: Fiber Cabinet 2.0.0 tested in game with **DCT ModKit 0.6.1**, and again with **DCT ModKit 0.8.1** (single player).
 - **17 December 2026**, game build 27393617, **DCT ModKit 0.8.2**: Big UPS 1.0.0 tested in game (single player), see its README for what was measured and what was not.
+- **17 December 2026**, game build 27393617, **DCT ModKit 0.8.3**: Auto Counteroffer 1.0.0 tested in game (single player) with test offers, see its README for what was measured and what was not.
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
@@ -181,6 +192,10 @@ The full, honest lists are in each mod's README. The most important ones:
 - Transformer limits (1.1.0) were measured by the power a transformer offers, not under a real load; the 160 kW transformer and the substation were not built in the test.
 - With more than 5 combiner inputs the mod listens to a call the game makes for every distributor on every build, also while a save loads. Only tested in a small save; large saves may load more slowly.
 - Not tested in co-op.
+
+**Auto Counteroffer**
+
+- Tested only with offers written into the game's offer field by a script; no real offer came in during the test. A refused counteroffer (for example with too little money) and co-op were not tested. Every offer gets the counteroffer, so salaries grow by 25 % each time.
 
 **Big UPS**
 
@@ -237,6 +252,6 @@ These are **unofficial mods** for Data Center Tycoon, **not verified by the deve
 
 ## Deutsch
 
-Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md) · [Big UPS](BigUPS/README.de.md) · [Fast Feet](FastFeet/README.de.md) · [Glasfaser-Schrank](GlasfaserSchrank/README.de.md).
+Jede Mod hat eine deutsche Anleitung: [SLA Diagnose](SlaDiagnose/README.de.md) · [Cable Management](CableManagement/README.de.md) · [Power Strip Plus](PowerStripPlus/README.de.md) · [Big UPS](BigUPS/README.de.md) · [Auto-Gegenangebot](AutoCounter/README.de.md) · [Fast Feet](FastFeet/README.de.md) · [Glasfaser-Schrank](GlasfaserSchrank/README.de.md).
 SLA Diagnose und Cable Management zeigen ihre Hinweise auf Deutsch, wenn das Spiel auf Deutsch läuft.
 Inoffizielle Mods, nicht vom Entwickler geprüft. Vor Fehlermeldungen ans Spiel alle Mods ausschalten; Probleme mit diesen Mods bitte als GitHub-Issue oder im Kanal mod-support im Discord des Spiels.
