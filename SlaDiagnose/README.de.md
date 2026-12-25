@@ -1,6 +1,6 @@
 # SLA Diagnose
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.3 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.4 · [English](README.md)*
 
 Zeigt, **warum** das SLA eines Cloud-Kunden bricht, statt dass man raten muss.
 **Nur lesend:** ändert keine Spielwerte und nichts am Spielstand.
@@ -52,7 +52,11 @@ Einstellungsfenster an (sie sind in `mod.json` beschrieben); `sample_ms` und `de
 ## Koop
 
 `multiplayer: any`: Die Mod wirkt auch als Gast, weil sie nur liest. Als Gast sieht sie,
-was das eigene Spiel über die Verträge weiß (die Cloud-Daten werden vom Host übertragen).
+was das eigene Spiel über die Verträge weiß (die Cloud-Daten werden vom Host übertragen). Wer die Hinweise und den
+Bericht will, installiert sie; sonst braucht sie niemand, und die Versionen dürfen verschieden sein.
+
+Seit 1.0.4 bekommt ein Gast keine Hinweise zu Ereignissen von vor seinem Beitritt, und ein Rack, dessen Daten noch
+nicht da sind, heißt *„keine Daten vom Host zu diesem Rack“* statt *„Rack gibt es nicht mehr“*. **Noch nicht mit echten Mitspielern getestet**, nur simuliert (`tests/`).
 
 ## Datenschutz-Hinweis
 

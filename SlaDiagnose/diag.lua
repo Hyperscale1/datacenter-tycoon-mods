@@ -11,7 +11,7 @@
 --
 -- Read-only: nothing here writes a game value. Output: toasts (the game's own
 -- local notification system), the UE4SS console and files in this mod folder.
-local M = { VERSION = "1.0.3" }
+local M = { VERSION = "1.0.4" }
 local json = DCT.json
 
 -- Config (re-read on every reload, so config.json changes apply with "reload").
@@ -345,6 +345,8 @@ end
 
 local function diagnose_rack(r, offer)
   local T = L()
+  -- Co-op guest: a rack the host has not sent (yet) is empty here, that does not mean it is gone.
+  if not valid(r) and not DCT.has_authority() then return mk("unknown", "rack_unknown", tr("rack_unknown")) end
   if not valid(r) then return mk("setup", "rack_missing", tr("rack_missing")) end
   if num(get(r, "RackMode")) ~= MODE_CLOUD then return mk("setup", "not_cloud", tr("not_cloud")) end
   local rt = get(r, "Runtime")
@@ -428,6 +430,7 @@ local function reset_state(why)
   STATE.last_event_id = nil
   STATE.toast_at = {}
   STATE.world = nil
+  STATE.events_wait = nil
   DCT.log("state reset (%s)", tostring(why))
 end
 
@@ -472,6 +475,7 @@ local function update_contract(c, now_clock, alerts_ctx)
   each(get(c, "Racks"), function(i, s)
     total = total + 1
     local r = get(s, "Rack")
+    local known = valid(r) or DCT.has_authority()   -- guest: racks arrive one after the other, all "?" until then
     local name = rack_label(r)
     local is_up = plain(get(s, "bUp")) == true
     local delivered = num(get(s, "Delivered"))
@@ -496,7 +500,8 @@ local function update_contract(c, now_clock, alerts_ctx)
     slot_info[#slot_info + 1] = info
     -- Transitions -> toasts (state: full output or not)
     local prev = rec.slots[name]
-    if prev == nil or prev.ok == nil then -- first sight (or state from an older version): no toast
+    if not known then -- no rack to compare with: no toast
+    elseif prev == nil or prev.ok == nil then -- first sight (or state from an older version): no toast
       rec.slots[name] = { ok = ok_full, since = now_clock }
     elseif prev.ok ~= ok_full then
       local was_for = now_clock - (prev.since or now_clock)
@@ -617,6 +622,12 @@ function M.tick()
     if eid > max_id then max_id = eid end
     if STATE.last_event_id ~= nil and eid > STATE.last_event_id then fresh[#fresh + 1] = e end
   end)
+  -- Co-op guest: the cloud data can arrive after the game state. An empty list right after joining is no start value yet,
+  -- or all old events of the save would come as new toasts. After 15 s without events it counts as empty.
+  if STATE.last_event_id == nil and max_id < 0 and not DCT.has_authority() then
+    STATE.events_wait = STATE.events_wait or os.time()
+    if os.time() - STATE.events_wait < 15 then max_id = nil end
+  end
   STATE.last_event_id = max_id
   -- The game's event list is capped, so keep the largest sum seen per contract.
   STATE.checkpoint_s = STATE.checkpoint_s or {}
