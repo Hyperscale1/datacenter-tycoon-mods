@@ -1,14 +1,14 @@
 {
   "id": "GlasfaserSchrank",
   "name": "Fiber Cabinet",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "author": "shinobiofgloom",
-  "description": "A network cabinet that is a real game rack (a copy of the storage array): build it empty in the tab Cable management, then install a power supply, an uplink module (1G or 10G) and up to six port modules (8, 12 or 16 sockets) in the game's own rack menu. The uplink goes into the cabinet's network socket like at any rack. Without power, power supply, uplink module, when switched off or on a network failure, everything behind it shows No Network. Before removing the mod, turn on the removal switch. Single player / host only.",
+  "description": "A network cabinet that is a real game rack (a copy of the storage array): build it empty in the tab Cable management, then install a power supply, an uplink module (1G or 10G) and up to six port modules (8, 12 or 16 sockets) in the game's own rack menu. The uplink goes into the cabinet's network socket like at any rack. Without power, power supply, uplink module, when switched off or on a network failure, everything behind it shows No Network. Before removing the mod, turn on the removal switch. In co-op every player needs the mod in the same version; the host runs the cabinets.",
   "descriptions": {
-    "de": "Ein Netzwerkschrank, der ein echtes Rack des Spiels ist (Kopie des Speicher-Arrays): leer im Reiter Kabelmanagement bauen, dann im Rack-Menü des Spiels Netzteil, Uplink-Modul (1G oder 10G) und bis zu sechs Port-Module (8, 12 oder 16 Buchsen) einsetzen. Der Uplink kommt in die Netzwerkbuchse des Schranks wie bei jedem Rack. Ohne Strom, Netzteil, Uplink-Modul, ausgeschaltet oder bei einer Netzwerkstörung zeigt alles dahinter „Kein Netzwerk“. Vor dem Entfernen der Mod den Abbau-Schalter einschalten. Nur Einzelspiel/Host."
+    "de": "Ein Netzwerkschrank, der ein echtes Rack des Spiels ist (Kopie des Speicher-Arrays): leer im Reiter Kabelmanagement bauen, dann im Rack-Menü des Spiels Netzteil, Uplink-Modul (1G oder 10G) und bis zu sechs Port-Module (8, 12 oder 16 Buchsen) einsetzen. Der Uplink kommt in die Netzwerkbuchse des Schranks wie bei jedem Rack. Ohne Strom, Netzteil, Uplink-Modul, ausgeschaltet oder bei einer Netzwerkstörung zeigt alles dahinter „Kein Netzwerk“. Vor dem Entfernen der Mod den Abbau-Schalter einschalten. Im Koop braucht jeder Spieler die Mod in derselben Version; der Host steuert die Schränke."
   },
   "min_modkit": "0.6.0",
-  "multiplayer": "host_only",
+  "multiplayer": "any",
   "settings": [
     { "key": "lang", "type": "choice", "default": "auto",
       "label": { "en": "Language", "de": "Sprache" },

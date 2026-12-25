@@ -1,4 +1,5 @@
--- Fiber Cabinet (GlasfaserSchrank) 2.0.0: a network cabinet that is a real game rack. Single player / host only.
+-- Fiber Cabinet (GlasfaserSchrank) 2.1.0: a network cabinet that is a real game rack. Single player and co-op host;
+-- co-op guests need the mod too.
 --
 -- How it works:
 -- 1. The cabinet is a copy of the storage array (buildables/fiber_cabinet.json). So it is a real rack of the game:
@@ -36,12 +37,17 @@
 -- 8. Removal switch (remove_all in config.json / the launcher's settings): sells every cabinet with its contents for the
 --    full price, so a save can be kept after removing the mod (without the mod cabinets vanish without money back).
 --    A self-check writes the state of definitions, parts and every cabinet to the log once per loaded world.
+-- 9. Co-op: only the host makes, links, moves and removes cores and changes cables, names and capacity classes. The game
+--    sends the cabinet, the core and their cables to guests, but not what the mod does to the core's components (97
+--    outputs, their places, the hidden body, the boxes). So a guest's mod does that again on its own PC (guest_tick):
+--    looks and aim only, never a value of the game. Every player needs the same version of the mod, because the
+--    cabinet and its modules exist only where the mod is loaded.
 --
 -- Rules learned the hard way (12.-16.12.2026): never keep UObjects across a wait or a world change (only plain
 -- values; objects are looked up again in every call); never read a game array past its end; never call GetFName()
 -- on an empty object reference (check valid() first: pcall does not catch that native crash).
 
-local VERSION = "2.0.1"
+local VERSION = "2.1.0"
 local CAB_ID = "FiberCabinet"
 
 local PATH = {
@@ -480,9 +486,21 @@ local function interaction_channel()
   return ICH or 16
 end
 
+local is_host, name_number                -- further down
 local function cabinets()
   local ok, list = pcall(DCT.placed, CAB_ID)
-  return ok and type(list) == "table" and list or {}
+  list = ok and type(list) == "table" and list or {}
+  if is_host() then return list end
+  -- Co-op guest: DCT.placed reads the build manager's list, and it is not known whether guests get it with this mod's
+  -- definition. The rack name is sent to every player, and the host gives every cabinet its own ("Fiber Cabinet 01").
+  local seen = {}
+  for _, c in ipairs(list) do seen[addr(c) or 0] = true end
+  for _, r in ipairs(DCT.find_all("DCTStorageRackS1") or {}) do
+    local a, n = addr(r), nil
+    pcall(function() n = str(r.RackName) end)
+    if a and not seen[a] and name_number(n) then list[#list + 1] = r end
+  end
+  return list
 end
 
 local function cabinet_at(l, list)
@@ -1263,7 +1281,7 @@ local function apply_ports(cab, core, sig, force)
   -- also every 10 s (force): a cable on a hidden output (e.g. from a save of an older test version) is unplugged too
   local nslots = 0
   pcall(function() nslots = len(cab.Slots) end)
-  if ready and nslots == SLOT_COUNT then
+  if ready and nslots == SLOT_COUNT and is_host() then
     local n, bays = unplug_hidden(cab, core, sockets)
     if n > 0 then
       -- the toast only when the cabinet is still there 1.5 s later: selling it with X empties it first (measured
@@ -1274,6 +1292,8 @@ local function apply_ports(cab, core, sig, force)
         DCT.log("cabinet gone (sold), no unplug toast")
       end)
     end
+  end
+  if ready and nslots == SLOT_COUNT then
     if changed and had ~= nil then
       DCT.log("%s: modules changed, %d cables laid to the sockets' new places", tostring(str(cab.RackName)), relay_cables(core))
     end
@@ -1282,7 +1302,7 @@ end
 
 -- Rack name "Glasfaser-Schrank NN" / "Fiber Cabinet NN" (the game's own name otherwise says "Storage NN").
 local function escape(s) return (s:gsub("%p", "%%%0")) end
-local function name_number(name)
+name_number = function(name)
   if type(name) ~= "string" then return nil, nil end
   for code, t in pairs(TEXT) do
     local n = name:match("^" .. escape(t.rack_prefix) .. " (%d+)$")
@@ -1433,6 +1453,9 @@ local function x_at_socket()
   if not valid(fa) then return end
   local cab = cabinet_of_core(fa)
   if not cab then return end
+  -- a co-op guest whose build manager does not list the parts: the aim would land on a sled and X would sell that one
+  -- module, so X stays refused at a socket (aim at the cabinet itself)
+  if not is_host() and #part_actors(cab) == 0 then return end
   local ca = addr(fa)
   set_socket_aim(fa)
   -- the port modules' sleds too: otherwise the aim lands on the sled and X sells that one module (measured 16.12.2026
@@ -1901,9 +1924,10 @@ end
 -- for the real uplink: the core lets go of its input, and the player holds the uplink from its source (same outlet, same
 -- cable path), exactly what the game gives when a cable is taken at a rack's socket (measured at a storage array: hand =
 -- source outlet + its cable points, the rack's socket free). The cabinet and everything behind it then have no network.
-local function take_uplink_in_hand()
-  local pawn = nil
-  pcall(function() pawn = DCT.player().Pawn end)
+-- The host does this for every player (it has a controller and a pawn for each): what a guest carries is decided there too.
+local take_uplink_in_hand
+do   -- a block of its own: Lua allows 200 local names per file, and this one is close to it
+local function take_uplink_from_hand(pawn)
   local src, outlet = nil, nil
   pcall(function() src = pawn.CarriedCableSource; outlet = pawn.CarriedOutlet end)
   if not valid(src) or outlet ~= INTERNAL - 1 then return end
@@ -1932,6 +1956,15 @@ local function take_uplink_in_hand()
   DCT.log("%s: the player took the cable at the network socket -> holds the uplink (%s output %s, %d points%s)%s",
     tostring(str(cab.RackName)), nm(up), tostring(upout), #pts, okP and "" or ", points NOT copied",
     (okS and same(now, up)) and "" or " FAILED")
+end
+
+take_uplink_in_hand = function()
+  for _, pc in ipairs(DCT.find_all("DCTPlayerController") or {}) do
+    local pawn = nil
+    pcall(function() pawn = pc.Pawn end)
+    if valid(pawn) then take_uplink_from_hand(pawn) end
+  end
+end
 end
 
 local function registered(a)
@@ -2082,7 +2115,7 @@ local prev_cabs = {}                      -- cabinet addresses of the last tick 
 local checked_gen = nil
 -- Co-op: DCT.has_authority() answers "yes" when the world is not known yet (e.g. while a guest joins), so the game
 -- state is asked as well. Only a clear "no" stops the mod; an error counts as the host, as before.
-local function is_host()
+is_host = function()
   if not DCT.has_authority() then return false end
   local gs = DCT.game_state()
   if not gs then return true end
@@ -2097,14 +2130,64 @@ local function coop_notice()
   local ok, n = pcall(function() return DCT.game_state().PlayerArray:GetArrayNum() end)
   if not (ok and type(n) == "number" and n > 1) then return end
   coop_told = true
-  DCT.log("co-op: other players are in this game. Not measured with guests: how the cabinet and its modules look to them, and whether they can place or install parts. Parts that do not belong are taken out again by the host.")
+  DCT.log("co-op: other players are in this game. They need this mod too (same version). Not measured with guests: how the cabinet looks to them and whether they can use its sockets. Parts that do not belong are taken out again by the host.")
   local de = CFG.lang == "de" or (CFG.lang ~= "en" and DCT.language() == "de")
-  toast(de and "Glasfaser-Schrank: Mitspieler im Spiel. Mit Mitspielern nicht getestet: Schrank und Module koennen fuer sie anders aussehen, falsche Teile wirft der Host wieder aus."
-    or "Fiber Cabinet: other players in the game. Not tested with guests: the cabinet and its modules may look different to them; parts that do not belong are taken out again by the host.")
+  toast(de and "Glasfaser-Schrank: Mitspieler im Spiel. Sie brauchen die Mod auch (gleiche Version). Mit Mitspielern nicht getestet; falsche Teile wirft der Host wieder aus."
+    or "Fiber Cabinet: other players in the game. They need the mod too (same version). Not tested with guests; parts that do not belong are taken out again by the host.")
 end
 
-local function tick()
-  if not is_host() then return end
+local tick
+do
+local function remember_cabinets(list)
+  local names, addrs = {}, {}
+  for _, cab in ipairs(list) do
+    local n = shown_name(cab)
+    if type(n) == "string" and n ~= "" then names[n] = true end
+    local a = addr(cab)
+    if a then addrs[a] = true end
+  end
+  CAB_NAMES, CAB_ADDRS = names, addrs
+end
+
+local function bays_text(cab)
+  local parts = {}
+  for bay = 1, BAYS do parts[bay] = slot_id(cab, SLOT_BAY1 + bay - 1) or "-" end
+  return table.concat(parts, ",")
+end
+
+-- Co-op guest: gives this PC's copy of every core the look the host's has (see 9. at the top). Reads the game's state,
+-- never writes it: no spawning, linking, moving, unplugging, naming, no capacity class.
+local function guest_tick()
+  ticks = ticks + 1
+  local list = cabinets()
+  remember_cabinets(list)
+  if #list == 0 then return end
+  local switches = DCT.find_all("DCTNetworkSwitch12") or {}
+  for _, cab in ipairs(list) do
+    local s = cab_state(cab)
+    local l = loc(cab)
+    local core = l and core_at(l, switches) or nil
+    if core then
+      local new = s.setup ~= addr(core)
+      if new or ticks % 10 == 0 then hide_core_parts(core) end
+      if not new and ticks % 10 == 5 and ports_misplaced(cab, core) then s.sig = nil end
+      local again = s.sig == nil
+      apply_ports(cab, core, bays_text(cab), ticks % 20 == 0)
+      if (new or again) and s.sig ~= nil then
+        s.setup = addr(core)
+        local n = relay_cables(core)
+        once("guest" .. s.setup, "%s: co-op guest, sockets set on this PC, %d cables drawn again", tostring(str(cab.RackName)), n)
+      end
+      local ds = nil
+      pcall(function() ds = cab.DataSource end)
+      set_sockets(cab, core)
+      set_route(cab, not same(ds, core))
+    end
+  end
+end
+
+tick = function()
+  if not is_host() then guest_tick() return end
   ticks = ticks + 1
   if ready and ticks % 4 == 0 then coop_notice() end
   local list = cabinets()
@@ -2137,14 +2220,7 @@ local function tick()
   stop_core_pickup()
   take_uplink_in_hand()
   if ready then name_cabinets(list) end
-  local names, addrs = {}, {}
-  for _, cab in ipairs(list) do
-    local n = shown_name(cab)
-    if type(n) == "string" and n ~= "" then names[n] = true end
-    local a = addr(cab)
-    if a then addrs[a] = true end
-  end
-  CAB_NAMES, CAB_ADDRS = names, addrs
+  remember_cabinets(list)
   if ready and ticks % 4 == 0 then check_parts(list) end
   for _, cab in ipairs(list) do
     local s = cab_state(cab)
@@ -2175,9 +2251,7 @@ local function tick()
         DCT.log("%s: sockets had moved, set again, %d cables laid again", tostring(str(cab.RackName)), relay_cables(core))
       end
       -- ports
-      local parts = {}
-      for bay = 1, BAYS do parts[bay] = slot_id(cab, SLOT_BAY1 + bay - 1) or "-" end
-      apply_ports(cab, core, table.concat(parts, ","), ticks % 20 == 0)
+      apply_ports(cab, core, bays_text(cab), ticks % 20 == 0)
       local nslots = 0
       pcall(function() nslots = len(cab.Slots) end)
       if nslots ~= SLOT_COUNT then once("slots" .. tostring(addr(cab)), "WARN: cabinet has %d slots, expected %d", nslots, SLOT_COUNT) end
@@ -2238,6 +2312,7 @@ local function tick()
       s.status = ST[st] or tostring(st)
     end
   end
+end
 end
 
 -- Hooks ------------------------------------------------------------------------------------------------------------
@@ -2528,7 +2603,8 @@ DCT.every(150, function()
 end)
 
 DCT.every(50, function()
-  if DCT.has_authority() then
+  local host = is_host()
+  if host then
     local okT, errT = pcall(take_uplink_in_hand)
     if not okT then once("hand:" .. tostring(errT), "WARN: uplink in hand: %s", tostring(errT)) end
   end
@@ -2538,7 +2614,7 @@ DCT.every(50, function()
   if not okV then once("view:" .. tostring(errV), "WARN: rack view: %s", tostring(errV)) end
   local okH, errH = pcall(hide_core_while_held)
   if not okH then once("held:" .. tostring(errH), "WARN: move: %s", tostring(errH)) end
-  if DCT.has_authority() then
+  if host then
     local okP, errP = pcall(stop_core_pickup)
     if not okP then once("pick:" .. tostring(errP), "WARN: G at a socket: %s", tostring(errP)) end
   end

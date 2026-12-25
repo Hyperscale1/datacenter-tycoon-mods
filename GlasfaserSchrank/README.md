@@ -1,13 +1,13 @@
 # Fiber Cabinet
 
-*Data Center Tycoon mod for the DCT ModKit · version 2.0.1 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 2.1.0 · [Deutsch](README.de.md)*
 
 *Unofficial mod, not verified by the developer of Data Center Tycoon.*
 
 A network cabinet that **is a real rack of the game**: a copy of the storage array. You build it empty, open the
 game's own rack menu with <kbd>E</kbd> and install a power supply, an uplink module and up to six port modules,
 exactly like drives. Every port module gives the cabinet 8, 12 or 16 network sockets on its front, for racks or
-switches. Single player and host only (`multiplayer: host_only`). Needs the DCT ModKit 0.6.0 or newer.
+switches. In co-op every player needs the mod (see [Co-op](#co-op)). Needs the DCT ModKit 0.6.0 or newer.
 
 <p align="center">
   <img src="../screenshots/fiber-cabinet-overview.jpg" alt="A Fiber Cabinet with six port modules and a power supply between storage racks; its screen shows Running" width="100%">
@@ -112,6 +112,18 @@ cabinet and is removed with it. Once per loaded world the mod writes a **self-ch
 parts, unlock levels, capacity table, every cabinet with core, sockets, uplink and class): `self-check: OK` or the
 problems.
 
+## Co-op
+
+`multiplayer: any`. **Every player needs the mod in the same version**, because the cabinet and its modules exist only
+where the mod is loaded. The host runs the cabinets: it makes and links the hidden switch, checks parts, power and
+capacity, names and sells. A guest's mod only sets the look and the sockets on that PC and never changes the game's state.
+
+**Not tested with real players yet**, only with simulated ones (`tests/`). Not known: what a guest without the mod sees, and whether the game lets
+guests use all 96 sockets. A part that does not belong is taken out again by the host after about two seconds, whoever
+installed it. The mod's extra help at the cabinet's network socket only reacts to the host's own player, and <kbd>X</kbd>
+at a socket may be refused for guests: aim at the cabinet itself. With another player in the game the host gets one
+notice per world. Nothing extra is written to the save for co-op.
+
 ## Limits
 
 - **Without the mod the cabinets are gone:** a save loaded without the mod loses its Fiber Cabinets with their modules
@@ -127,10 +139,7 @@ problems.
 - The cabinet takes one place of its own capacity class (see *Capacity*).
 - The picture on the cabinet's build card uses ModKit internals (checked with 0.6.0, 0.6.1 and 0.8.1). If a later ModKit changes
   them, only the picture is missing; the log then says so.
-- Co-op: untested, host only. Guests do not need the mod. Not known: how the cabinet and its modules look to a
-  guest without the mod, and whether a guest can install parts; a part that does not belong is taken out again by the
-  host after about two seconds. The mod reacts to network-socket actions only when they come from the host's own
-  player. With another player in the game the host gets one notice per world.
+- Co-op: not tested with real players, see [Co-op](#co-op).
 - A game update can change what the mod relies on. The self-check in `UE4SS.log` then shows what is wrong.
 
 ## Credits

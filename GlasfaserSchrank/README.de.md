@@ -1,13 +1,13 @@
 # Glasfaser-Schrank
 
-*Mod für Data Center Tycoon und das DCT ModKit · Version 2.0.1 · [English](README.md)*
+*Mod für Data Center Tycoon und das DCT ModKit · Version 2.1.0 · [English](README.md)*
 
 *Inoffizielle Mod, nicht vom Entwickler von Data Center Tycoon geprüft.*
 
 Ein Netzwerkschrank, der **ein echtes Rack des Spiels ist**: eine Kopie des Speicher-Arrays. Du baust ihn leer, öffnest
 mit <kbd>E</kbd> das Rack-Menü des Spiels und setzt Netzteil, Uplink-Modul und bis zu sechs Port-Module ein, genau wie
-Laufwerke. Jedes Port-Modul gibt dem Schrank vorn 8, 12 oder 16 Netzwerk-Buchsen für Racks oder Switches. Nur
-Einzelspiel und Host (`multiplayer: host_only`). Braucht das DCT ModKit 0.6.0 oder neuer.
+Laufwerke. Jedes Port-Modul gibt dem Schrank vorn 8, 12 oder 16 Netzwerk-Buchsen für Racks oder Switches. Im
+Koop braucht jeder Spieler die Mod (siehe [Koop](#koop)). Braucht das DCT ModKit 0.6.0 oder neuer.
 
 <p align="center">
   <img src="../screenshots/fiber-cabinet-overview.jpg" alt="Ein Glasfaser-Schrank mit sechs Port-Modulen und Netzteil zwischen Speicher-Racks; sein Bildschirm zeigt Running" width="100%">
@@ -113,6 +113,19 @@ zieht mit dem Schrank um und verschwindet mit ihm. Einmal je geladener Welt schr
 `UE4SS.log` (Definitionen, Teile, Freischaltstufen, Kapazitätstabelle, jeder Schrank mit Kern, Buchsen, Uplink und
 Klasse): `self-check: OK` oder die Probleme.
 
+## Koop
+
+`multiplayer: any`. **Jeder Spieler braucht die Mod in derselben Version**, denn Schrank und Module gibt es nur dort, wo
+die Mod geladen ist. Der Host steuert die Schränke: Er legt den versteckten Switch an und verbindet ihn, prüft Teile,
+Strom und Kapazität, benennt und verkauft. Die Mod eines Gasts stellt nur Aussehen und Buchsen auf diesem PC ein und
+ändert nie den Zustand des Spiels.
+
+**Noch nicht mit echten Mitspielern getestet**, nur simuliert (`tests/`). Nicht bekannt: was ein Gast ohne Mod sieht und ob das Spiel Gäste alle
+96 Buchsen benutzen lässt. Ein falsches Teil wirft der Host nach etwa zwei Sekunden wieder aus, egal wer es eingebaut
+hat. Die Zusatzhilfe an der Netzwerkbuchse des Schranks reagiert nur auf den eigenen Spieler des Hosts, und <kbd>X</kbd>
+an einer Buchse kann bei Gästen abgelehnt werden: dann auf den Schrank selbst zielen. Ist ein Mitspieler im Spiel,
+bekommt der Host pro Welt einen Hinweis. Für den Koop wird nichts zusätzlich gespeichert.
+
 ## Grenzen
 
 - **Ohne die Mod sind die Schränke weg:** Ein Spielstand, der ohne die Mod geladen wird, verliert seine Glasfaser-Schränke
@@ -128,10 +141,7 @@ Klasse): `self-check: OK` oder die Probleme.
 - Der Schrank belegt selbst einen Platz seiner Kapazitätsklasse (siehe *Kapazität*).
 - Das Bild auf der Baukarte des Schranks nutzt Interna des ModKits (geprüft mit 0.6.0, 0.6.1 und 0.8.1). Ändert ein späteres
   ModKit sie, fehlt nur das Bild; das Log sagt es dann.
-- Koop: ungetestet, nur Host. Gäste brauchen die Mod nicht. Nicht bekannt: wie Schrank und Module für einen Gast ohne
-  Mod aussehen und ob ein Gast Teile einbauen kann; ein falsches Teil wirft der Host nach etwa zwei Sekunden wieder
-  aus. Die Mod reagiert an der Netzwerkbuchse nur auf Aktionen des eigenen Spielers des Hosts. Ist ein Mitspieler im
-  Spiel, bekommt der Host pro Welt einen Hinweis.
+- Koop: nicht mit echten Mitspielern getestet, siehe [Koop](#koop).
 - Ein Spiel-Update kann ändern, worauf die Mod baut. Die Selbstprüfung in `UE4SS.log` zeigt dann, was nicht stimmt.
 
 ## Dank
