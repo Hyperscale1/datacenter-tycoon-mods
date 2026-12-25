@@ -1,9 +1,9 @@
 # Cable Management
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.4 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.1.0 · [Deutsch](README.de.md)*
 
 More cables per shelf and stackable floor shelves. Idea from Ben2610 from the game's Discord.
-Changes game values, so it only acts as host or in single player (`multiplayer: host_only`).
+Changes game values: in co-op the host's settings count (see [Co-op](#co-op)).
 
 ![Two floor cable shelves stacked on top of each other, with cables on both the lower and the upper shelf](../screenshots/cable-management-tower.jpg)
 
@@ -80,11 +80,23 @@ Checked on a copy of a save, 12 Dec 2026:
 
 ## Co-op
 
-`host_only`: only the host needs the mod; it only acts with host authority. **It changes game values for everyone
-in the session**, so tell your co-op players before you use it. Guests without the mod see
-stacks, but lifted cables at ~1 m (as "without the mod"). Not tested with other players yet.
-If a guest removes the upper shelf of a stack, its cables fall to the floor, and the host is not warned. When
-another player is in the game, the host gets one notice (toast and log line) per world about this.
+`multiplayer: any`. The host needs it, and guests should have it too (same version): when a guest builds a shelf or lays
+a cable, that PC checks the rules first and the host checks them again, so both need the same values. **The host's
+settings change game values for everyone in the session**, so tell your co-op players before you use it.
+
+| | What happens |
+|---|---|
+| Host | Everything as in single player. |
+| Guest with the mod | Uses the host's lane width, gap and stacking rules and draws lifted cables on the upper shelf. Its own settings are not used; without the host's settings nothing is changed. |
+| Guest without the mod | Can play along and sees stacks, but probably cannot stack and sees lifted cables at ~1 m (as "without the mod"). |
+
+Only the host can move cables with <kbd>Page Up</kbd>/<kbd>Page Down</kbd>; no tested way is known for a guest's mod to
+ask the host for it. If a guest removes the upper shelf of a stack, its cables fall to the floor. When another player is
+in the game, the host gets one notice (toast and log line) per world. **Not tested with real players yet**, only with simulated ones (`tests/`).
+
+A guest who joins later or again gets the settings when joining. Whether a setting the host changes meanwhile arrives at once is not measured; joining again helps.
+
+In co-op the host's save gets one extra text entry (`Mod_CableManagement_Coop1_…`) that hands the settings to guests. The game keeps names it does not know, so the save works without the mod too; a single player save never gets it.
 
 ## Settings (`config.json`)
 

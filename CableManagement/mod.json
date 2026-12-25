@@ -1,11 +1,11 @@
 {
   "id": "CableManagement",
   "name": "Cable Management",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "author": "shinobiofgloom",
-  "description": "More cables per shelf, floor shelves stackable 2 high, Page Up/Down moves a cable to the upper/lower shelf. Host only.",
+  "description": "More cables per shelf, floor shelves stackable 2 high, Page Up/Down moves a cable to the upper/lower shelf. In co-op the host's settings count; guests need the mod too to stack and to see raised cables correctly, only the host moves cables by key.",
   "min_modkit": "0.1.0",
-  "multiplayer": "host_only",
+  "multiplayer": "any",
   "settings": [
     { "key": "more_cables", "type": "bool", "default": true,
       "label": { "en": "More cables per shelf", "de": "Mehr Kabel pro Regal" },

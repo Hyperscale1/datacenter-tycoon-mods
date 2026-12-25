@@ -1,9 +1,9 @@
 # Cable Management
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.4 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.1.0 · [English](README.md)*
 
 Mehr Kabel pro Regal und stapelbare Bodenregale. Idee von Ben2610 aus dem Discord des Spiels.
-Ändert Spielwerte, wirkt deshalb nur als Host bzw. solo (`multiplayer: host_only`).
+Ändert Spielwerte: Im Koop zählen die Einstellungen des Hosts (siehe [Koop](#koop)).
 
 ![Zwei gestapelte Boden-Kabelregale, Kabel auf dem unteren und dem oberen Regal](../screenshots/cable-management-tower.jpg)
 
@@ -82,11 +82,23 @@ Am 12.12.2026 an einer Kopie nachgeprüft:
 
 ## Koop
 
-`host_only`: Nur der Host braucht die Mod, sie wirkt nur mit Host-Rechten. **Sie ändert Spielwerte für alle in der
-Sitzung**, deshalb Mitspieler vorher Bescheid geben. Gäste ohne Mod sehen
-Türme, aber angehobene Kabel auf ~1 m (wie „ohne Mod“). Mit Mitspielern noch nicht getestet.
-Baut ein Gast das obere Regal eines Turms ab, fallen dessen Kabel auf den Boden, und der Host wird nicht gewarnt.
-Ist ein Mitspieler im Spiel, bekommt der Host pro Welt einen Hinweis (Toast und Logzeile) dazu.
+`multiplayer: any`. Der Host braucht sie, und Gäste sollten sie auch haben (gleiche Version): Baut ein Gast ein Regal
+oder legt ein Kabel, prüft zuerst sein PC die Regeln und dann noch einmal der Host, beide brauchen also dieselben Werte.
+**Die Einstellungen des Hosts ändern Spielwerte für alle in der Sitzung**, deshalb Mitspieler vorher Bescheid geben.
+
+| | Was passiert |
+|---|---|
+| Host | Alles wie im Einzelspiel. |
+| Gast mit Mod | Nutzt Spurbreite, Abstand und Stapelregeln des Hosts und zeichnet angehobene Kabel auf dem oberen Regal. Seine eigenen Einstellungen gelten nicht; ohne Einstellungen vom Host ändert sich nichts. |
+| Gast ohne Mod | Kann mitspielen und sieht Türme, kann aber vermutlich nicht stapeln und sieht angehobene Kabel auf ~1 m (wie „ohne Mod“). |
+
+Nur der Host kann Kabel mit <kbd>Bild auf</kbd>/<kbd>Bild ab</kbd> umlegen; es ist kein getesteter Weg bekannt, wie die
+Mod eines Gasts den Host darum bitten kann. Baut ein Gast das obere Regal eines Turms ab, fallen dessen Kabel auf den
+Boden. Ist ein Mitspieler im Spiel, bekommt der Host pro Welt einen Hinweis (Toast und Logzeile). **Noch nicht mit echten Mitspielern getestet**, nur simuliert (`tests/`).
+
+Wer später oder erneut beitritt, bekommt die Einstellungen beim Beitritt. Ob eine Änderung des Hosts während des Spiels sofort ankommt, ist nicht gemessen; neu beitreten hilft.
+
+Im Koop bekommt der Spielstand des Hosts einen zusätzlichen Texteintrag (`Mod_CableManagement_Coop1_…`), der die Einstellungen an Gäste gibt. Namen, die das Spiel nicht kennt, behält es einfach; der Spielstand läuft also auch ohne die Mod. Im Einzelspiel entsteht der Eintrag nie.
 
 ## Einstellungen (`config.json`)
 
