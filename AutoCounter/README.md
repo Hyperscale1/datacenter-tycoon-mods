@@ -1,6 +1,6 @@
 # Auto Counteroffer
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.0 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.1 · [Deutsch](README.de.md)*
 *Unofficial mod, not verified by the developer of Data Center Tycoon.*
 
 When a rival company wants to poach one of your employees, the game shows a banner and gives you 90 seconds to answer.
@@ -49,8 +49,8 @@ Game build 27393617, DCT ModKit 0.8.3, single player (as host), 17 December 2026
 ## Co-op
 
 `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It answers with the **host's** controller,
-so a guest can still use the banner by hand, but the mod will usually have answered first. **Not tested with other
-players yet.**
+so a guest can still use the banner by hand, but the mod will usually have answered first. If a guest was faster and
+the salary did not change, the host is told so. **Not tested with real players yet**, only with simulated ones (`tests/`).
 
 ## Turn off / remove
 

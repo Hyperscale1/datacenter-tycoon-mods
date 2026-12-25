@@ -1,7 +1,7 @@
 {
   "id": "AutoCounter",
   "name": "Auto Counteroffer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "shinobiofgloom",
   "description": "When a rival company wants to poach one of your employees, the mod answers with the game's own counteroffer, so you do not have to click the banner within 90 seconds. The employee's salary goes up by the game's raise (25 %) each time, and the game's cost applies. Host only.",
   "descriptions": {

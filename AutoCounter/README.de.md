@@ -1,6 +1,6 @@
 # Auto Counteroffer (Auto-Gegenangebot)
 
-*Mod für Data Center Tycoon und das DCT ModKit · Version 1.0.0 · [English](README.md)*
+*Mod für Data Center Tycoon und das DCT ModKit · Version 1.0.1 · [English](README.md)*
 *Inoffizielle Mod, nicht vom Entwickler von Data Center Tycoon geprüft.*
 
 Will eine Rivalenfirma einen deiner Mitarbeiter abwerben, zeigt das Spiel ein Banner und lässt dir 90 Sekunden zur
@@ -51,8 +51,8 @@ Spiel-Build 27393617, DCT ModKit 0.8.3, Einzelspiel (als Host), 17. Dezember 202
 ## Koop
 
 `multiplayer: host_only`. Nur der Host braucht die Mod; als Gast tut sie nichts. Sie antwortet mit dem Controller des
-**Hosts**; ein Gast kann das Banner zwar noch von Hand beantworten, die Mod war aber meist schneller. **Mit
-Mitspielern noch nicht getestet.**
+**Hosts**; ein Gast kann das Banner zwar noch von Hand beantworten, die Mod war aber meist schneller. War ein Gast
+schneller und das Gehalt ist gleich geblieben, bekommt der Host einen Hinweis. **Noch nicht mit echten Mitspielern getestet**, nur simuliert (`tests/`).
 
 ## Ausschalten / Entfernen
 
