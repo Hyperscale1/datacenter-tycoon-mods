@@ -25,13 +25,13 @@ See *why* your cloud SLAs break, fit more cables into your server room, let powe
 
 | Mod | What it does | Changes game values? | Co-op |
 |---|---|---|---|
-| [**SLA Diagnose**](SlaDiagnose/) `1.0.3` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
-| [**Cable Management**](CableManagement/) `1.0.4` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host only |
-| [**Power Strip Plus**](PowerStripPlus/) `1.1.1` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host only |
-| [**Big UPS**](BigUPS/) `1.0.1` | The two UPS types get a bigger capacity value (40 / 150 kW instead of 8 / 30 kW, so the battery lasts longer under the same load) and a higher charge power. | Yes | Host only |
-| [**Fast Feet**](FastFeet/) `1.0.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host only |
-| [**Auto Counteroffer**](AutoCounter/) `1.0.0` | Answers a rival company's poaching offer with the game's own counteroffer (+25 % salary each time), so you do not have to click the banner within 90 seconds. | Yes, salaries (the game's own counteroffer) | Host only |
-| [**Fiber Cabinet**](GlasfaserSchrank/) `2.0.1` | A network cabinet that is a real rack of the game: install a power supply, an uplink module and up to six port modules (8, 12 or 16 sockets) in the game's rack menu, up to 96 sockets. | Adds a buildable and five parts | Host only |
+| [**SLA Diagnose**](SlaDiagnose/) `1.0.4` | Explains in game *why* a cloud customer's SLA is at risk or broken, plus a full report on <kbd>F6</kbd>. | No, read-only | Works as host and as guest |
+| [**Cable Management**](CableManagement/) `1.1.0` | More cables per shelf, floor shelves stackable 2 high, <kbd>Page Up</kbd>/<kbd>Page Down</kbd> moves a cable to the upper/lower shelf. | Yes | Host, guests should have it too |
+| [**Power Strip Plus**](PowerStripPlus/) `1.2.0` | Power distributors carry more: the largest size takes 1200 kW instead of 400 kW, every size adjustable. Optional: up to 10 inputs on power, MV and HV combiners, higher transformer and substation limits. | Yes | Host, guests should have it too |
+| [**Big UPS**](BigUPS/) `1.1.0` | The two UPS types get a bigger capacity value (40 / 150 kW instead of 8 / 30 kW, so the battery lasts longer under the same load) and a higher charge power. | Yes | Host, guests should have it too |
+| [**Fast Feet**](FastFeet/) `1.1.0` | Your own character walks and sprints faster, x1.5 by default (x1.0 to x2.0), <kbd>F8</kbd> switches it on and off. | Yes, your own movement speed | Host; guests optional (`coop_guests`) |
+| [**Auto Counteroffer**](AutoCounter/) `1.0.1` | Answers a rival company's poaching offer with the game's own counteroffer (+25 % salary each time), so you do not have to click the banner within 90 seconds. | Yes, salaries (the game's own counteroffer) | Host only |
+| [**Fiber Cabinet**](GlasfaserSchrank/) `2.1.0` | A network cabinet that is a real rack of the game: install a power supply, an uplink module and up to six port modules (8, 12 or 16 sockets) in the game's rack menu, up to 96 sockets. | Adds a buildable and five parts | Everybody needs it |
 
 ### SLA Diagnose
 
@@ -90,9 +90,9 @@ Stop guessing why a contract fails. The mod watches your cloud contracts and rac
 ### Fast Feet
 
 - **Faster on foot:** your own character's walking and sprinting speed is multiplied by a factor. Default **x1.5** (walking 160 → 240 cm/s, sprinting 400 → 600 cm/s), adjustable from x1.0 to x2.0. The drink boost (coffee) stacks on top.
-- **Only your own character**, never another player's. Nothing is written to your save; switching off puts the game's values back.
+- **Only your own character** (guests only with `coop_guests`). Nothing is written to your save; switching off puts the game's values back.
 - <kbd>F8</kbd> switches the mod on and off while playing (to compare). Settings window in the DCT Launcher 0.3.0 or newer.
-- **Co-op:** host only, and as host it is on by default, so you are faster than your guests. The setting `coop_host` = `false` limits it to the times nobody else is in your game.
+- **Co-op:** as host it is on by default, so you are faster than your guests. The setting `coop_host` = `false` limits it to the times nobody else is in your game; `coop_guests` = `true` lets guests with the mod run as fast as you.
 
 → [Full description, how it works, settings](FastFeet/README.md)
 
@@ -141,21 +141,29 @@ SLA Diagnose and Cable Management declare `min_modkit 0.1.0`; they were develope
        GlasfaserSchrank/
    ```
    Your game folder: Steam → right-click the game → **Manage** → **Browse local files**.
-4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.3`.
+4. **Start the game.** `UE4SS.log` now shows lines like `[DCTModKit] loaded SlaDiagnose 1.0.4`.
 
 Each mod has a `config.json` with its settings, explained in the mod's README. It is optional: without it, the mods use the same values.
 
 ## Co-op
 
-| Mod | Behaviour |
-|---|---|
-| SLA Diagnose | `multiplayer: any`. Works as guest too, because it only reads. As a guest it shows what your own game knows about the contracts (the host sends the cloud data). |
-| Cable Management | `multiplayer: host_only`. Only the host needs it; it only acts with host authority. **It changes game values for everyone in the session** (more cables per shelf, stacking), so tell your co-op players before you use it. Guests without the mod see the stacks, but lifted cables at about 1 m height. **Not tested with other players yet.** |
-| Power Strip Plus | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (higher distributor and transformer limits, extra combiner inputs made by the host), so tell your co-op players before you use it. **Not tested with other players yet**, including where guests see the extra combiner inputs. |
-| Big UPS | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. **It changes game values for everyone in the session** (UPS capacity and charge power), so tell your co-op players before you use it. **Not tested with other players yet.** |
-| Fast Feet | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It only changes **your own** character, never another player's, but as host it is on by default, so **you are faster than your guests**; tell your co-op players before you use it. Setting `coop_host` = `false`: only active while nobody else is in your game. **Not tested with other players yet**, including how a guest is detected. |
-| Auto Counteroffer | `multiplayer: host_only`. Only the host needs it; as a guest it does nothing. It changes salaries for the whole company (the game's counteroffer). **Not tested with other players yet.** |
-| Fiber Cabinet | `multiplayer: host_only`. Made for single player and the host. **Co-op is not tested at all:** neither what a guest without the mod sees of the cabinets, nor what the mod does on a guest's PC (the ModKit loads its Lua and parts there too). For now, use it in single player. |
+The host always decides; a guest's own settings are never used. **None of this is tested with real players yet**: it is
+checked with simulated players only (see [tests](tests/README.md)). Everybody should use the **same version** of a mod.
+
+| Mod | Host | Guests | In co-op |
+|---|---|---|---|
+| SLA Diagnose | optional | optional | `any`. Read-only. As a guest it shows what your own game knows about the contracts (the host sends the cloud data). |
+| Cable Management | needs it | should have it | `any`. **Changes game values for everyone in the session.** Guests with the mod use the host's lane width and stacking rules; without it they probably cannot stack and see lifted cables at about 1 m. Only the host moves cables with <kbd>Page Up</kbd>/<kbd>Page Down</kbd>. |
+| Power Strip Plus | needs it | should have it | `any`. **Changes game values for everyone in the session.** Guests with the mod see the host's limits and the extra combiner inputs in their places; without it they may see the game's limits. |
+| Big UPS | needs it | should have it | `any`. **Changes game values for everyone in the session.** Guests with the mod see the host's capacity; without it they may see the game's. |
+| Fast Feet | needs it | only with `coop_guests` | `any`. By default only the host is faster (`coop_host` = `false`: only while nobody else is in your game). With `coop_guests` = `true` guests run as fast as the host, and then **every** guest needs the mod. |
+| Auto Counteroffer | needs it | no | `host_only`. Answers for the whole company with the game's counteroffer. |
+| Fiber Cabinet | needs it | **need it** | `any`. The host runs the cabinets, a guest's mod only sets the look and the sockets on that PC. |
+
+Tell your co-op players before you use mods that change values for everyone. How guests get the host's settings: the host's
+mod keeps one text entry in a list the game sends to every player (and saves). Single player saves never get it, and the
+game keeps names it does not know, so saves still work without the mods. If the host removes such a mod, the entry stays in
+the save, and a guest who still has the mod would keep using it: remove the mod on every PC.
 
 ## Compatibility
 
@@ -164,6 +172,7 @@ Each mod has a `config.json` with its settings, explained in the mod's README. I
 - **16 December 2026**, game build 27393617: Fiber Cabinet 2.0.0 tested in game with **DCT ModKit 0.6.1**, and again with **DCT ModKit 0.8.1** (single player).
 - **17 December 2026**, game build 27393617, **DCT ModKit 0.8.2**: Big UPS 1.0.0 tested in game (single player), see its README for what was measured and what was not.
 - **17 December 2026**, game build 27393617, **DCT ModKit 0.8.3**: Auto Counteroffer 1.0.0 tested in game (single player) with test offers, see its README for what was measured and what was not.
+- The co-op versions of 25 December 2026 (see the [changelog](CHANGELOG.md)) were checked **outside the game only**, with simulated players; they have not been run in the game yet.
 - The game is brand new (released 10 December 2026). A game update can change the values and classes these mods rely on. If something breaks after an update, see [Reporting problems](#reporting-problems).
 
 ## Known limits
@@ -177,7 +186,7 @@ The full, honest lists are in each mod's README. The most important ones:
 - At most 2 shelves per stack: the game can only draw cables on the lowest and the top shelf of a stack.
 - The "more cables" value is computed from the game values, not measured up to the limit.
 - 40 cm lanes looked fine but crashed the game shortly after, so the mod uses 25 cm.
-- Not tested in co-op.
+- Co-op not tested with real players.
 
 **SLA Diagnose**
 
@@ -191,7 +200,7 @@ The full, honest lists are in each mod's README. The most important ones:
 - Extra combiner inputs (1.1.0): leave room at the ends and behind a combiner, or the cable finds no way there. Without the mod (or with fewer inputs) cables on inputs 6–10 are unplugged when the save loads; tested in game, no crash.
 - Transformer limits (1.1.0) were measured by the power a transformer offers, not under a real load; the 160 kW transformer and the substation were not built in the test.
 - With more than 5 combiner inputs the mod listens to a call the game makes for every distributor on every build, also while a save loads. Only tested in a small save; large saves may load more slowly.
-- Not tested in co-op.
+- Co-op not tested with real players.
 
 **Auto Counteroffer**
 
@@ -202,7 +211,7 @@ The full, honest lists are in each mod's README. The most important ones:
 - Charging is not x5 faster: x5 charge power measured about x2.5, and the exact formula is unknown (two points).
 - Whether the capacity value is also the UPS's overload limit (not compared with the game's 8 kW), and saving and loading, were not measured yet. The large UPS was only read, not tested under a load.
 - With an empty battery the UPS switches itself off at a charge of about 0.0045 and does not charge while the load is bigger than the input gives.
-- The game's backup time and battery wear are unchanged. Not tested in co-op.
+- The game's backup time and battery wear are unchanged. Co-op not tested with real players.
 
 **Fast Feet**
 
@@ -217,7 +226,7 @@ The full, honest lists are in each mod's README. The most important ones:
 - The modules look like drive sleds, and the rack menu still says *Controller* and *Bay*. The menu's part filter is a workaround: rows may flash for a moment.
 - Aiming at a socket, the card shows the game's *Cannot be removed*; holding <kbd>X</kbd> still sells the cabinet. <kbd>G</kbd> and <kbd>X</kbd> at a socket follow the default keys only.
 - The cabinet takes one place of its own capacity class.
-- Not tested in co-op.
+- Co-op not tested with real players.
 
 **All**
 
@@ -245,6 +254,7 @@ These are **unofficial mods** for Data Center Tycoon, **not verified by the deve
 - [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) by the RE-UE4SS team
 - [DCT ModKit](https://github.com/MajinBarx/DCTModKit) by MajinBarx (including its native code-patch DLL)
 - Idea for Cable Management: Ben2610 from the game's Discord
+- Cooperative multiplayer compatibility: [hyperscale1](https://github.com/hyperscale1)
 
 ## License
 
