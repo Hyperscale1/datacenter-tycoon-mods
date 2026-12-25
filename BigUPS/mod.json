@@ -1,11 +1,11 @@
 {
   "id": "BigUPS",
   "name": "Big UPS",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "shinobiofgloom",
-  "description": "UPS units get a bigger capacity value (small 40 kW instead of 8, large 150 kW instead of 30), so the battery lasts longer under the same load, and they charge faster. Backup time and battery wear stay as in the game. Host only.",
+  "description": "UPS units get a bigger capacity value (small 40 kW instead of 8, large 150 kW instead of 30), so the battery lasts longer under the same load, and they charge faster. Backup time and battery wear stay as in the game. In co-op the host decides; guests with the mod see the host's capacity.",
   "min_modkit": "0.6.0",
-  "multiplayer": "host_only",
+  "multiplayer": "any",
   "settings": [
     { "key": "ups_kw", "type": "number", "default": 40, "min": 8, "max": 80, "step": 4, "unit": "kW",
       "label": { "en": "UPS 8 kW: power", "de": "USV 8 kW: Leistung" },
