@@ -1,11 +1,11 @@
 # Power Strip Plus
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.1.1 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.2.0 · [English](README.md)*
 
 Stromverteiler (Steckdosenleisten) schaffen mehr: Die größte Größe nimmt **1200 kW statt 400 kW**,
 und jede Größe ist einstellbar. Optional und standardmäßig aus: **bis zu 10 Eingänge an Strom-, MS- und
-HS-Kombinierern** und **höhere Grenzen für Trafos und Umspannwerke**. Ändert Spielwerte, wirkt deshalb nur als
-Host oder im Einzelspiel (`multiplayer: host_only`). Braucht das DCT ModKit 0.6.0 oder neuer.
+HS-Kombinierern** und **höhere Grenzen für Trafos und Umspannwerke**. Ändert Spielwerte: Im Koop zählen
+die Einstellungen des Hosts (siehe [Koop](#koop)). Braucht das DCT ModKit 0.6.0 oder neuer.
 
 > [!IMPORTANT]
 > **Erst das DCT ModKit aktualisieren** (DCT Launcher: *Update ModKit*), dann diese Mod. Mit einem älteren ModKit
@@ -126,10 +126,22 @@ Einstellungsfenster an (sie sind in `mod.json` beschrieben).
 
 ## Koop
 
-`multiplayer: host_only`. Nur der Host braucht sie; als Gast macht die Mod nichts. **Sie ändert Spielwerte für
-alle in der Sitzung**, also vorher den Mitspielern Bescheid sagen. Die Zusatz-Eingänge der Kombinierer legt der
-Host an; ob Gäste sie am richtigen Platz sehen, ist **nicht getestet** (laut Spielcode sehen Gäste Eingang 6–10
-vermutlich dort, wo Eingang 5 sitzt). **Noch nicht mit anderen Spielern getestet.**
+`multiplayer: any`. Der Host braucht sie, Gäste sollten sie auch haben (gleiche Version). **Die Einstellungen des Hosts
+ändern Spielwerte für alle in der Sitzung**, also vorher den Mitspielern Bescheid sagen.
+
+| | Was passiert |
+|---|---|
+| Host | Entscheidet und rechnet: Grenzen, Trafos, zusätzliche Kombinierer-Eingänge. |
+| Gast mit Mod | Zeigt die Grenzen des Hosts und setzt die Eingänge 6–10 auf diesem PC an ihren Platz. Seine eigenen Einstellungen gelten nicht; ohne Einstellungen vom Host bleibt alles wie im Spiel. |
+| Gast ohne Mod | Kann mitspielen, sieht aber evtl. die Grenzen des Spiels und die Eingänge 6–10 vermutlich dort, wo Eingang 5 sitzt (laut Spielcode). |
+
+**Noch nicht mit echten Mitspielern getestet**, nur simuliert (`tests/`). In den ersten Sekunden nach dem Beitritt gelten beim Gast evtl. noch seine eigenen Grenzen.
+Bis das getestet ist, im Koop bei 5 Kombinierer-Eingängen bleiben. Ist ein Mitspieler im Spiel, bekommt der Host pro
+Welt einen Hinweis (Toast und Logzeile).
+
+Wer später oder erneut beitritt, bekommt die Einstellungen beim Beitritt. Ob eine Änderung des Hosts während des Spiels sofort ankommt, ist nicht gemessen; neu beitreten hilft.
+
+Im Koop bekommt der Spielstand des Hosts einen zusätzlichen Texteintrag (`Mod_PowerStripPlus_Coop1_…`), der die Einstellungen an Gäste gibt. Namen, die das Spiel nicht kennt, behält es einfach; der Spielstand läuft also auch ohne die Mod. Im Einzelspiel entsteht der Eintrag nie.
 
 ## Ausschalten / entfernen
 

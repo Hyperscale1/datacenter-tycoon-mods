@@ -28,10 +28,12 @@
 --    set to 80 it offered 80 kW, set to 200 the 100 kW of its two turbines; without load). It is not saved: the
 --    mod sets it again on every device after loading and checks every two seconds for new ones. Default = game.
 --
--- Changes game values, so it only acts with authority (solo or co-op host): the DCT ModKit applies tweaks of
--- host_only mods only then, and the combiner and transformer parts check the authority themselves.
+-- Co-op: the host decides and simulates. The game sends none of these values to guests (each PC uses its own copy), so a
+-- guest with this mod gets the HOST's settings (coop.lua) for what its PC shows: the same distributor and transformer
+-- limits, and inputs 6 to 10 on their places. It never makes inputs and never uses its own config.json. Without the
+-- host's settings the distributor table stays as in the game there.
 
-local VERSION = "1.1.1"
+local VERSION = "1.2.0"
 
 -- Defaults = the shipped config.json, so the mod works the same without it.
 local DEFAULTS = {
@@ -68,6 +70,9 @@ local TRANSFORMERS = {
   { class = "DCTTransformerLarge", key = "transformer_large_kw", game = 160, name = "large transformer" },
   { class = "DCTTransformer", key = "transformer_kw", game = 50, name = "transformer" },
 }
+
+-- Co-op: role of this PC and the host's settings for guests (see coop.lua).
+local coop = assert(loadfile(DCT.mod.dir .. "/coop.lua", "t", setmetatable({ DCT = DCT }, { __index = _G })))()
 
 local cfg = DCT.config(DEFAULTS)
 local S = {}   -- checked settings: sizes, inputs, kw[key]
@@ -144,6 +149,21 @@ end
 -- 1. Distributors
 
 -- Only sizes the game's table has (a shorter table after a game update would otherwise grow by reading past its end).
+-- The ModKit keeps the table given to DCT.tweak and reads it on every apply, so `sizes_set` can be changed later.
+local sizes_set, sizes_n = nil, 0
+
+local function set_sizes(sizes)
+  if not sizes_set then return end
+  local changed = false
+  for i = 1, sizes_n do
+    local key = "SplitterSizes[" .. i .. "]"
+    local want = sizes and sizes[i] or nil          -- nil: the game's own value
+    if sizes_set[key] ~= want then sizes_set[key], changed = want, true end
+  end
+  if not changed then return end
+  if DCT.reapply then DCT.reapply() else require("dctmk.kit").request_reapply() end   -- DCT.reapply: ModKit 0.8.0
+end
+
 local function register_sizes()
   local s = DCT.settings("DCTCableSettings")
   local okN, num = pcall(function() return s.SplitterSizes:GetArrayNum() end)
@@ -153,6 +173,7 @@ local function register_sizes()
   end
   local set = {}
   for i = 1, n do set["SplitterSizes[" .. i .. "]"] = S.sizes[i] end
+  sizes_set, sizes_n = set, n
   if n > 0 then DCT.tweak({ target = "settings:DCTCableSettings", set = set }) end
 end
 
@@ -245,6 +266,33 @@ local function add_inputs(comb, total)
   return made
 end
 
+-- Co-op guest: the inputs come from the host, and the game puts 6 to 10 where it puts its last own input. Moves this
+-- PC's copies to their places (world place, so it does not matter whether they are attached here). Returns how many.
+local function place_guest_inputs(total)
+  local moved = 0
+  for _, c in ipairs(COMBINER_CLASSES) do
+    for _, comb in ipairs(total > GAME_INPUTS and DCT.find_all(c) or {}) do
+      local n = math.min(inlet_count(comb), total)
+      pcall(function()
+        local l, yaw = comb:K2_GetActorLocation(), comb:K2_GetActorRotation().Yaw
+        local cos, sin = math.cos(math.rad(yaw)), math.sin(math.rad(yaw))
+        for i = GAME_INPUTS + 1, n do
+          local inlet, p = comb.Inlets[i], EXTRA_PLACES[i - GAME_INPUTS]
+          if valid(inlet) then                       -- empty until the host's input has arrived here
+            local want = { X = l.X + p.x * cos - p.y * sin, Y = l.Y + p.x * sin + p.y * cos, Z = l.Z + p.z }
+            local now = inlet:K2_GetActorLocation()
+            if math.abs(now.X - want.X) > 1 or math.abs(now.Y - want.Y) > 1 or math.abs(now.Z - want.Z) > 1 then
+              inlet:K2_SetActorLocationAndRotation(want, { Pitch = 0, Yaw = yaw + p.yaw, Roll = 0 }, false, {}, true)
+              moved = moved + 1
+            end
+          end
+        end
+      end)
+    end
+  end
+  return moved
+end
+
 -- Works through the combiners that waited for their five game inputs. Called from several places.
 local function process_pending()
   if pending_n == 0 or busy then return end
@@ -308,7 +356,7 @@ end
 
 -- Every combiner in the world gets the set number of inputs (start of a game, Ctrl+F7, safety net).
 local function fill_all_combiners()
-  if S.inputs <= GAME_INPUTS or busy or not DCT.has_authority() then return 0, 0 end
+  if S.inputs <= GAME_INPUTS or busy or coop.role() ~= "host" then return 0, 0 end
   busy = true                            -- the new inputs' BeginPlay must not start process_pending meanwhile
   local found, made = 0, 0
   for _, c in ipairs(COMBINER_CLASSES) do
@@ -337,7 +385,7 @@ end
 
 -- Sets CapacityKW of every transformer to the setting of its kind. Returns how many were changed.
 local function apply_transformers()
-  if not DCT.has_authority() then return 0 end
+  if coop.role() ~= "host" then return 0 end
   local changed = 0
   for _, t in ipairs(DCT.find_all("DCTTransformer") or {}) do
     if valid(t) and has_authority(t) then
@@ -359,6 +407,34 @@ local function apply_transformers()
     end
   end
   return changed
+end
+
+---------------------------------------------------------------------------------------------------------------
+-- Co-op
+
+local function shared_values()
+  return { S.sizes[1], S.sizes[2], S.sizes[3], S.sizes[4], S.inputs, S.kw.transformer_kw, S.kw.transformer_large_kw,
+    S.kw.substation_kw }
+end
+
+local function between(v, lo, hi) return math.min(math.max(v, lo), hi) end
+
+-- Guest: this PC's copies get the host's settings, within the same limits as everywhere in this mod.
+local function apply_guest()
+  local v = coop.host_values(8)
+  if not v then set_sizes(nil) return end
+  local sizes = {}
+  for i = 1, 4 do sizes[i] = between(v[i], LIMITS[i][1], LIMITS[i][2]) end
+  set_sizes(sizes)
+  place_guest_inputs(between(v[5], GAME_INPUTS, MAX_INPUTS))
+  local kw = { transformer_kw = v[6], transformer_large_kw = v[7], substation_kw = v[8] }
+  for _, t in ipairs(DCT.find_all("DCTTransformer") or {}) do
+    local k = valid(t) and kind_of_transformer(t)
+    if k then
+      local want = between(kw[k.key], k.game, k.game * 10)
+      pcall(function() if math.abs(t.CapacityKW - want) > 0.01 then t.CapacityKW = want end end)
+    end
+  end
 end
 
 -- Only while a transformer setting differs from the game or differed before Ctrl+F7.
@@ -407,6 +483,8 @@ end)
 pcall(DCT.on_spawn, "DCTGameState", function()
   pending, pending_n = {}, 0
   made_loading = 0
+  coop.reset()
+  set_sizes(S.sizes)   -- after a game as guest: the own settings again, before the next save needs them
 end)
 
 -- After loading a game: what the game uses now (UE4SS.log), then the safety net for combiners and transformers.
@@ -422,8 +500,9 @@ DCT.on("game_ready", function()
   if #now ~= 4 then
     DCT.warn("the game has %s distributor sizes, this mod knows 4 (game update?)", tostring(num))
   end
-  if not DCT.has_authority() then
-    DCT.log("not active as co-op guest (the host decides); game values %s kW", table.concat(now, " / "))
+  if coop.role() == "guest" then
+    DCT.log("co-op guest: the host decides (own settings are not used)")
+    apply_guest()
     return
   end
   local loading = made_loading
@@ -437,19 +516,23 @@ end)
 
 -- Transformers built later, and any the game resets: checked every two seconds (a few devices, cheap).
 DCT.every(2000, function()
-  if transformers_needed() and DCT.world() then apply_transformers() end
+  local role = coop.role()
+  if role == "guest" then
+    apply_guest()
+  elseif role == "host" then
+    coop.share(shared_values())
+    if transformers_needed() then apply_transformers() end
+  end
 end)
 
--- Co-op: all values are set on the host only and are NOT measured on a guest (README). The host is told once per
--- world when another player is in the game.
+-- Co-op: the host is told once per world when another player is in the game, because guests need the mod too to see the
+-- same values (not measured on a guest, README).
 local told = false
 pcall(DCT.on_spawn, "DCTGameState", function() told = false end)
 DCT.every(3000, function()
-  if told or not DCT.world() or not DCT.has_authority() then return end
-  local ok, n = pcall(function() return DCT.game_state().PlayerArray:GetArrayNum() end)
-  if not (ok and type(n) == "number" and n > 1) then return end
+  if told or coop.role() ~= "host" or not coop.others_present() then return end
   told = true
-  DCT.log("Power Strip Plus: other players are in this game. Limits are set on the host only; guests without the mod may see the game's limits (not measured)%s.",
+  DCT.log("Power Strip Plus: other players are in this game. Limits apply to everyone; guests without the mod may see the game's limits (not measured)%s.",
     S.inputs > GAME_INPUTS and ", and combiner inputs 6-10 may sit in the wrong place for them" or "")
   local de = DCT.language() == "de"
   local extra = S.inputs > GAME_INPUTS
