@@ -1,10 +1,10 @@
 # Fast Feet
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.0 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.1.0 · [Deutsch](README.de.md)*
 
 Your own character walks and sprints faster. Default **x1.5** (walking 160 → 240 cm/s, sprinting 400 → 600 cm/s),
-adjustable from x1.0 to x2.0. It only changes the character you control yourself, so it acts as host or in
-single player (`multiplayer: host_only`).
+adjustable from x1.0 to x2.0. It only changes the character you control yourself; as co-op host you can
+let guests run as fast as you (setting `coop_guests`).
 
 ## What it does
 
@@ -26,6 +26,7 @@ Optional: without `config.json` the mod uses the same values as the shipped file
 |---|---|---|---|
 | `speed_factor` | How much faster you walk and sprint | `1.5` | 1.0 – 2.0 |
 | `coop_host` | Also active as co-op host. Off: only while nobody else is in your game | `true` | `true` / `false` |
+| `coop_guests` | Only counts on the host's PC: guests run as fast as you. Every guest needs this mod (same version) | `false` | `true` / `false` |
 | `toggle_key` | Key that switches the mod on/off while playing | `F8` | a UE4SS key name (the launcher offers F1–F12, letters, digits, a few more) |
 
 - A factor outside 1.0 – 2.0 is set to the nearest allowed value and written to `UE4SS.log` as a `WARN` line.
@@ -47,11 +48,18 @@ character by `speed_factor`, once a second, so everything stays in step.
 
 ## Co-op
 
-`multiplayer: host_only`. The mod only changes **your own** character and only with host authority. It never touches
-another player's character, and as a co-op guest it does nothing.
+`multiplayer: any`. As shipped, only the host needs it: the mod only changes **your own** character, and as a co-op guest
+it does nothing.
 
 As host it is on by default (`coop_host`: `true`), so **you walk faster than your guests**; tell your co-op players
 before you use it. Set `coop_host` to `false` and it only works while nobody else is in your game.
+
+**Guests as fast as you (`coop_guests`, new in 1.1.0, off by default):** the host turns it on, and **every** guest needs the
+mod in the same version. The host calculates every guest's walking too and corrects the guest when the speeds differ, so a
+guest cannot be faster on its own, and a guest *without* the mod would be thrown back while walking when this is on. The
+host's speeds count (at most x2.0); a guest's own `speed_factor` and key do nothing. **Not tested with real players yet**, only with simulated ones (`tests/`).
+With `coop_guests` on, the host's save gets one extra text entry (`Mod_FastFeet_Coop1_…`) that hands the two speeds to
+guests; the game keeps names it does not know, so the save works without the mod too.
 
 How "somebody else is in your game" is detected: the game's own session flag is true in single player too, and single
 player has two player-state objects (both host, one without a character), so neither tells single player from co-op. The
@@ -62,7 +70,7 @@ read it, it counts as "somebody is there".
 ## Not checked yet
 
 - How the walking animation looks at high factors (third person, co-op view).
-- Co-op with other players (host and guest), including the `coop_host` setting with a real guest.
+- Co-op with other players (host and guest), including the settings `coop_host` and `coop_guests` with a real guest.
 - Whether the game ever sets the two values itself while you play. The mod follows such a change and logs it (at most 6
   lines `the game changed a speed value itself`).
 

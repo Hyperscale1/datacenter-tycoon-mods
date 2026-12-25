@@ -1,10 +1,10 @@
 # Fast Feet
 
-*Mod für Data Center Tycoon (DCT ModKit) · Version 1.0.0 · [English](README.md)*
+*Mod für Data Center Tycoon (DCT ModKit) · Version 1.1.0 · [English](README.md)*
 
 Deine eigene Figur läuft und rennt schneller. Standard **x1,5** (Gehen 160 → 240 cm/s, Rennen 400 → 600 cm/s),
-einstellbar von x1,0 bis x2,0. Geändert wird nur die Figur, die du selbst steuerst, deshalb wirkt die Mod nur als
-Host oder im Einzelspiel (`multiplayer: host_only`).
+einstellbar von x1,0 bis x2,0. Geändert wird nur die Figur, die du selbst steuerst; als Koop-Host kannst du Gäste
+genauso schnell laufen lassen (Einstellung `coop_guests`).
 
 ## Was sie macht
 
@@ -26,6 +26,7 @@ Optional: Ohne `config.json` nutzt die Mod dieselben Werte wie die mitgelieferte
 |---|---|---|---|
 | `speed_factor` | Wie viel schneller du läufst und rennst | `1.5` | 1,0 – 2,0 |
 | `coop_host` | Auch als Koop-Host aktiv. Aus: nur, solange niemand sonst in deinem Spiel ist | `true` | `true` / `false` |
+| `coop_guests` | Zählt nur auf dem PC des Hosts: Gäste laufen so schnell wie du. Jeder Gast braucht diese Mod (gleiche Version) | `false` | `true` / `false` |
 | `toggle_key` | Taste, die die Mod im Spiel an/aus schaltet | `F8` | ein UE4SS-Tastenname (der Launcher bietet F1–F12, Buchstaben, Ziffern und ein paar weitere) |
 
 - Ein Faktor außerhalb von 1,0 – 2,0 wird auf den nächsten erlaubten Wert gesetzt und als `WARN`-Zeile in `UE4SS.log` geschrieben.
@@ -47,12 +48,20 @@ eigenen Figur einmal pro Sekunde mit `speed_factor`, damit alles zusammenpasst.
 
 ## Koop
 
-`multiplayer: host_only`. Die Mod ändert nur **deine eigene** Figur und nur mit Host-Rechten. An der Figur eines
-anderen Spielers ändert sie nie etwas, und als Koop-Gast tut sie nichts.
+`multiplayer: any`. So wie ausgeliefert braucht sie nur der Host: Die Mod ändert nur **deine eigene** Figur, und als
+Koop-Gast tut sie nichts.
 
 Als Host ist sie standardmäßig an (`coop_host`: `true`), **du läufst also schneller als deine Gäste**; sag deinen
 Koop-Mitspielern Bescheid, bevor du sie nutzt. Mit `coop_host` auf `false` wirkt sie nur, solange niemand sonst in
 deinem Spiel ist.
+
+**Gäste so schnell wie du (`coop_guests`, neu in 1.1.0, standardmäßig aus):** Der Host schaltet es ein, und **jeder** Gast
+braucht die Mod in derselben Version. Der Host rechnet auch das Laufen der Gäste und korrigiert sie, wenn das Tempo nicht
+passt. Ein Gast kann also nicht allein schneller sein, und ein Gast *ohne* die Mod würde beim Laufen zurückgesetzt, wenn
+das an ist. Es zählt das Tempo des Hosts (höchstens x2,0); `speed_factor` und Taste eines Gasts tun nichts. **Noch nicht mit echten Mitspielern getestet**, nur simuliert (`tests/`).
+Mit `coop_guests` bekommt der Spielstand des Hosts einen zusätzlichen Texteintrag (`Mod_FastFeet_Coop1_…`), der die
+beiden Geschwindigkeiten an Gäste gibt; Namen, die das Spiel nicht kennt, behält es einfach, der Spielstand läuft also
+auch ohne die Mod.
 
 Wie „jemand sonst im Spiel“ erkannt wird: Das Sitzungs-Flag des Spiels ist im Einzelspiel auch wahr, und das Einzelspiel
 hat zwei Spieler-Zustände (beide Host, einer ohne Figur); beides unterscheidet Einzelspiel und Koop also nicht. Die Mod
@@ -63,7 +72,7 @@ lesen, zählt es als „jemand ist da“.
 ## Noch nicht geprüft
 
 - Wie die Lauf-Animation bei hohen Faktoren aussieht (Außenansicht, Koop-Ansicht).
-- Koop mit anderen Spielern (Host und Gast), auch die Einstellung `coop_host` mit echtem Gast.
+- Koop mit anderen Spielern (Host und Gast), auch die Einstellungen `coop_host` und `coop_guests` mit echtem Gast.
 - Ob das Spiel die beiden Werte beim Spielen selbst setzt. Die Mod folgt so einer Änderung und schreibt sie ins Log
   (höchstens 6 Zeilen `the game changed a speed value itself`).
 

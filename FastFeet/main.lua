@@ -14,18 +14,25 @@
 -- movement component, which the game creates anew for every loaded game.
 --
 -- Rules the mod keeps:
---   * only the character you control yourself (IsLocallyControlled), never another player's;
---   * only with authority (single player or co-op host), never as a co-op guest;
+--   * only the character you control yourself (IsLocallyControlled), never another player's, unless "coop_guests" is on;
+--   * single player or co-op host; as a co-op guest only when the host's "coop_guests" is on, with the HOST's speeds;
 --   * "coop_host" = false: only while nobody else is in the game.
+--
+-- Why guests need the host ("coop_guests", default off): the host simulates every guest's walking with its own copy of
+-- the guest's character and corrects the guest when the two differ. A guest that only changes its own PC would be thrown
+-- back all the time. So both sides use the same speeds: the host changes its copies of the guests' characters and
+-- shares the two speeds (coop.lua), the guest's mod sets them on its own character. Speeds, not the factor: should the
+-- game send the host's value to the guest, it is not multiplied a second time. A guest WITHOUT the mod is slower on its
+-- own PC than on the host and would be corrected too: turn it on only when everybody has the mod.
 --
 -- The values are checked once a second. A value the game changed itself (a new character,
 -- a game update that sets the speed at run time) is taken as the new base value, so the
 -- factor never stacks on top of itself. Switching off puts the base values back.
 
-local VERSION = "1.0.0"
+local VERSION = "1.1.0"
 
 -- Defaults = the shipped config.json, so the mod works the same without it.
-local DEFAULTS = { speed_factor = 1.5, coop_host = true, toggle_key = "F8" }
+local DEFAULTS = { speed_factor = 1.5, coop_host = true, coop_guests = false, toggle_key = "F8" }
 
 -- Allowed range of the factor, the same as the "settings" list in mod.json. The launcher
 -- only offers these values, but config.json can be edited by hand, so they are checked here too.
@@ -34,6 +41,9 @@ local FACTOR_MIN, FACTOR_MAX = 1.0, 2.0
 -- Sanity limits (cm/s) for what is read from the game. A value outside them (wrong object,
 -- game update) is left alone.
 local WALK_LIMIT, SPRINT_LIMIT = 1500, 3000
+
+-- Co-op: role of this PC and the host's settings for guests (see coop.lua).
+local coop = assert(loadfile(DCT.mod.dir .. "/coop.lua", "t", setmetatable({ DCT = DCT }, { __index = _G })))()
 
 local cfg = DCT.config(DEFAULTS)
 
@@ -66,13 +76,13 @@ local TXT = {
   en = {
     on = "Fast Feet on (x%s)",
     off = "Fast Feet off",
-    guest = "Fast Feet: not active as a co-op guest",
+    guest = "Fast Feet: the host decides about your speed",
     coop = "Fast Feet: off while others play with you (setting \"Also active as co-op host\")",
   },
   de = {
     on = "Fast Feet an (x%s)",
     off = "Fast Feet aus",
-    guest = "Fast Feet: als Koop-Gast nicht aktiv",
+    guest = "Fast Feet: Der Host entscheidet über dein Tempo",
     coop = "Fast Feet: aus, solange andere mitspielen (Einstellung \"Auch als Koop-Host aktiv\")",
   },
 }
@@ -139,27 +149,37 @@ local function others_present()
   return nil
 end
 
--- true, or false and a short reason ("off", "guest", "coop").
+-- true, or false and a short reason ("off", "guest", "coop"). A guest only follows the host's speeds.
 local function allowed()
+  if coop.role() == "guest" then
+    local host = coop.host_values(2)
+    state.from_host = host and host[1] > 0 and host[2] > 0 and { walk = host[1], sprint = host[2] } or nil
+    if not state.from_host then return false, "guest" end
+    return true
+  end
+  state.from_host = nil
   if not state.enabled then return false, "off" end
   if not DCT.has_authority() then return false, "guest" end
   if cfg.coop_host == false and others_present() ~= false then return false, "coop" end
   return true
 end
 
--- The movement components of the characters this player controls (normally one).
-local function own_movements()
+-- The movement components of the characters this player controls (normally one). all = true (host with "coop_guests"):
+-- the guests' characters too.
+local function own_movements(all)
   local out = {}
   for _, ch in ipairs(DCT.find_all("DCTCharacter")) do
+    local own = false
     local ok, mv = pcall(function()
       -- The class default object is no character in the world.
       if tostring(DCT.value(ch:GetFullName())):find("Default__", 1, true) then return nil end
-      if ch:IsLocallyControlled() ~= true then return nil end
+      own = ch:IsLocallyControlled() == true
+      if not (own or all) then return nil end
       return ch.CharacterMovement
     end)
     if ok and is_valid(mv) then
       local okn, name = pcall(function() return DCT.value(mv:GetFullName()) end)
-      if okn and type(name) == "string" then out[#out + 1] = { name = name, mv = mv } end
+      if okn and type(name) == "string" then out[#out + 1] = { name = name, mv = mv, own = own } end
     end
   end
   return out
@@ -206,14 +226,19 @@ local function follow(name, mv, rec)
     end
     return
   end
-  local f = state.factor
+  local f, hs = state.factor, state.from_host
   local tw, ts = bw * f, bs * f
+  if hs then   -- guest: the host's speeds, never slower than the game and never more than the highest factor
+    tw = math.min(math.max(hs.walk, bw), bw * FACTOR_MAX)
+    ts = math.min(math.max(hs.sprint, bs), bs * FACTOR_MAX)
+    f = tw / bw
+  end
   rec.walk1, rec.sprint1 = tw, ts
   if not near(walk, tw) then mv.MaxWalkSpeed = tw end
   if not near(sprint, ts) then mv.SprintSpeed = ts end
   if not rec.logged then
     rec.logged = true
-    DCT.log("own character: walking %g -> %g, sprinting %g -> %g cm/s (x%g)", bw, tw, bs, ts, f)
+    DCT.log("character: walking %g -> %g, sprinting %g -> %g cm/s (x%g)", bw, tw, bs, ts, f)
   elseif (cw or cs) and state.rebases < 6 then
     state.rebases = state.rebases + 1
     DCT.log("the game changed a speed value itself (walk %g, sprint %g), following it (%d/6)", walk, sprint, state.rebases)
@@ -230,7 +255,7 @@ end
 
 local function report_state(run, why)
   local now
-  if run then now = string.format("active (x%g)", state.factor) else now = "inactive: " .. tostring(why) end
+  if run then now = state.from_host and "active (the host's speeds)" or string.format("active (x%g)", state.factor) else now = "inactive: " .. tostring(why) end
   if now ~= state.reported then
     state.reported = now
     DCT.log("%s", now)
@@ -240,7 +265,11 @@ end
 local function tick()
   local run, why = allowed()
   local seen = {}
-  for _, m in ipairs(own_movements()) do
+  local host = coop.role() == "host"
+  local guests_too = run and host and cfg.coop_guests == true
+  local own_rec = nil
+  for _, m in ipairs(own_movements(host)) do
+    local run = run and (guests_too or m.own)
     seen[m.name] = true
     local rec = state.recs[m.name]
     if run then
@@ -249,6 +278,7 @@ local function tick()
         state.recs[m.name] = rec
       end
       follow(m.name, m.mv, rec)
+      if m.own then own_rec = rec end
     elseif rec ~= nil then
       restore(m.mv, rec)
       state.recs[m.name] = nil
@@ -258,6 +288,9 @@ local function tick()
   for name in pairs(state.recs) do
     if not seen[name] then state.recs[name] = nil end
   end
+  -- 0 / 0 when guests get nothing. The entry is only made when "coop_guests" is on; one that exists is kept up to date.
+  if host and not guests_too then coop.share({ 0, 0 }, true)
+  elseif own_rec and own_rec.walk1 then coop.share({ own_rec.walk1, own_rec.sprint1 }) end
   report_state(run, why)
 end
 
@@ -275,6 +308,7 @@ end
 -- Switch on / off by key --------------------------------------------------------------
 
 local function toggle()
+  if coop.role() == "guest" then toast(lang().guest, 2) return end
   state.enabled = not state.enabled
   safe_tick()
   local T = lang()
@@ -308,6 +342,7 @@ end)
 
 -- Writes what the game looks like into UE4SS.log, once per loaded game.
 DCT.on("game_ready", function()
+  coop.reset()
   DCT.log("game ready: authority=%s, others present=%s, factor x%g, toggle key %s",
     tostring(DCT.has_authority()), tostring(others_present()), state.factor, tostring(cfg.toggle_key))
 end)
