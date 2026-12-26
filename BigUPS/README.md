@@ -49,12 +49,19 @@ Game build 27393617, DCT ModKit 0.8.2, single player, 17 December 2026. Values r
 `ups_kw`, `ups_large_kw` (never below the game, at most 10 times), `ups_charge_factor`, `ups_large_charge_factor`
 (1 to 10, 1 = game). Change them in the DCT Launcher or in `config.json`; Ctrl+F7 reloads them.
 
+## Co-op
+
+`multiplayer: any`. The host decides and calculates, so the values apply to everyone. The host needs the mod, guests
+should have it too (same version): a guest's mod then shows the **host's** capacity on that PC, its own settings are not
+used. A guest without the mod can play along but may still see 8 / 30 kW (not measured). When another player is in the
+game, the host gets one notice (toast and log line) per world. **Not tested with real players yet**, only with simulated ones (`tests/`).
+
+A guest who joins later or again gets the settings when joining. Whether a setting the host changes meanwhile arrives at once is not measured; joining again helps.
+
+In co-op the host's save gets one extra text entry (`Mod_BigUPS_Coop1_…`) that hands the settings to guests. The game keeps names it does not know, so the save works without the mod too; a single player save never gets it.
+
 ## Notes
 
-- Host only: the values are set when you play solo or host a co-op game. Guests do not need the mod.
-- Co-op: **not tested with other players.** The values are set on the host and apply to everyone's game logic, but
-  it is not known whether a guest without the mod sees the new capacity in the UI. When another player is in the
-  game, the host gets one notice (toast and log line) per world.
 - The values are not saved in the save game. The mod sets them again after loading.
 - Distributors behind the UPS keep their own limit (20 / 50 / 200 / 400 kW). With a big UPS you may want
   *Power Strip Plus* too (not required).

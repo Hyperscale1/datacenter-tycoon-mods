@@ -1,11 +1,11 @@
 # Power Strip Plus
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.1.1 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.2.0 · [Deutsch](README.de.md)*
 
 Power distributors (power strips) carry more: the largest size takes **1200 kW instead of 400 kW**,
 and every size is adjustable. Optional, off by default: **up to 10 inputs on power, MV and HV combiners**
-and **higher limits for transformers and substations**. Changes game values, so it only acts as host or in
-single player (`multiplayer: host_only`). Needs the DCT ModKit 0.6.0 or newer.
+and **higher limits for transformers and substations**. Changes game values: in co-op the
+host's settings count (see [Co-op](#co-op)). Needs the DCT ModKit 0.6.0 or newer.
 
 > [!IMPORTANT]
 > **Update the DCT ModKit first** (DCT Launcher: *Update ModKit*), then this mod. With an older ModKit,
@@ -123,12 +123,22 @@ settings window (they are described in `mod.json`).
 
 ## Co-op
 
-`multiplayer: host_only`. Only the host needs it; as a guest the mod does nothing. **It changes game values
-for everyone in the session**, so tell your co-op players before you use it. The extra combiner inputs are made
-by the host; whether guests see them in the right place has **not been tested** (from the game code, guests
-probably see inputs 6–10 where input 5 is). **Not tested with other players yet.** Limits and capacities are set
-on the host; guests without the mod may still see the game's values. With another player in the game, the host gets
-one notice (toast and log line) per world. For co-op, keep the combiner inputs at 5 until this is tested.
+`multiplayer: any`. The host needs it, guests should have it too (same version). **The host's settings change game
+values for everyone in the session**, so tell your co-op players before you use it.
+
+| | What happens |
+|---|---|
+| Host | Decides and calculates: limits, transformers, extra combiner inputs. |
+| Guest with the mod | Shows the host's limits and puts the combiner inputs 6–10 in their places on that PC. Its own settings are not used; without the host's settings everything stays as in the game. |
+| Guest without the mod | Can play along, but may see the game's limits and probably sees inputs 6–10 where input 5 is (from the game code). |
+
+**Not tested with real players yet**, only with simulated ones (`tests/`). In the first seconds after joining, a guest may still use its own limits. Until this is tested,
+keep the combiner inputs at 5 in co-op. With another player in the game, the host gets one notice (toast and log line)
+per world.
+
+A guest who joins later or again gets the settings when joining. Whether a setting the host changes meanwhile arrives at once is not measured; joining again helps.
+
+In co-op the host's save gets one extra text entry (`Mod_PowerStripPlus_Coop1_…`) that hands the settings to guests. The game keeps names it does not know, so the save works without the mod too; a single player save never gets it.
 
 ## Turn off / remove
 

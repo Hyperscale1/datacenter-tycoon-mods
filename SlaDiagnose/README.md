@@ -1,6 +1,6 @@
 # SLA Diagnose
 
-*Data Center Tycoon mod for the DCT ModKit · version 1.0.3 · [Deutsch](README.de.md)*
+*Data Center Tycoon mod for the DCT ModKit · version 1.0.4 · [Deutsch](README.de.md)*
 
 Shows **why** a cloud customer's SLA breaks, instead of leaving you to guess.
 **Read-only:** it never changes game values or your save.
@@ -52,7 +52,11 @@ settings window (they are described in `mod.json`); `sample_ms` and `dev` stay h
 ## Co-op
 
 `multiplayer: any`: the mod also works as a guest, because it only reads. As a guest it shows
-what your own game knows about the contracts (the host sends the cloud data).
+what your own game knows about the contracts (the host sends the cloud data). Every player who wants the
+toasts and the report installs it; nobody else needs it, and the versions may differ.
+
+Since 1.0.4 a guest gets no toasts for events from before joining, and a rack whose data has not arrived yet is
+shown as *"no data from the host about this rack"* instead of *"rack no longer exists"*. **Not tested with real players yet**, only with simulated ones (`tests/`).
 
 ## Privacy note
 

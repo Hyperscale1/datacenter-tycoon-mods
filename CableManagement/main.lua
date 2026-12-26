@@ -1,5 +1,7 @@
 -- Cable Management: more cables per shelf, stackable shelves.
--- Changes game values, so it only acts with authority (solo or co-op host).
+-- Changes game values: solo, as co-op host, and as a co-op guest with the HOST's settings (never its own). When a guest
+-- builds or lays a cable, its own PC checks the rules with its own copy first, then the host checks again
+-- (docs/coop.md of the DCT ModKit, rule 6), so both need the same values. See "Co-op" below.
 --
 -- main.lua stays small: the feature logic lives in logic.lua and can be
 -- reloaded while the game runs (developer channel, only with "dev": true).
@@ -20,6 +22,9 @@ local cfg = DCT.config({
   dev = false,
 })
 
+-- Co-op: role of this PC and the host's settings for guests (see coop.lua).
+local coop = assert(loadfile(DCT.mod.dir .. "/coop.lua", "t", setmetatable({ DCT = DCT }, { __index = _G })))()
+
 local dir = DCT.mod.dir
 local L = nil       -- current logic module
 local state = {}    -- survives reloads of logic.lua (remembered original values)
@@ -31,7 +36,7 @@ end
 
 local function load_logic()
   if L then call("unapply", "reload") end
-  local env = setmetatable({ DCT = DCT, CFG = cfg, STATE = state, MOD_DIR = dir }, { __index = _G })
+  local env = setmetatable({ DCT = DCT, CFG = cfg, STATE = state, MOD_DIR = dir, COOP = coop }, { __index = _G })
   local chunk, err = loadfile(dir .. "/logic.lua", "t", env)
   if not chunk then DCT.warn("logic.lua not loaded: %s", tostring(err)); return false end
   local ok, mod = pcall(chunk)
@@ -164,25 +169,77 @@ local function apply(reason)
   if ok then DCT.log("%s", tostring(res)) else DCT.warn("apply (%s): %s", reason, tostring(res)) end
 end
 
-DCT.on("game_ready", function() apply("game ready") end)
-DCT.on("data_reloaded", function() reload_cfg(); apply("Ctrl+F7") end)
+-- Co-op: the host shares the settings that both sides need, a guest uses them instead of its own config.json.
+-- cfg is one table for the whole game session (logic.lua holds it too), so a guest's own values are put aside.
+local SHARED = { "more_cables", "cable_values", "stacking", "max_stack", "stack_wall_heights", "stack_levels" }
+local own = nil          -- the guest's own values while the host's are in cfg
+local host_text = nil    -- the host's values in use, as text
 
--- Co-op: everything is set on the host only and nothing is measured with a guest (README). The host is told once per
--- world when another player is in the game, because guests (without the mod) may see raised cables on the wrong
--- height, and a guest who removes the upper shelf of a stack drops its cables to the floor.
+local function own_settings()
+  if own then for _, k in ipairs(SHARED) do cfg[k] = own[k] end end
+  own, host_text = nil, nil
+  state.host_settings = false
+end
+
+-- Guest: takes the host's settings into cfg, or gives them up when there are none. True when something changed.
+local function take_host_settings()
+  local v = coop.host_values(6)
+  local text = v and table.concat(v, "|") or nil
+  if text == host_text then return false end
+  own_settings()
+  if v then
+    own = {}
+    for _, k in ipairs(SHARED) do own[k] = cfg[k] end
+    cfg.more_cables = v[1] == 1
+    cfg.cable_values = { ShelfLaneWidth = v[2], BundleGap = v[3] }   -- limited in logic.lua like the own ones
+    cfg.stacking, cfg.max_stack, cfg.stack_wall_heights = v[4] == 1, v[5], v[6] == 1
+    cfg.stack_levels = false
+    host_text, state.host_settings = text, true
+  end
+  return true
+end
+
+local function share_settings()
+  local vals = cfg.cable_values or {}
+  -- the game's own 20 / 0.4 where the config leaves a value out
+  coop.share({ cfg.more_cables and true or false, vals.ShelfLaneWidth or 20, vals.BundleGap or 0.4,
+    cfg.stacking and true or false, cfg.max_stack or 2, cfg.stack_wall_heights ~= false })
+end
+
+pcall(DCT.on_spawn, "DCTGameState", function() own_settings(); coop.reset() end)
+DCT.on("game_ready", function()
+  if coop.role() == "guest" then take_host_settings() end
+  apply("game ready")
+end)
+DCT.on("data_reloaded", function()
+  own_settings()
+  reload_cfg()
+  if coop.role() == "guest" then take_host_settings() end
+  apply("Ctrl+F7")
+end)
+DCT.every(3000, function()
+  local role = coop.role()
+  if role == "guest" then
+    if take_host_settings() then apply("host's settings") end
+  elseif role == "host" and state.applied then
+    share_settings()
+  end
+end)
+
+-- The host is told once per world when another player is in the game, because guests without the mod may see raised
+-- cables on the wrong height, and a guest who removes the upper shelf of a stack drops its cables to the floor. Nothing
+-- of this is measured with a guest (README).
 local told = false
 pcall(DCT.on_spawn, "DCTGameState", function() told = false end)
 DCT.every(3000, function()
-  if told or not DCT.world() or not DCT.has_authority() then return end
-  local ok, n = pcall(function() return DCT.game_state().PlayerArray:GetArrayNum() end)
-  if not (ok and type(n) == "number" and n > 1) then return end
+  if told or coop.role() ~= "host" or not coop.others_present() then return end
   told = true
-  DCT.log("co-op: other players are in this game. Not measured with guests: raised cables may look like ~1 m high to them, and a guest who removes the upper shelf of a stack drops its cables to the floor.")
+  DCT.log("co-op: other players are in this game. Guests need this mod too (same version). Not measured with guests: without it raised cables may look like ~1 m high to them, and a guest who removes the upper shelf of a stack drops its cables to the floor.")
   local text
   if DCT.language() == "de" then
-    text = "Cable Management: Mitspieler im Spiel. Angehobene Kabel sehen sie evtl. auf ca. 1 m. Baut ein Mitspieler das obere Regal ab, fallen die Kabel auf den Boden."
+    text = "Cable Management: Mitspieler im Spiel. Ohne die Mod sehen sie angehobene Kabel evtl. auf ca. 1 m. Baut ein Mitspieler das obere Regal ab, fallen die Kabel auf den Boden."
   else
-    text = "Cable Management: other players in the game. They may see raised cables at about 1 m. If a guest removes the upper shelf, its cables fall to the floor."
+    text = "Cable Management: other players in the game. Without the mod they may see raised cables at about 1 m. If a guest removes the upper shelf, its cables fall to the floor."
   end
   pcall(DCT.toast, text, "warning")
 end)

@@ -1,14 +1,14 @@
 {
   "id": "FastFeet",
   "name": "Fast Feet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "shinobiofgloom",
-  "description": "Your character walks and sprints faster (default x1.5, adjustable). Only your own character is changed, never other players. Single player and co-op host only (as host it can be limited to times when you are alone).",
+  "description": "Your character walks and sprints faster (default x1.5, adjustable). Only your own character is changed. As co-op host you can limit it to times when you are alone, or let guests with the mod run as fast as you.",
   "descriptions": {
-    "de": "Deine Figur läuft und rennt schneller (Standard x1,5, einstellbar). Geändert wird nur deine eigene Figur, nie die anderer Spieler. Nur Einzelspiel und Koop-Host."
+    "de": "Deine Figur läuft und rennt schneller (Standard x1,5, einstellbar). Geändert wird nur deine eigene Figur. Als Koop-Host kannst du sie auf Zeiten ohne Mitspieler beschränken oder Gäste mit der Mod genauso schnell laufen lassen."
   },
   "min_modkit": "0.2.1",
-  "multiplayer": "host_only",
+  "multiplayer": "any",
   "settings": [
     { "key": "speed_factor", "type": "number", "default": 1.5, "min": 1.0, "max": 2.0, "step": 0.1, "unit": "x",
       "label": { "en": "Speed factor", "de": "Tempo-Faktor" },
@@ -16,8 +16,12 @@
                 "de": "Wie viel schneller du läufst und rennst. 1,0 ist das Tempo des Spiels (Gehen 160, Rennen 400 cm/s). Wirkt zusätzlich zum Kaffee-Schub." } },
     { "key": "coop_host", "type": "bool", "default": true,
       "label": { "en": "Also active as co-op host", "de": "Auch als Koop-Host aktiv" },
-      "help": { "en": "Off: the mod only works while nobody else is in your game (single player, or co-op without guests). Either way it only changes your own character, never other players, and a co-op guest never gets it.",
-                "de": "Aus: Die Mod wirkt nur, solange niemand sonst in deinem Spiel ist (Einzelspiel oder Koop ohne Gäste). In beiden Fällen ändert sie nur deine eigene Figur, nie andere Spieler, und ein Koop-Gast bekommt sie nie." } },
+      "help": { "en": "Off: the mod only works while nobody else is in your game (single player, or co-op without guests). It only changes your own character (guests: next setting).",
+                "de": "Aus: Die Mod wirkt nur, solange niemand sonst in deinem Spiel ist (Einzelspiel oder Koop ohne Gäste). Sie ändert nur deine eigene Figur (Gäste: nächste Einstellung)." } },
+    { "key": "coop_guests", "type": "bool", "default": false,
+      "label": { "en": "Host: guests run as fast as you", "de": "Host: Gäste laufen so schnell wie du" },
+      "help": { "en": "Only counts on the host's PC. Every guest needs this mod in the same version: a guest without it would be thrown back while walking.",
+                "de": "Zählt nur auf dem PC des Hosts. Jeder Gast braucht diese Mod in derselben Version: Ein Gast ohne sie würde beim Laufen zurückgesetzt." } },
     { "key": "toggle_key", "type": "key", "default": "F8",
       "label": { "en": "Key: switch on/off while playing", "de": "Taste: im Spiel an/aus" },
       "help": { "en": "Switches the speed-up on and off to compare. Not saved: after a restart the mod is on again.",

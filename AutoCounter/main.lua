@@ -16,7 +16,7 @@
 -- If the offer is still there after the answer, it asks once more and then leaves the offer to you.
 -- Nothing is written to the save, nothing is kept across a world (only plain values).
 
-local VERSION = "1.0.0"
+local VERSION = "1.0.1"
 local DEFAULTS = { enabled = true, notify = true, toggle_key = "F9", lang = "auto" }
 local cfg = DCT.config(DEFAULTS)
 
@@ -24,6 +24,7 @@ local TEXT = {
   en = {
     kept = "%s stays: counteroffer sent (rival: %s). Salary %.0f -> %.0f.",
     kept_plain = "Counteroffer sent for %s (rival %s).",
+    closed = "The offer for %s is closed, but the salary did not change. Did another player answer it?",
     failed = "The counteroffer for %s did not go through. The offer is still open: answer it yourself.",
     on = "Auto counteroffer: on",
     off = "Auto counteroffer: off",
@@ -32,6 +33,7 @@ local TEXT = {
   de = {
     kept = "%s bleibt: Gegenangebot geschickt (Rivale: %s). Gehalt %.0f -> %.0f.",
     kept_plain = "Gegenangebot für %s geschickt (Rivale %s).",
+    closed = "Das Angebot für %s ist zu, das Gehalt ist aber gleich geblieben. Hat ein Mitspieler geantwortet?",
     failed = "Das Gegenangebot für %s ging nicht durch. Das Angebot ist noch offen: bitte selbst beantworten.",
     on = "Auto-Gegenangebot: an",
     off = "Auto-Gegenangebot: aus",
@@ -103,6 +105,7 @@ local function key_of(r) return string.format("%d|%.2f", r.id, r.exp) end
 local answered = nil     -- key of the offer that was answered last (plain text)
 local retried = nil      -- key of the offer that was answered a second time
 local busy = false
+local world = 0          -- counts worlds: a result check of the world before does nothing
 
 local function answer(offer)
   local pc = DCT.player()
@@ -111,7 +114,8 @@ local function answer(offer)
   return ok, e
 end
 
-local function check_result(offer, salary_before)
+local function check_result(offer, salary_before, w)
+  if w ~= world then return end
   local r = read()
   local still = r and open_offer(r) and key_of(r) == key_of(offer)
   local t = T()
@@ -122,7 +126,7 @@ local function check_result(offer, salary_before)
       DCT.log("AutoCounter: offer for %s still open after the answer, asking once more", name)
       local ok, e = answer(offer)
       if not ok then DCT.warn("second answer failed: %s", tostring(e)) end
-      DCT.after(1000, function() check_result(offer, salary_before) end)
+      DCT.after(1000, function() check_result(offer, salary_before, w) end)
       return
     end
     DCT.warn("the counteroffer for %s (employee %d) did not go through; the offer is left to the player", name, offer.id)
@@ -144,7 +148,11 @@ local function check_result(offer, salary_before)
       if okm and s then after = s break end
     end
   end
-  if after and salary_before then
+  if after and salary_before and after <= salary_before then
+    -- in co-op every player can answer the banner in the same second
+    DCT.log("AutoCounter: the offer for %s is closed, salary still %.2f (answered by another player, or refused?)", name, after)
+    toast(string.format(t.closed, name), "info")
+  elseif after and salary_before then
     DCT.log("AutoCounter: %s stays; salary %.2f -> %.2f (rival %s, offer %.2f)", name, salary_before, after, offer.rival, offer.cs or 0)
     toast(string.format(t.kept, name, tostring(offer.rival), salary_before, after), "success")
   else
@@ -172,19 +180,20 @@ local function poll()
     busy = false
     return
   end
+  local w = world
   DCT.after(1000, function()
-    local okc, ec = pcall(check_result, r, salary_before)
-    if not okc then DCT.warn("result check failed: %s", tostring(ec)); busy = false end
+    local okc, ec = pcall(check_result, r, salary_before, w)
+    if not okc and w == world then DCT.warn("result check failed: %s", tostring(ec)); busy = false end
   end)
 end
 
 DCT.log("Auto Counteroffer %s loaded: %s", VERSION, cfg.enabled == false and "off" or "on")
 
 -- A new world: forget what was answered (plain text only, nothing else is kept).
-pcall(DCT.on_spawn, "DCTGameState", function() answered, retried, busy = nil, nil, false end)
+pcall(DCT.on_spawn, "DCTGameState", function() answered, retried, busy, world = nil, nil, false, world + 1 end)
 
 DCT.on("game_ready", function()
-  if not DCT.has_authority() then
+  if not is_host() then
     DCT.log("AutoCounter: not active as co-op guest (the host answers the offers)")
     return
   end
@@ -198,7 +207,7 @@ end)
 
 -- Switch on and off while playing (not saved: after a restart the setting of the launcher applies).
 local function toggle()
-  if not DCT.has_authority() then toast(T().guest, "warning") return end
+  if DCT.game_state() and not is_host() then toast(T().guest, "warning") return end
   cfg.enabled = not (cfg.enabled ~= false)
   DCT.log("AutoCounter: %s by key", cfg.enabled and "on" or "off")
   toast(cfg.enabled and T().on or T().off, cfg.enabled and "success" or "info")

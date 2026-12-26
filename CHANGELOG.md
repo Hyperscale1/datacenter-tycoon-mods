@@ -4,6 +4,14 @@ Versions follow `MAJOR.MINOR.PATCH`. Each mod has its own version (see its `mod.
 
 ## SLA Diagnose
 
+### 1.0.4 – 2026-12-25
+
+- Co-op guest: no more toasts for all old events of the save right after joining.
+- Co-op guest: a rack whose data has not arrived yet shows "no data from the host about this rack" instead of "rack no
+  longer exists", and gives no toasts.
+- Nothing changes for single player and the host.
+- Contributed by [hyperscale1](https://github.com/hyperscale1). Checked with simulated players only, not in the game.
+
 ### 1.0.3 – 2026-12-16
 
 - Checked with game build 27393617 and DCT ModKit 0.6.1: the game values the mod reads (contract, rack and supply
@@ -34,6 +42,14 @@ First public release (development versions up to 0.4.0).
 - Read-only, works as host and as guest. English and German.
 
 ## Cable Management
+
+### 1.1.0 – 2026-12-25
+
+- Co-op: guests with the mod now use the host's lane width, gap and stacking rules, and draw lifted cables on the upper
+  shelf. Their own settings are not used. `multiplayer` is now `any`.
+- Co-op: the message after removing a shelf from a stack tells a guest that the host has to save and load.
+- Moving cables by key stays with the host. Nothing changes for single player.
+- Contributed by [hyperscale1](https://github.com/hyperscale1). Checked with simulated players only, not in the game.
 
 ### 1.0.4 – 2026-12-17
 
@@ -79,6 +95,13 @@ First public release (development versions up to 0.11.0).
 
 ## Power Strip Plus
 
+### 1.2.0 – 2026-12-25
+
+- Co-op: guests with the mod now see the host's distributor and transformer limits, and combiner inputs 6–10 in their
+  places. Their own settings are not used. `multiplayer` is now `any`.
+- Nothing changes for single player.
+- Contributed by [hyperscale1](https://github.com/hyperscale1). Checked with simulated players only, not in the game.
+
 ### 1.1.1 – 2026-12-17
 
 - Co-op: when another player is in the game, the host gets one notice (toast and log line) per world: guests without
@@ -113,6 +136,13 @@ First public release.
 
 ## Fast Feet
 
+### 1.1.0 – 2026-12-25
+
+- New setting `coop_guests` (off by default): the host lets guests with this mod run at the host's speeds.
+- <kbd>F8</kbd> as a co-op guest only shows that the host decides. `multiplayer` is now `any`.
+- Nothing changes for single player.
+- Contributed by [hyperscale1](https://github.com/hyperscale1). Checked with simulated players only, not in the game.
+
 ### 1.0.0 – 2026-12-14
 
 First public release (development versions up to 0.1.2).
@@ -124,6 +154,14 @@ First public release (development versions up to 0.1.2).
 - Tested in single player only; not tested with a real co-op guest.
 
 ## Fiber Cabinet
+
+### 2.1.0 – 2026-12-25
+
+- Co-op: a guest's mod now sets the look and the sockets of the cabinets on that PC, without changing the game's state.
+  Every player needs the mod in the same version. `multiplayer` is now `any`.
+- Co-op: the host now hands over the real uplink cable for every player, not only for itself.
+- Nothing changes for single player.
+- Contributed by [hyperscale1](https://github.com/hyperscale1). Checked with simulated players only, not in the game.
 
 ### 2.0.1 – 2026-12-17
 
@@ -158,6 +196,12 @@ First public release. Versions 1.x were development versions (a switch with its 
 
 ## Big UPS
 
+### 1.1.0 – 2026-12-25
+
+- Co-op: guests with the mod now see the host's capacity. Their own settings are not used. `multiplayer` is now `any`.
+- Nothing changes for single player.
+- Contributed by [hyperscale1](https://github.com/hyperscale1). Checked with simulated players only, not in the game.
+
 ### 1.0.1 – 2026-12-17
 
 - Co-op: when another player is in the game, the host gets one notice (toast and log line) per world: the values are set
@@ -180,6 +224,13 @@ First release.
   the values survive saving and loading, co-op, and the large UPS under a real load.
 
 ## Auto Counteroffer
+
+### 1.0.1 – 2026-12-25
+
+- Co-op: when another player answered the offer first and the salary did not change, the host is told so instead of
+  "stays".
+- Fixed: the check one second after an answer could still run in the next loaded save and answer an offer there again.
+- Contributed by [hyperscale1](https://github.com/hyperscale1). Checked with simulated players only, not in the game.
 
 ### 1.0.0 – 2026-12-17
 

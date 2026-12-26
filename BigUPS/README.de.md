@@ -50,12 +50,19 @@ Spiel-Build 27393617, DCT ModKit 0.8.2, Einzelspiel, 17. Dezember 2026. Werte au
 `ups_kw`, `ups_large_kw` (nie unter dem Spielwert, höchstens das Zehnfache), `ups_charge_factor`,
 `ups_large_charge_factor` (1 bis 10, 1 = Spiel). Änderbar im DCT-Launcher oder in `config.json`; Strg+F7 lädt neu.
 
+## Koop
+
+`multiplayer: any`. Der Host entscheidet und rechnet, die Werte gelten also für alle. Der Host braucht die Mod, Gäste
+sollten sie auch haben (gleiche Version): Die Mod des Gasts zeigt dann die Kapazität des **Hosts**, seine eigenen
+Einstellungen gelten nicht. Ein Gast ohne Mod kann mitspielen, sieht aber evtl. noch 8 / 30 kW (nicht gemessen). Ist ein
+Mitspieler im Spiel, bekommt der Host pro Welt einen Hinweis (Toast und Logzeile). **Noch nicht mit echten Mitspielern getestet**, nur simuliert (`tests/`).
+
+Wer später oder erneut beitritt, bekommt die Einstellungen beim Beitritt. Ob eine Änderung des Hosts während des Spiels sofort ankommt, ist nicht gemessen; neu beitreten hilft.
+
+Im Koop bekommt der Spielstand des Hosts einen zusätzlichen Texteintrag (`Mod_BigUPS_Coop1_…`), der die Einstellungen an Gäste gibt. Namen, die das Spiel nicht kennt, behält es einfach; der Spielstand läuft also auch ohne die Mod. Im Einzelspiel entsteht der Eintrag nie.
+
 ## Hinweise
 
-- Nur Host: Die Werte gelten im Einzelspiel und für den Host eines Koop-Spiels. Gäste brauchen die Mod nicht.
-- Koop: **Mit Mitspielern nicht getestet.** Die Werte werden beim Host gesetzt und gelten für die Spiellogik aller.
-  Ob ein Gast ohne Mod die neue Kapazität in der Anzeige sieht, ist nicht bekannt. Ist ein Mitspieler im Spiel,
-  bekommt der Host pro Welt einen Hinweis (Toast und Logzeile).
 - Die Werte stehen nicht im Spielstand. Die Mod setzt sie nach dem Laden neu.
 - Verteiler hinter der USV behalten ihre eigene Grenze (20 / 50 / 200 / 400 kW). Bei großer USV lohnt sich
   evtl. auch *Power Strip Plus* (nicht nötig).

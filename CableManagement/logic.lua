@@ -1,5 +1,5 @@
--- Cable Management logic (reloadable). Globals from main.lua: DCT, CFG, STATE, MOD_DIR.
-local M = { VERSION = "1.0.4" }
+-- Cable Management logic (reloadable). Globals from main.lua: DCT, CFG, STATE, MOD_DIR, COOP.
+local M = { VERSION = "1.1.0" }
 
 -- Floor shelves (cable and pipe). Wall shelves are not stacked (design decision, 12.12.2026).
 local STACK_DEFS = {
@@ -519,6 +519,7 @@ local TXT = {
     bottom = "Cable is already on the bottom shelf", gap = "Every part of this cable run needs a stack of the same height",
     guest = "Only the host can move cables (Cable Management)",
     dropped = "A shelf was removed from a stack: the game put the cables of that spot on the floor. Save and load once, then the shelf below works again.",
+    dropped_guest = "A shelf was removed from a stack: the game put the cables of that spot on the floor. The shelf below works again after the host saves and loads.",
     dropped_patched = "A shelf was removed from a stack: the other shelves keep their cables (code patch). Cables that lay on the removed shelf were pulled out, lay them again.",
   },
   de = {
@@ -527,6 +528,7 @@ local TXT = {
     bottom = "Das Kabel liegt schon auf dem untersten Regal", gap = "Unter dem ganzen Kabelstück muss ein gleich hoher Turm stehen",
     guest = "Nur der Host kann Kabel umlegen (Cable Management)",
     dropped = "Regal aus einem Turm abgebaut: Das Spiel hat die Kabel dieser Stelle auf den Boden gelegt. Einmal speichern und neu laden, dann ist das Regal darunter wieder nutzbar.",
+    dropped_guest = "Regal aus einem Turm abgebaut: Das Spiel hat die Kabel dieser Stelle auf den Boden gelegt. Das Regal darunter ist wieder nutzbar, wenn der Host gespeichert und neu geladen hat.",
     dropped_patched = "Regal aus einem Turm abgebaut: Die anderen Regale behalten ihre Kabel (Code-Patch). Kabel, die auf dem abgebauten Regal lagen, hat das Spiel herausgezogen, bitte neu verlegen.",
   },
 }
@@ -784,7 +786,10 @@ function M.after_removal()
     end
   end
   STATE.cols = now
-  if hit then toast(patched and lang().dropped_patched or lang().dropped, 2) end
+  if hit then
+    local T = lang()
+    toast(patched and T.dropped_patched or (COOP.role() == "guest" and T.dropped_guest or T.dropped), 2)
+  end
 end
 
 -- Cables lifted earlier are drawn at the wrong height until the wall heights
@@ -833,9 +838,11 @@ end
 
 function M.apply(reason)
   check_config()
-  if not DCT.has_authority() then
+  local guest = COOP.role() == "guest" or not DCT.has_authority()
+  STATE.applied = not guest
+  if guest and not STATE.host_settings then
     M.unapply("co-op guest")   -- drops the early wall shelf heights again
-    return "co-op guest: nothing changed (host only)"
+    return "co-op guest: nothing changed (no settings from the host)"
   end
   if reason == "game ready" then
     -- A save was just loaded: shelf components of the old world are gone.
@@ -856,7 +863,7 @@ function M.apply(reason)
     log[#log + 1] = "redrawn lifted cables: " .. tostring(okr and n or ("ERR " .. tostring(n)))
   end
   if #log == 0 then log[1] = "both parts off" end
-  return string.format("applied (%s): %s", tostring(reason), table.concat(log, "; "))
+  return string.format("applied%s (%s): %s", guest and " as co-op guest" or "", tostring(reason), table.concat(log, "; "))
 end
 
 function M.unapply(reason)

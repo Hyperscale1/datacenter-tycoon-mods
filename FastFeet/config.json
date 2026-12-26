@@ -1,5 +1,6 @@
 {
   "speed_factor": 1.5,
   "coop_host": true,
+  "coop_guests": false,
   "toggle_key": "F8"
 }
